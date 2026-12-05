@@ -1,12 +1,14 @@
 from django.urls import path
 
 from . import views
+from .feeds import rss
 
 app_name = "news"
 
 urlpatterns = [
     path("news/", views.article_list, name="list"),
     path("news/search/", views.search, name="search"),
+    path("news/rss/", rss, name="rss"),
     path("authors/<str:username>/", views.author, name="author"),
     path("news/write/", views.write, name="write"),
     path("news/mine/", views.mine, name="mine"),

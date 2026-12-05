@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate 'Новости' %} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% translate 'Лента F(1Y)apping: сатирические и почти правдивые новости Формулы 1 с фильтрами по командам, пилотам и языку.' %}{% endblock %}
 {% block content %}
 <section class="wrap page-top">
   <span class="exclusive">{% translate 'Лента' %}</span>
@@ -25,7 +26,8 @@
   </form>
   {% endif %}
 </section>
-<section class="wrap news">
+<section class="wrap news" aria-labelledby="feed-title">
+  <h2 class="sr-only" id="feed-title">{% translate 'Лента' %}</h2>
   {% if page.object_list %}
     <div class="news-grid feed" id="feed-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
     {% include "news/_feed_more.html" %}

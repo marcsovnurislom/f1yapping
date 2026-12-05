@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 {% block title %}{% if kind == "f15" %}{% translate 'Таблица F1.5' %}{% else %}{% translate 'Таблица F1' %}{% endif %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% if kind == 'f15' %}{% translate 'Таблица F1.5: чемпионат Формулы 1 без четырёх лучших команд, пересчитанный после каждой гонки.' %}{% else %}{% translate 'Личный зачёт и Кубок конструкторов Формулы 1 с динамикой по этапам.' %}{% endif %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">
   {% if season %}<span class="exclusive">{% blocktranslate with y=season n=rounds_done %}Сезон {{ y }}, этапов позади: {{ n }}{% endblocktranslate %}</span>{% endif %}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load i18n ui %}
+{% block title %}{{ SITE_NAME }}: {% translate 'сатира про Формулу 1 и чемпионат F1.5' %}{% endblock %}
 {% comment %}Front page in the approved «Сборка» look. Everything is real: articles, readers' comments (the radio), popular this week, standings. Only the sponsor decals are a joke.{% endcomment %}
 {% block content %}
   {% if ticker %}
@@ -51,7 +52,7 @@
   {% endif %}
 
   {% if grid %}
-  <section class="wrap news" aria-labelledby="news-title">
+  <section class="wrap news later" aria-labelledby="news-title">
     <div class="sec-head"><h2 id="news-title">{% translate 'Свежие сплетни' %}</h2><a href="{{ links.news }}">{% translate 'Все новости' %}</a></div>
     <div class="news-grid">
       {% for a in grid %}{% if forloop.first or forloop.counter == 6 %}{% include "news/_clip.html" with wide=True %}{% else %}{% include "news/_clip.html" %}{% endif %}{% endfor %}
@@ -60,7 +61,7 @@
   {% endif %}
 
   {% if season %}
-  <section class="tables" aria-labelledby="tables-title">
+  <section class="tables later" aria-labelledby="tables-title">
     <div class="wrap">
       <div class="sec-head"><h2 id="tables-title">{% blocktranslate with y=season %}Гонка за очки {{ y }}{% endblocktranslate %}</h2></div>
       <div class="champs">
@@ -120,14 +121,14 @@
   </section>
   {% endif %}
 
-  <section class="decals" aria-labelledby="decals-title">
+  <section class="decals later" aria-labelledby="decals-title">
     <div class="wrap">
       <h2 id="decals-title">{% translate 'Спонсоры, которых у нас нет' %}</h2>
       {% for s in sponsors %}<span class="decal {% cycle 'r' '' 'b' 'k' '' 'r' %}" style="--r: {% cycle '-3deg' '2deg' '-1deg' '3deg' '-2deg' '1.5deg' %}">{{ s }}</span>{% endfor %}
     </div>
   </section>
 
-  <section class="wrap briefs" aria-labelledby="popular-title">
+  <section class="wrap briefs later" aria-labelledby="popular-title">
     <figure class="cut teaser">
       <img src="{{ halftone_medical }}" alt="{% translate 'Медицинская машина на мокрой трассе, растровая печать' %}" width="800" height="676" loading="lazy">
       {% with e=next_event %}{% if e.name %}

@@ -9,7 +9,7 @@ from django.utils import translation
 from accounts.models import User
 
 
-def test_root_redirects_to_language_prefix(client):
+def test_root_redirects_to_language_prefix(client, db):  # the 404 page behind the redirect reads the db
     response = client.get("/")
     assert response.status_code == 302
     assert response.url in ("/ru/", "/en/")

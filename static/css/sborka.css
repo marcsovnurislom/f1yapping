@@ -20,6 +20,8 @@
   html { background: var(--paper); color: var(--ink); }
   body { font-family: var(--sans); overflow-x: hidden; }
   .wrap { max-width: 1320px; margin: 0 auto; padding-inline: 24px; }
+  /* Below the first screen: laid out only when scrolled near, so the first paint comes sooner. */
+  .later { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .cond { font-family: var(--cond); font-weight: 900; text-transform: uppercase; }
 
@@ -112,12 +114,12 @@
     font-family: var(--cond); font-weight: 900; text-transform: uppercase; text-wrap: balance;
     font-size: clamp(46px, 8vw, 118px); line-height: .86; letter-spacing: -.005em; margin: 0;
     text-shadow: -3px 0 0 rgb(0 160 227 / .85), 3px 2px 0 rgb(230 0 126 / .75);
-    animation: register 1.1s cubic-bezier(.2, .9, .1, 1) .3s both;
+    animation: register 1.1s cubic-bezier(.2, .9, .1, 1) .1s both;
   }
   .headline a:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 6px; text-decoration-color: var(--red); }
   @keyframes register {
-    0% { text-shadow: -26px -8px 0 rgb(0 160 227 / .85), 24px 10px 0 rgb(230 0 126 / .75); color: transparent; }
-    35% { color: var(--ink); }
+    /* the ink is there from the first frame (it is the page's largest paint); only the colour plates slide in */
+    0% { text-shadow: -26px -8px 0 rgb(0 160 227 / .85), 24px 10px 0 rgb(230 0 126 / .75); }
     100% { text-shadow: -3px 0 0 rgb(0 160 227 / .85), 3px 2px 0 rgb(230 0 126 / .75); }
   }
   .front-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 36px; margin-top: 28px; align-items: start; }
@@ -155,7 +157,7 @@
   .bubble.pit { justify-self: end; background: var(--yellow); color: var(--ink); }
   .bubble.pit::after { left: auto; right: 28px; border-top-color: var(--yellow); border-left: 16px solid transparent; border-right: 0; }
   .bubble cite { display: block; font: 700 13px/1 var(--sans); font-style: normal; margin-bottom: 6px; color: var(--yellow); }
-  .bubble.pit cite { color: var(--red); }
+  .bubble.pit cite { color: #b80015; }  /* darker than --red: 4.5:1 on the yellow bubble */
   .bubble.new { animation: bubble .45s cubic-bezier(.3, 1.5, .5, 1) both; }
   @keyframes bubble { from { transform: scale(.6) rotate(-3deg); opacity: 0; } }
 
@@ -851,6 +853,15 @@
     .mine-hist li { grid-template-columns: minmax(0, 1fr) 50px; }
     .mine-hist .picks { grid-column: 1 / -1; grid-row: 2; }
   }
+
+  /* ---------- Error pages: a huge number in the margin, the joke on the right ---------- */
+  .error-page { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 44px; align-items: center; padding-block: 56px 110px; }
+  .error-code { margin: 0; font: 900 clamp(120px, 22vw, 320px)/.8 var(--cond); color: var(--red); transform: rotate(-4deg); text-shadow: 6px 6px 0 var(--ink); }
+  .error-page .headline { font-size: clamp(46px, 7vw, 104px); }
+  .error-page .lede { max-width: 40ch; }
+  .error-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 28px; }
+  .error-links .more { margin-top: 0; }
+  @media (max-width: 700px) { .error-page { grid-template-columns: 1fr; padding-block: 30px 70px; } }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }

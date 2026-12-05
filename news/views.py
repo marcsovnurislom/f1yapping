@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from accounts.models import User
 from accounts.roles import is_admin, is_author
 
-from . import selectors, services
+from . import selectors, seo, services
 from .forms import ArticleForm, CommentForm
 from .models import Article, Comment, Reaction, reaction_counts
 from .permissions import can_change_comment, can_edit, can_moderate, can_see, can_write
@@ -152,6 +152,8 @@ def detail(request: HttpRequest, slug: str) -> HttpResponse:
             "tags": tags,
             "accent": _team_color(article),
             "photo_credits": selectors.photo_credits([article, *related]),
+            "ld": seo.news_article_ld(request, article) if article.is_public else None,
+            "share_image": seo.cover_url(request, article),
             **reactions_context(article, request.user),
             **comments_context(article, request.user),
         },

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% blocktranslate with gp=race.name %}Прогнозы: {{ gp }}{% endblocktranslate %} {{ season }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with gp=race.name %}Прогнозы читателей на {{ gp }}: подиум, победитель F1.5 и очки каждого прогнозиста.{% endblocktranslate %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">
   <span class="exclusive">{% blocktranslate with y=season n=race.round %}Прогнозы, сезон {{ y }}, этап {{ n }}{% endblocktranslate %}</span>

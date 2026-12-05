@@ -40,7 +40,7 @@ def test_device_preview_ignores_foreign_urls(client):
 
 
 @pytest.mark.parametrize("name", ["core:styleguide", "core:styleguide_devices"])
-def test_dev_pages_do_not_exist_in_production(client, name):
+def test_dev_pages_do_not_exist_in_production(client, db, name):
     assert client.get(reverse(name)).status_code == 404
 
 
@@ -77,7 +77,7 @@ def test_unknown_concept_is_404(client):
     assert client.get(reverse("core:concept", args=["neon"])).status_code == 404
 
 
-def test_concepts_do_not_exist_in_production(client):
+def test_concepts_do_not_exist_in_production(client, db):
     assert client.get(reverse("core:concept", args=["tabloid"])).status_code == 404
 
 

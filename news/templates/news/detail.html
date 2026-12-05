@@ -1,7 +1,21 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 {% block title %}{{ article.title }} · {{ SITE_NAME }}{% endblock %}
 {% block description %}{{ article.lead|default:article.title|truncatechars:160 }}{% endblock %}
+{% block robots %}{% if not article.is_public %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
+{% block og %}
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ seo.canonical }}">
+  <meta property="og:image" content="{% if share_image %}{{ share_image }}{% else %}{{ seo.image }}{% endif %}">
+  <meta property="og:image:width" content="{% if share_image %}{{ article.cover_w }}{% else %}1200{% endif %}">
+  <meta property="og:image:height" content="{% if share_image %}{{ article.cover_h }}{% else %}630{% endif %}">
+  {% if share_image %}<meta property="og:image:alt" content="{{ article.cover_alt }}">{% endif %}
+  {% if article.published_at %}<meta property="article:published_time" content="{{ article.published_at|date:'c' }}">{% endif %}
+  <meta property="article:modified_time" content="{{ article.updated_at|date:'c' }}">
+  {% for t in tags %}<meta property="article:tag" content="{{ t.name }}">{% endfor %}
+  <meta name="twitter:card" content="summary_large_image">
+  {% if ld %}{{ ld|ld_json }}{% endif %}
+{% endblock %}
 {% block content %}
 <article class="story" style="--accent: {{ accent }}" lang="{{ article.lang }}">
   {% if not article.is_public %}
@@ -50,7 +64,7 @@
   {% include "news/_comments.html" %}
 
   {% if related %}
-  <section class="wrap news related" aria-labelledby="related-title">
+  <section class="wrap news related later" aria-labelledby="related-title">
     <div class="sec-head"><h2 id="related-title">{% translate 'Ещё по теме' %}</h2><a href="{% url 'news:list' %}">{% translate 'Все новости' %}</a></div>
     <div class="news-grid three">{% for a in related %}{% include "news/_clip.html" %}{% endfor %}</div>
   </section>

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ driver.full_name }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with n=driver.full_name y=season %}{{ n }}: места в F1 и F1.5, очки по этапам и результаты сезона {{ y }}.{% endblocktranslate %}{% endblock %}
 {% block content %}
 <section class="wrap hero" style="--team: {{ team.color|default:'#000' }}">
   <span class="bignum{% if not driver.number %} code{% endif %}" aria-hidden="true">{% if driver.number %}{{ driver.number }}{% else %}{{ driver.code }}{% endif %}</span>

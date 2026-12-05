@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ team.name }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with n=team.name y=season %}{{ n }}: места в Кубке конструкторов F1 и F1.5, пилоты и результаты сезона {{ y }}.{% endblocktranslate %}{% endblock %}
 {% block content %}
 <section class="wrap hero" style="--team: {{ team.color }}">
   <span class="bignum code" aria-hidden="true">P{{ f1.position }}</span>

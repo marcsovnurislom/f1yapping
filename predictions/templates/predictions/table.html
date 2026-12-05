@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate 'Таблица прогнозистов' %} {{ season }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with y=season %}Таблица прогнозистов F(1Y)apping, сезон {{ y }}: кто лучше всех угадывает подиумы.{% endblocktranslate %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">
   <span class="exclusive">{% blocktranslate with y=season n=scored_rounds %}Сезон {{ y }}, посчитано этапов: {{ n }}{% endblocktranslate %}</span>

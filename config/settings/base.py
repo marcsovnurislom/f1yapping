@@ -23,6 +23,7 @@ DJANGO_APPS = [
     "django.contrib.messages",
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "django.forms",  # lets templates/django/forms/* override form rendering
 ]
 THIRD_PARTY_APPS = [
@@ -44,6 +45,9 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    # compresses pages; above every middleware that edits the body. CSRF tokens are masked per
+    # request, which is Django's answer to BREACH.
+    "django.middleware.gzip.GZipMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -52,6 +56,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
+    "core.seo.ShareMetaMiddleware",  # og:/twitter: tags from the page's own title and description
     "axes.middleware.AxesMiddleware",  # last: it turns a lockout into the "locked" page
 ]
 
@@ -73,6 +78,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 "core.context_processors.site",
+                "core.seo.context",
             ],
         },
     },
@@ -115,18 +121,28 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+# Put the CSS into each page instead of linking it: one round trip less before the first paint.
+INLINE_CSS = env.bool("INLINE_CSS", default=False)
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+SERVE_MEDIA = env.bool("SERVE_MEDIA", default=False)  # let Django serve uploads with DEBUG=False
 
 # Tailwind standalone CLI (no Node): css source and output inside static/.
 TAILWIND_CLI_SRC_CSS = "assets/css/source.css"
 TAILWIND_CLI_DIST_CSS = "css/site.css"
 
 SITE_NAME = "F(1Y)apping"
+# The public address, for canonical links, the sitemap, RSS and Telegram posts
+# (e.g. https://f1yapping.example). Empty = the host of the current request.
+SITE_URL = env("SITE_URL", default="")
+
+# Telegram autoposting: both empty = off. The bot must be an admin of the channel.
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
+TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="")  # @channelname or -100…
 
 # News uploads: covers and pictures in articles.
 NEWS_UPLOAD_MAX_BYTES = 10 * 1024 * 1024

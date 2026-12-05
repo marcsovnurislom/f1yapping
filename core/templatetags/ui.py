@@ -54,3 +54,15 @@ def gap(points: int | float, leader_points: int | float) -> str:
     if diff <= 0:
         return "—"
     return f"+{diff:g}"
+
+
+@register.filter
+def ld_json(value) -> str:
+    """A <script type="application/ld+json"> block; <, > and & are escaped so it cannot end the tag."""
+    import json
+
+    from django.utils.safestring import mark_safe
+
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return mark_safe(f'<script type="application/ld+json">{text}</script>')

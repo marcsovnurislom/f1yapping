@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Сюда только с пропуском' %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="wrap error-page">
+  <p class="error-code" aria-hidden="true">403</p>
+  <div>
+    <span class="exclusive">{% translate 'Ошибка 403' %}</span>
+    <h1 class="headline">{% translate 'Сюда только с пропуском' %}</h1>
+    <p class="lede">{% translate 'Это зона паддока для своих. Если вы автор или админ, войдите под своим логином.' %}</p>
+    <div class="error-links">
+      {% if not user.is_authenticated %}<a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn">{% translate 'Войти' %}</a>{% endif %}
+      <a href="{% url 'core:home' %}" class="more">{% translate 'На главную' %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

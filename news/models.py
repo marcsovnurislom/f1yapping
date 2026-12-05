@@ -197,3 +197,29 @@ def reaction_counts(article: Article) -> dict[str, int]:
         **{kind: Count("id", filter=Q(kind=kind)) for kind in Reaction.Kind.values}
     )
     return {kind: found[kind] for kind in Reaction.Kind.values}
+
+
+class TelegramPost(models.Model):
+    """An article queued for the Telegram channel. Sent by the scheduler (`telegram_post`),
+    never inside a web request; a failed send is retried a few times."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("ждёт")
+        SENT = "sent", _("отправлен")
+        FAILED = "failed", _("не отправлен")
+
+    article = models.OneToOneField(Article, on_delete=models.CASCADE, related_name="telegram_post")
+    status = models.CharField(_("статус"), max_length=8, choices=Status.choices, default=Status.PENDING)
+    attempts = models.PositiveSmallIntegerField(_("попыток"), default=0)
+    message_id = models.BigIntegerField(_("id сообщения"), null=True, blank=True)
+    error = models.TextField(_("ошибка"), blank=True)
+    created_at = models.DateTimeField(_("в очереди с"), auto_now_add=True)
+    sent_at = models.DateTimeField(_("отправлен"), null=True, blank=True)
+
+    class Meta:
+        ordering = ["created_at"]
+        verbose_name = _("пост в Telegram")
+        verbose_name_plural = _("посты в Telegram")
+
+    def __str__(self):
+        return f"{self.article} · {self.get_status_display()}"

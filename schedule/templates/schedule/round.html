@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ race.name }} {{ race.season_id }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with gp=race.name y=race.season_id %}{{ gp }} {{ y }}: результаты гонки, спринта и квалификации, места в F1 и F1.5.{% endblocktranslate %}{% endblock %}
 {% block next_event %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">

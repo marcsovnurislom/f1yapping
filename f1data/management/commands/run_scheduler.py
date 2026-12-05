@@ -28,6 +28,10 @@ class Command(BaseCommand):
                 call_command("publish_scheduled", stdout=self.stdout)
             except Exception as exc:  # keep the worker alive
                 self.stderr.write(f"publish failed: {exc}")
+            try:
+                call_command("telegram_post", stdout=self.stdout)
+            except Exception as exc:  # keep the worker alive
+                self.stderr.write(f"telegram failed: {exc}")
             if timezone.now() >= next_sync:
                 try:
                     call_command("sync_f1", stdout=self.stdout, stderr=self.stderr)

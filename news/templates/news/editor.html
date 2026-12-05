@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n %}
 {% block title %}{% if is_new %}{% translate 'Новая статья' %}{% else %}{{ article.title }}{% endif %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
 {% block next_event %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'vendor/cropperjs/cropper.min.css' %}">{% endblock %}
 {% block content %}

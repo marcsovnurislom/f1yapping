@@ -324,6 +324,9 @@ def publish(article: Article, now: datetime | None = None) -> Article:
     if article.published_at is None or article.published_at > now:
         article.published_at = now
     article.save(update_fields=["status", "published_at", "updated_at"])
+    from . import telegram
+
+    telegram.queue(article)
     return article
 
 
@@ -356,9 +359,14 @@ def archive(article: Article) -> Article:
 def publish_due(now: datetime | None = None) -> int:
     """The scheduler's job: scheduled articles whose time has come become published."""
     now = now or timezone.now()
-    return Article.objects.filter(status=Article.Status.SCHEDULED, published_at__lte=now).update(
-        status=Article.Status.PUBLISHED, updated_at=now
-    )
+    due = list(Article.objects.filter(status=Article.Status.SCHEDULED, published_at__lte=now))
+    Article.objects.filter(pk__in=[a.pk for a in due]).update(status=Article.Status.PUBLISHED, updated_at=now)
+    from . import telegram
+
+    for article in due:
+        article.status = Article.Status.PUBLISHED
+        telegram.queue(article)
+    return len(due)
 
 
 def ready_problems(article: Article) -> list[str]:

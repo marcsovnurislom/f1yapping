@@ -25,6 +25,7 @@
 </section>
 <section class="wrap news">
   {% if page.object_list %}
+    <h2 class="sr-only">{% translate 'Статьи автора' %}</h2>
     <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
     {% if page.has_other_pages %}
       <nav class="pager" aria-label="{% translate 'Страницы' %}">

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% if q %}{{ q }} · {% endif %}{% translate 'Поиск' %} · {{ SITE_NAME }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
 {% block content %}
 <section class="wrap page-top">
   <span class="exclusive">{% translate 'Поиск' %}</span>
@@ -14,6 +15,7 @@
 </section>
 <section class="wrap news">
   {% if page.object_list %}
+    <h2 class="sr-only">{% translate 'Результаты поиска' %}</h2>
     <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
     {% if page.has_other_pages %}
       <nav class="pager" aria-label="{% translate 'Страницы' %}">

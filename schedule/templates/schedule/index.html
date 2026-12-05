@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate 'Расписание' %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% translate 'Расписание сезона Формулы 1: все сессии каждого этапа в вашем часовом поясе.' %}{% endblock %}
 {% block next_event %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">

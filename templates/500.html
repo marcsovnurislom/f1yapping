@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+{# Rendered without the request context (no menu, no translations): the site itself may be what failed. Bilingual on purpose. #}
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>500 · F(1Y)apping</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'css/sborka.css' %}">
+</head>
+<body>
+  <main class="wrap error-page">
+    <p class="error-code" aria-hidden="true">500</p>
+    <div>
+      <span class="exclusive">Ошибка 500</span>
+      <h1 class="headline">Двигатель задымил</h1>
+      <p class="lede">Что-то сломалось на нашей стороне. Механики уже бегут с огнетушителем. Обновите страницу через минуту.</p>
+      <p class="lede" lang="en">Something broke on our side. The mechanics are running with an extinguisher. Try again in a minute.</p>
+      <div class="error-links"><a href="/" class="btn">На главную / Home</a></div>
+    </div>
+  </main>
+</body>
+</html>

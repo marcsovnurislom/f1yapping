@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% blocktranslate with u=person.username %}Прогнозист {{ u }}{% endblocktranslate %} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with u=person.username %}Прогнозы {{ u }} на подиумы Формулы 1 и победителей F1.5.{% endblocktranslate %}{% endblock %}
 {% block content %}
 <section class="wrap auth author-top">
   <div class="auth-copy">

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate 'Прошедшие этапы' %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% translate 'Прошедшие этапы сезона: подиумы Формулы 1 и победители F1.5.' %}{% endblock %}
 {% block next_event %}{% endblock %}
 {% block content %}
 <section class="page-top wrap">

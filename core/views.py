@@ -122,3 +122,30 @@ def concept(request: HttpRequest, name: str) -> HttpResponse:
         nav = "a"
     context = {**concept_context(), "current": name, "nav": nav, "nav_variants": NAV_VARIANTS}
     return render(request, f"core/concepts/{name}.html", context)
+
+
+def robots_txt(request: HttpRequest) -> HttpResponse:
+    """Everything public is open; accounts, the editor, forms and drafts are not for crawlers."""
+    from .seo import absolute
+
+    closed = [
+        "/admin/",
+        "/*/admin/",
+        "/*/accounts/",
+        "/*/news/write/",
+        "/*/news/mine/",
+        "/*/news/images/",
+        "/*/news/comments/",
+        "/*/news/search/",
+        "/*/predict/submit/",
+        "/*/soon/",
+        "/*/styleguide/",
+        "/i18n/",
+    ]
+    lines = [
+        "User-agent: *",
+        *[f"Disallow: {path}" for path in closed],
+        "",
+        f"Sitemap: {absolute(request, '/sitemap.xml')}",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")

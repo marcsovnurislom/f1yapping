@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block title %}{% translate 'Лаборатория F1.X' %}{% if season %} {{ season }}{% endif %} · {{ SITE_NAME }}{% endblock %}
 {% block description %}{% if headline %}{{ headline }}{% else %}{% translate 'Соберите свой чемпионат Формулы 1: уберите любые команды и посмотрите, кто стал бы чемпионом.' %}{% endif %}{% endblock %}
-{% block head %}{% if og_image %}
+{% block og %}{% if og_image %}
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ headline }}">
   <meta property="og:description" content="{% translate 'Лаборатория F1.X: соберите свой чемпионат' %}">
@@ -12,7 +12,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ og_image }}">
-{% endif %}{% endblock %}
+{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
 {% if season %}
   {% include "standings/_lab.html" %}

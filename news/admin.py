@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
-from .models import Article, ArticleImage, Comment, Reaction
+from .models import Article, ArticleImage, Comment, Reaction, TelegramPost
 
 
 class CommentInline(admin.TabularInline):
@@ -53,3 +53,17 @@ class ReactionAdmin(admin.ModelAdmin):
 @admin.register(ArticleImage)
 class ArticleImageAdmin(admin.ModelAdmin):
     list_display = ("file", "width", "height", "uploaded_by", "created_at")
+
+
+@admin.register(TelegramPost)
+class TelegramPostAdmin(admin.ModelAdmin):
+    list_display = ("article", "status", "attempts", "created_at", "sent_at")
+    list_filter = ("status",)
+    readonly_fields = ("article", "status", "attempts", "message_id", "error", "created_at", "sent_at")
+    actions = ("retry",)
+
+    @admin.action(description=_("Отправить ещё раз"))
+    def retry(self, request, queryset):
+        queryset.exclude(status=TelegramPost.Status.SENT).update(
+            status=TelegramPost.Status.PENDING, attempts=0, error=""
+        )
