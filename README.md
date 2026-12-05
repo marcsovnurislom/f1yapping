@@ -5,7 +5,29 @@ Django 5.2 LTS · Tailwind CSS 4 (standalone CLI, без Node) · HTMX · Alpine
 
 > Сатира. Не связано с Formula 1, FOM или FIA.
 
-## Быстрый старт (Windows, Git Bash)
+## Запуск для друзей (без настройки)
+
+**Вариант 1 — ничего не ставить, прямо в браузере.**
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/marcsovnurislom/f1yapping)
+Нажмите кнопку, подождите 2–3 минуты: GitHub сам поставит всё и откроет сайт во вкладке
+(если не открылся — вкладка «Ports», порт 8000). Бесплатно в пределах лимита GitHub.
+
+**Вариант 2 — у себя на компьютере.** Нужен только Python 3.12+ (https://www.python.org/downloads/,
+на Windows при установке отметьте «Add python.exe to PATH»).
+
+```bash
+git clone https://github.com/marcsovnurislom/f1yapping.git
+cd f1yapping
+start.bat          # Windows: или просто двойной клик по start.bat
+./start.sh         # macOS / Linux
+```
+
+Скрипт сам создаст `.venv`, поставит пакеты, базу SQLite, загрузит данные сезона F1 из файлов
+в репозитории (`fixtures/jolpica`, интернет к API не нужен) и откроет http://127.0.0.1:8000/.
+Повторный запуск — тот же `start.bat`, он быстрый. Остановить — Ctrl+C.
+CSS уже собран и лежит в репозитории, Tailwind скачивать не нужно.
+
+## Быстрый старт для разработки (Windows, Git Bash)
 
 ```bash
 python -m venv .venv

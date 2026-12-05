@@ -7,7 +7,13 @@ DEBUG = env.bool("DEBUG", default=True)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
 INTERNAL_IPS = ["127.0.0.1"]
-if env.bool("DEBUG_TOOLBAR", default=True):
+try:  # the toolbar comes with requirements-dev.txt; a plain quick start runs without it
+    import debug_toolbar  # noqa: F401
+
+    TOOLBAR_INSTALLED = True
+except ImportError:
+    TOOLBAR_INSTALLED = False
+if TOOLBAR_INSTALLED and env.bool("DEBUG_TOOLBAR", default=True):
     INSTALLED_APPS += ["debug_toolbar"]
     MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
     DEBUG_TOOLBAR_CONFIG = {"SHOW_COLLAPSED": True}

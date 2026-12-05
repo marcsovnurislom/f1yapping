@@ -31,4 +31,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python manage.py makemigrations --check --dry-run --settings=config.settings.test
+      - name: Committed static/css/site.css is up to date (friends run the site without building it)
+        run: |
+          python manage.py tailwind build
+          git diff --exit-code static/css/site.css
       - run: pytest --cov=. --cov-report=term-missing
