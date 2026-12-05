@@ -22,6 +22,7 @@
   {% include "partials/header.html" %}
   {% block next_event %}{% include "partials/next_event.html" with event=next_event %}{% endblock %}
 
+  {% include "partials/messages.html" %}
   <main id="main">
     {% block content %}{% endblock %}
   </main>

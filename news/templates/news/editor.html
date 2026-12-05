@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% if is_new %}{% translate 'Новая статья' %}{% else %}{{ article.title }}{% endif %} · {{ SITE_NAME }}{% endblock %}
+{% block next_event %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/cropperjs/cropper.min.css' %}">{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="form editor" id="article-form" novalidate
+      data-upload-url="{% url 'news:upload_image' %}"
+      data-msg-caption="{% translate 'Подпишите каждую картинку в тексте: подпись станет и описанием для незрячих.' %}"
+      data-msg-saving="{% translate 'Сохраняем…' %}">
+  {% csrf_token %}
+  {{ form.body }}{{ form.crop_x }}{{ form.crop_y }}{{ form.crop_w }}{{ form.crop_h }}
+  <div class="wrap editor-grid">
+    <div class="editor-main">
+      <p class="editor-status">
+        {% if is_new %}<span class="state draft">{% translate 'Новая статья' %}</span>
+        {% else %}<span class="state {{ article.status }}">{{ article.get_status_display }}</span>
+          {% if article.status == "scheduled" %}<time datetime="{{ article.published_at|date:'c' }}" data-local>{{ article.published_at|date:"j E, H:i" }} UTC</time>{% endif %}
+          <a href="{{ article.get_absolute_url }}">{% if article.is_public %}{% translate 'Открыть на сайте' %}{% else %}{% translate 'Предпросмотр' %}{% endif %}</a>
+        {% endif %}
+      </p>
+      {% if form.non_field_errors or body_errors %}
+        <div class="form-errors" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}{% for e in body_errors %}<p>{{ e }}</p>{% endfor %}</div>
+      {% endif %}
+      <p class="form-errors" role="alert" id="js-error" hidden></p>
+
+      <label class="sr" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      {% for e in form.title.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      <label class="sr" for="{{ form.lead.id_for_label }}">{{ form.lead.label }}</label>
+      {{ form.lead }}
+      {% for e in form.lead.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+      <div class="ej-frame">
+        <p class="ej-hint">{% translate 'Текст. Новый блок: Enter, затем «+» слева: подзаголовок, список, цитата, картинка. У картинки обязательна подпись.' %}</p>
+        <div id="editorjs" class="ej" data-placeholder="{% translate 'Начните с главного…' %}"></div>
+        <noscript><p class="field-error">{% translate 'Редактору нужен JavaScript.' %}</p></noscript>
+      </div>
+    </div>
+
+    <aside class="editor-side">
+      <fieldset class="side-box">
+        <legend>{% translate 'Обложка 16:9' %}</legend>
+        <div class="cover-now"{% if not article.has_cover %} hidden{% endif %}>{% if article.has_cover %}<img src="{{ article.cover_sm.url }}" alt="" width="400" height="225">{% endif %}</div>
+        <div class="crop" hidden><img alt="{% translate 'Выбор кадра обложки' %}" id="crop-img"></div>
+        {{ form.cover.as_field_group }}
+        {{ form.cover_alt.as_field_group }}
+      </fieldset>
+
+      <fieldset class="side-box choice">
+        <legend>{{ form.lang.label }}</legend>
+        {% for r in form.lang %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}
+      </fieldset>
+      <fieldset class="side-box choice">
+        <legend>{{ form.stamp.label }}</legend>
+        {% for r in form.stamp %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}
+      </fieldset>
+
+      <fieldset class="side-box tags-box">
+        <legend>{% translate 'Теги' %}</legend>
+        <label class="sr" for="tag-filter">{% translate 'Найти пилота или команду' %}</label>
+        <input type="search" id="tag-filter" class="tag-filter" placeholder="{% translate 'Найти пилота или команду' %}" autocomplete="off">
+        <p class="tag-group">{{ form.teams.label }}</p>
+        <div class="chips">{% for c in form.teams %}<label class="chip">{{ c.tag }}<span>{{ c.choice_label }}</span></label>{% endfor %}</div>
+        <p class="tag-group">{{ form.drivers.label }}</p>
+        <div class="chips">{% for c in form.drivers %}<label class="chip">{{ c.tag }}<span>{{ c.choice_label }}</span></label>{% endfor %}</div>
+      </fieldset>
+
+      <fieldset class="side-box">
+        <legend>{% translate 'Выход в эфир' %}</legend>
+        {{ form.publish_at.as_field_group }}
+        <div class="actions">
+          {% with s=article.status %}
+          {% if is_new or s == "draft" %}
+            <button type="submit" name="action" value="publish" class="btn">{% translate 'Опубликовать' %}</button>
+            <button type="submit" name="action" value="schedule" class="sticker">{% translate 'Запланировать' %}</button>
+            <button type="submit" name="action" value="preview" class="sticker">{% translate 'Предпросмотр' %}</button>
+            <button type="submit" name="action" value="save" class="sticker">{% translate 'Сохранить черновик' %}</button>
+          {% elif s == "scheduled" %}
+            <button type="submit" name="action" value="save" class="btn">{% translate 'Сохранить' %}</button>
+            <button type="submit" name="action" value="schedule" class="sticker">{% translate 'Перенести' %}</button>
+            <button type="submit" name="action" value="publish" class="sticker">{% translate 'Опубликовать сейчас' %}</button>
+            <button type="submit" name="action" value="draft" class="sticker">{% translate 'Снять с расписания' %}</button>
+          {% elif s == "published" %}
+            <button type="submit" name="action" value="save" class="btn">{% translate 'Сохранить изменения' %}</button>
+            <button type="submit" name="action" value="draft" class="sticker">{% translate 'Снять с публикации' %}</button>
+          {% else %}
+            <button type="submit" name="action" value="publish" class="btn">{% translate 'Опубликовать снова' %}</button>
+            <button type="submit" name="action" value="draft" class="sticker">{% translate 'Вернуть в черновики' %}</button>
+          {% endif %}
+          {% endwith %}
+        </div>
+      </fieldset>
+      {% if not is_new and article.status != "archived" %}
+        <p class="archive-link"><button type="submit" form="archive-form" class="link-danger">{% translate 'Удалить (в архив)' %}</button></p>
+      {% endif %}
+    </aside>
+  </div>
+</form>
+{% if not is_new %}<form id="archive-form" action="{% url 'news:archive' article.slug %}" method="post" data-confirm="{% translate 'Убрать статью в архив? Читатели перестанут её видеть.' %}">{% csrf_token %}</form>{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/editorjs/editorjs.umd.js' %}" defer></script>
+<script src="{% static 'vendor/editorjs/header.umd.js' %}" defer></script>
+<script src="{% static 'vendor/editorjs/list.umd.js' %}" defer></script>
+<script src="{% static 'vendor/editorjs/quote.umd.js' %}" defer></script>
+<script src="{% static 'vendor/editorjs/image.umd.js' %}" defer></script>
+<script src="{% static 'vendor/cropperjs/cropper.min.js' %}" defer></script>
+<script src="{% static 'js/editor.js' %}" defer></script>
+{% endblock %}

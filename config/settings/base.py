@@ -28,6 +28,7 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     "django_htmx",
     "django_tailwind_cli",
+    "axes",
 ]
 LOCAL_APPS = [
     "core",
@@ -35,6 +36,7 @@ LOCAL_APPS = [
     "f1data",
     "standings",
     "schedule",
+    "news",
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -49,6 +51,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
+    "axes.middleware.AxesMiddleware",  # last: it turns a lockout into the "locked" page
 ]
 
 FORM_RENDERER = "django.forms.renderers.TemplatesSetting"
@@ -80,6 +83,19 @@ DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=60)
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",  # first: refuses a locked-out login before checking it
+    "django.contrib.auth.backends.ModelBackend",
+]
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "core:home"
+
+# django-axes: 5 wrong passwords for one login from one address = 1 hour pause.
+AXES_FAILURE_LIMIT = env.int("AXES_FAILURE_LIMIT", default=5)
+AXES_COOLOFF_TIME = 1  # hours
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
+AXES_RESET_ON_SUCCESS = True
+AXES_LOCKOUT_CALLABLE = "accounts.views.locked"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -110,3 +126,9 @@ TAILWIND_CLI_SRC_CSS = "assets/css/source.css"
 TAILWIND_CLI_DIST_CSS = "css/site.css"
 
 SITE_NAME = "F(1Y)apping"
+
+# News uploads: covers and pictures in articles.
+NEWS_UPLOAD_MAX_BYTES = 10 * 1024 * 1024
+NEWS_COVER_WIDTHS = (1600, 800, 400)
+NEWS_COMMENT_PAUSE_SECONDS = 20  # one comment per 20 s per user
+NEWS_COMMENTS_PER_HOUR = 30

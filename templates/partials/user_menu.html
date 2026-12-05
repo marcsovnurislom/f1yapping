@@ -1,0 +1,11 @@
+{% load i18n %}{% if user.is_authenticated %}
+<details class="who-menu">
+  <summary class="sticker login-c" aria-label="{% blocktranslate with u=user.username %}Меню пользователя {{ u }}{% endblocktranslate %}"><span class="ava" aria-hidden="true">{{ user.username|first|upper }}</span>{{ user.username|truncatechars:14 }}</summary>
+  <div class="who-list">
+    <a href="{% url 'accounts:profile' %}">{% translate 'Профиль' %}</a>
+    {% if roles.author %}<a href="{% url 'news:mine' %}">{% translate 'Мои статьи' %}</a><a href="{% url 'news:write' %}">{% translate 'Написать статью' %}</a>{% endif %}
+    {% if roles.admin %}<a href="{% url 'admin:index' %}">{% translate 'Админка' %}</a>{% endif %}
+    <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit">{% translate 'Выйти' %}</button></form>
+  </div>
+</details>
+{% else %}<a href="{{ auth_urls.login }}" class="sticker login-c">{% translate 'Войти' %}</a>{% endif %}

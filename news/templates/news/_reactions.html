@@ -1,0 +1,13 @@
+{% load i18n %}<section class="reacts" id="reactions" aria-labelledby="reacts-title">
+  <h2 id="reacts-title">{% translate 'Реакция пит-уолла' %}</h2>
+  {% if user.is_authenticated and article.is_public %}
+    <form action="{% url 'news:react' article.slug %}" method="post" hx-post="{% url 'news:react' article.slug %}" hx-target="#reactions" hx-swap="outerHTML" class="react-row">
+      {% csrf_token %}
+      {% for r in reactions %}<button type="submit" name="kind" value="{{ r.kind }}" class="react" aria-pressed="{{ r.pressed|yesno:'true,false' }}"><span class="e" aria-hidden="true">{{ r.emoji }}</span><span class="l">{{ r.label }}</span><b>{{ r.count }}</b></button>{% endfor %}
+    </form>
+    <p class="react-hint">{% translate 'Одна реакция на читателя. Нажмите ещё раз, чтобы убрать.' %}</p>
+  {% else %}
+    <div class="react-row">{% for r in reactions %}<span class="react"><span class="e" aria-hidden="true">{{ r.emoji }}</span><span class="l">{{ r.label }}</span><b>{{ r.count }}</b></span>{% endfor %}</div>
+    {% if article.is_public %}<p class="react-hint"><a href="{% url 'accounts:login' %}?next={{ article.get_absolute_url|urlencode }}%23reactions">{% translate 'Войдите' %}</a>{% translate ', чтобы выбрать свою.' %}</p>{% endif %}
+  {% endif %}
+</section>

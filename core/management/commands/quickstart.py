@@ -50,7 +50,7 @@ class Command(BaseCommand):
                 self.stdout.write(f"    {year}: already loaded")
                 continue
             call_command("sync_f1", str(year), from_snapshot=True, stdout=self.stdout)
-        if "news" in settings.INSTALLED_APPS:
+        if "news" in settings.INSTALLED_APPS and settings.DEBUG:  # demo users and articles, local only
             call_command("seed_demo", stdout=self.stdout)
         if not serve:
             self.stdout.write(self.style.SUCCESS("Ready. Run: python manage.py runserver"))

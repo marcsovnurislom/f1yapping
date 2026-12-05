@@ -3,22 +3,200 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 15:57+0500\n"
+"POT-Creation-Date: 2026-12-05 17:15+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\config\settings\base.py:92
+#: .\accounts\forms.py:15
+msgid ""
+"Латиница, цифры и @ . + - _, до 150 символов. Его увидят под комментариями."
+msgstr ""
+"Latin letters, digits and @ . + - _, up to 150 characters. It is shown under"
+" your comments."
+
+#: .\accounts\forms.py:20 .\accounts\forms.py:31
+msgid "Логин"
+msgstr "Username"
+
+#: .\accounts\forms.py:22
+msgid "Не короче 8 символов, не только цифры и не «qwerty123»."
+msgstr "At least 8 characters, not only digits, and not “qwerty123”."
+
+#: .\accounts\forms.py:28
+msgid "Логин или пароль не подходят. Регистр букв важен."
+msgstr "Wrong username or password. Letter case matters."
+
+#: .\accounts\roles.py:52
+msgid "Админ"
+msgstr "Admin"
+
+#: .\accounts\roles.py:54 .\news\templates\news\mine.html:20
+msgid "Автор"
+msgstr "Author"
+
+#: .\accounts\roles.py:55
+msgid "Читатель"
+msgstr "Reader"
+
+#: .\accounts\templates\accounts\locked.html:3
+msgid "Пауза"
+msgstr "Pause"
+
+#: .\accounts\templates\accounts\locked.html:6
+msgid "Красный флаг"
+msgstr "Red flag"
+
+#: .\accounts\templates\accounts\locked.html:7
+msgid "Слишком много неверных паролей"
+msgstr "Too many wrong passwords"
+
+#: .\accounts\templates\accounts\locked.html:8
+msgid ""
+"Вход для этого логина с вашего адреса закрыт на час. Это защита от перебора "
+"паролей, а не наказание. Почти."
+msgstr ""
+"Logging in to this account from your address is closed for an hour. It "
+"protects against password guessing, it is not a penalty. Mostly."
+
+#: .\accounts\templates\accounts\locked.html:9
+#: .\core\templates\core\soon.html:9
+msgid "На главную"
+msgstr "Back to the front page"
+
+#: .\accounts\templates\accounts\login.html:3 .\core\views.py:38
+msgid "Вход"
+msgstr "Log in"
+
+#: .\accounts\templates\accounts\login.html:7
+msgid "Паддок"
+msgstr "Paddock"
+
+#: .\accounts\templates\accounts\login.html:8
+msgid "Предъявите пропуск"
+msgstr "Show your pass"
+
+#: .\accounts\templates\accounts\login.html:9
+msgid ""
+"Вход нужен, чтобы комментировать, ставить реакции и, если вы автор, писать "
+"статьи."
+msgstr "Log in to comment, react and, if you are an author, write articles."
+
+#: .\accounts\templates\accounts\login.html:10
+msgid "Пропуска нет?"
+msgstr "No pass yet?"
+
+#: .\accounts\templates\accounts\login.html:10
+msgid "Получить за минуту"
+msgstr "Get one in a minute"
+
+#: .\accounts\templates\accounts\login.html:15
+msgid "Пропуск"
+msgstr "Pass"
+
+#: .\accounts\templates\accounts\login.html:21
+#: .\accounts\templates\accounts\signup.html:10
+#: .\templates\partials\header.html:24
+#: .\templates\partials\legacy_header.html:31
+#: .\templates\partials\legacy_header.html:72
+#: .\templates\partials\user_menu.html:11
+msgid "Войти"
+msgstr "Log in"
+
+#: .\accounts\templates\accounts\profile.html:7
+#: .\templates\partials\user_menu.html:5
+msgid "Профиль"
+msgstr "Profile"
+
+#: .\accounts\templates\accounts\profile.html:9
+#, python-format
+msgid "В паддоке с %(d)s."
+msgstr "In the paddock since %(d)s."
+
+#: .\accounts\templates\accounts\profile.html:11
+#: .\news\templates\news\list.html:14 .\news\templates\news\mine.html:9
+#: .\news\templates\news\mine.html:38 .\templates\partials\user_menu.html:6
+msgid "Написать статью"
+msgstr "Write an article"
+
+#: .\accounts\templates\accounts\profile.html:12
+#: .\news\templates\news\mine.html:3 .\news\templates\news\mine.html:7
+#: .\templates\partials\user_menu.html:6
+msgid "Мои статьи"
+msgstr "My articles"
+
+#: .\accounts\templates\accounts\profile.html:13
+#: .\templates\partials\user_menu.html:7
+msgid "Админка"
+msgstr "Admin"
+
+#: .\accounts\templates\accounts\profile.html:14
+#: .\templates\partials\user_menu.html:8
+msgid "Выйти"
+msgstr "Log out"
+
+#: .\accounts\templates\accounts\profile.html:25
+msgid "Опубликовано"
+msgstr "Published"
+
+#: .\accounts\templates\accounts\profile.html:26
+msgid "Черновики"
+msgstr "Drafts"
+
+#: .\accounts\templates\accounts\profile.html:27
+msgid "Запланировано"
+msgstr "Scheduled"
+
+#: .\accounts\templates\accounts\profile.html:30
+msgid ""
+"Читатель: комментарии и реакции. Чтобы писать статьи, попросите "
+"администратора выдать роль автора."
+msgstr ""
+"Reader: comments and reactions. To write articles, ask an admin for the "
+"author role."
+
+#: .\accounts\templates\accounts\signup.html:3
+#: .\templates\partials\legacy_header.html:32
+#: .\templates\partials\legacy_header.html:73
+msgid "Регистрация"
+msgstr "Sign up"
+
+#: .\accounts\templates\accounts\signup.html:7
+msgid "Новичок"
+msgstr "Rookie"
+
+#: .\accounts\templates\accounts\signup.html:8
+msgid "Получите пропуск в паддок"
+msgstr "Get your paddock pass"
+
+#: .\accounts\templates\accounts\signup.html:9
+msgid "Только логин и пароль. Почту не спрашиваем: спам нам пишут и без вас."
+msgstr ""
+"Just a username and a password. No e-mail: we get enough spam already."
+
+#: .\accounts\templates\accounts\signup.html:10
+msgid "Пропуск уже есть?"
+msgstr "Already have a pass?"
+
+#: .\accounts\templates\accounts\signup.html:15
+msgid "Новый пропуск"
+msgstr "New pass"
+
+#: .\accounts\templates\accounts\signup.html:22
+msgid "Получить пропуск"
+msgstr "Get the pass"
+
+#: .\config\settings\base.py:108
 msgid "Русский"
 msgstr "Russian"
 
-#: .\config\settings\base.py:92
+#: .\config\settings\base.py:108
 msgid "English"
 msgstr "English"
 
-#: .\core\forms.py:26
+#: .\core\forms.py:26 .\news\forms.py:43
 msgid "Заголовок"
 msgstr "Headline"
 
@@ -30,7 +208,7 @@ msgstr "Up to 120 characters. The more absurd, the better."
 msgid "Лид"
 msgstr "Lead"
 
-#: .\core\forms.py:29
+#: .\core\forms.py:29 .\news\forms.py:59
 msgid "Язык статьи"
 msgstr "Article language"
 
@@ -50,7 +228,8 @@ msgstr "Unavailable field"
 msgid "Главная"
 msgstr "Home"
 
-#: .\core\navigation.py:22 .\core\views.py:31
+#: .\core\navigation.py:22 .\core\views.py:31 .\news\apps.py:8
+#: .\news\templates\news\list.html:3
 msgid "Новости"
 msgstr "News"
 
@@ -114,7 +293,8 @@ msgstr "4 km/h on a crane hook"
 msgid "Самый быстрый момент гонки для команды «%(team)s»."
 msgstr "The fastest moment of the race for “%(team)s”."
 
-#: .\core\templates\core\home.html:18
+#: .\core\templates\core\home.html:18 .\news\templates\news\detail.html:19
+#: .\news\templates\news\mine.html:6
 msgid "Редакция"
 msgstr "Editorial desk"
 
@@ -131,20 +311,21 @@ msgstr "Read the full story"
 msgid "Перехвачено по радио"
 msgstr "Caught on team radio"
 
-#: .\core\templates\core\home.html:34
+#: .\core\templates\core\home.html:34 .\news\templates\news\list.html:7
 msgid "Свежие сплетни"
 msgstr "Fresh gossip"
 
-#: .\core\templates\core\home.html:34
+#: .\core\templates\core\home.html:34 .\news\templates\news\detail.html:54
 msgid "Все новости"
 msgstr "All news"
 
-#: .\core\templates\core\home.html:38 .\templates\components\stamp.html:2
+#: .\core\templates\core\home.html:38 .\news\models.py:38
+#: .\news\templates\news\_clip.html:2 .\templates\components\stamp.html:2
 msgid "Почти правда"
 msgstr "Almost true"
 
 #: .\core\templates\core\home.html:43 .\core\templates\core\home.html:126
-#: .\core\templates\core\home.html:129
+#: .\core\templates\core\home.html:129 .\news\templates\news\_clip.html:7
 #, python-format
 msgid "Комментариев: %(n)s"
 msgstr "Comments: %(n)s"
@@ -159,11 +340,13 @@ msgid "Зачёт F1"
 msgstr "F1 standings"
 
 #: .\core\templates\core\home.html:58 .\core\templates\core\home.html:84
-#: .\standings\templates\standings\team.html:22 .\standings\views.py:12
+#: .\news\forms.py:61 .\standings\templates\standings\team.html:22
+#: .\standings\views.py:12
 msgid "Пилоты"
 msgstr "Drivers"
 
 #: .\core\templates\core\home.html:59 .\core\templates\core\home.html:85
+#: .\news\forms.py:62
 msgid "Команды"
 msgstr "Teams"
 
@@ -227,17 +410,9 @@ msgstr ""
 "This section arrives in one of the next stages. The team swears it will be "
 "faster than last year’s car."
 
-#: .\core\templates\core\soon.html:9
-msgid "На главную"
-msgstr "Back to the front page"
-
 #: .\core\views.py:37 .\templates\partials\header.html:15
 msgid "Поиск"
 msgstr "Search"
-
-#: .\core\views.py:38
-msgid "Вход"
-msgstr "Log in"
 
 #: .\f1data\admin.py:33 .\f1data\models.py:62
 msgid "цвет"
@@ -577,6 +752,542 @@ msgstr "F1.5 settings"
 #: .\f1data\models.py:327
 msgid "Настройки F1.5"
 msgstr "F1.5 settings"
+
+#: .\news\admin.py:28
+msgid "Убрать в архив"
+msgstr "Move to archive"
+
+#: .\news\admin.py:41
+msgid "текст"
+msgstr "text"
+
+#: .\news\forms.py:22
+msgid "Обложка"
+msgstr "Cover"
+
+#: .\news\forms.py:25
+msgid "JPG, PNG или WebP до 10 МБ. Кадр 16:9 выбирается прямо здесь."
+msgstr "JPG, PNG or WebP up to 10 MB. Pick the 16:9 frame right here."
+
+#: .\news\forms.py:32
+msgid "Когда опубликовать"
+msgstr "When to publish"
+
+#: .\news\forms.py:49
+msgid "Лид: о чём это, в двух фразах"
+msgstr "Lead: what it is about, in two sentences"
+
+#: .\news\forms.py:60
+msgid "Метка"
+msgstr "Label"
+
+#: .\news\forms.py:91
+msgid "Текст статьи не прочитался. Обновите страницу."
+msgstr "The article text could not be read. Reload the page."
+
+#: .\news\forms.py:104
+msgid "Укажите дату и время публикации."
+msgstr "Set the publishing date and time."
+
+#: .\news\forms.py:106 .\news\services.py:333
+msgid "Время публикации должно быть в будущем."
+msgstr "The publishing time must be in the future."
+
+#: .\news\forms.py:115
+msgid "Ваш комментарий"
+msgstr "Your comment"
+
+#: .\news\models.py:31
+msgid "Черновик"
+msgstr "Draft"
+
+#: .\news\models.py:32
+msgid "Запланирована"
+msgstr "Scheduled"
+
+#: .\news\models.py:33
+msgid "Опубликована"
+msgstr "Published"
+
+#: .\news\models.py:34
+msgid "В архиве"
+msgstr "Archived"
+
+#: .\news\models.py:37 .\templates\components\stamp.html:2
+#: .\templates\partials\legacy_footer.html:24
+msgid "Сатира"
+msgstr "Satire"
+
+#: .\news\models.py:44
+msgid "заголовок"
+msgstr "title"
+
+#: .\news\models.py:46
+msgid "лид"
+msgstr "lead"
+
+#: .\news\models.py:47
+msgid "язык"
+msgstr "language"
+
+#: .\news\models.py:48
+msgid "метка"
+msgstr "label"
+
+#: .\news\models.py:53
+msgid "время публикации"
+msgstr "publishing time"
+
+#: .\news\models.py:63
+msgid "что на обложке"
+msgstr "what is on the cover"
+
+#: .\news\models.py:66
+msgid "Тестовая статья из seed_demo"
+msgstr "Demo article from seed_demo"
+
+#: .\news\models.py:72
+msgid "статья"
+msgstr "article"
+
+#: .\news\models.py:73
+msgid "статьи"
+msgstr "articles"
+
+#: .\news\models.py:112
+msgid "картинка статьи"
+msgstr "article picture"
+
+#: .\news\models.py:113
+msgid "картинки статей"
+msgstr "article pictures"
+
+#: .\news\models.py:129 .\news\models.py:138
+msgid "комментарий"
+msgstr "comment"
+
+#: .\news\models.py:132
+msgid "скрыт модератором"
+msgstr "hidden by a moderator"
+
+#: .\news\models.py:139
+msgid "комментарии"
+msgstr "comments"
+
+#: .\news\models.py:147
+msgid "Box box"
+msgstr "Box box"
+
+#: .\news\models.py:148
+msgid "Стратегия Ferrari"
+msgstr "Ferrari strategy"
+
+#: .\news\models.py:149
+msgid "DNF мозга"
+msgstr "Brain DNF"
+
+#: .\news\models.py:150
+msgid "Чемпионский дубль"
+msgstr "Championship double"
+
+#: .\news\models.py:161
+msgid "реакция"
+msgstr "reaction"
+
+#: .\news\models.py:162
+msgid "реакции"
+msgstr "reactions"
+
+#: .\news\services.py:41
+msgid "Файл больше 10 МБ."
+msgstr "The file is over 10 MB."
+
+#: .\news\services.py:47
+msgid "Подходят только JPG, PNG и WebP."
+msgstr "Only JPG, PNG and WebP are accepted."
+
+#: .\news\services.py:49
+msgid "Картинка слишком большая по пикселям."
+msgstr "The picture has too many pixels."
+
+#: .\news\services.py:55
+msgid "Это не картинка или файл повреждён."
+msgstr "This is not a picture, or the file is damaged."
+
+#: .\news\services.py:88
+#, python-format
+msgid "Обложка слишком маленькая: нужно хотя бы %(n)s пикселей в ширину."
+msgstr "The cover is too small: it needs at least %(n)s pixels in width."
+
+#: .\news\services.py:205
+msgid "Картинка в тексте не найдена: загрузите её заново."
+msgstr "A picture in the text was not found: upload it again."
+
+#: .\news\services.py:208
+msgid "У каждой картинки в тексте должна быть подпись."
+msgstr "Every picture in the text needs a caption."
+
+#: .\news\services.py:368
+msgid "Нужен лид: одна-две фразы под заголовком."
+msgstr "A lead is needed: a sentence or two under the title."
+
+#: .\news\services.py:370
+msgid "Нужна обложка."
+msgstr "A cover is needed."
+
+#: .\news\services.py:372
+msgid "Опишите, что на обложке (это текст для незрячих читателей)."
+msgstr "Describe what is on the cover (this text is for blind readers)."
+
+#: .\news\services.py:374
+msgid "Текст статьи пустой."
+msgstr "The article text is empty."
+
+#: .\news\services.py:392
+#, python-format
+msgid "Слишком быстро: подождите %(n)s секунд между комментариями."
+msgstr "Too fast: wait %(n)s seconds between comments."
+
+#: .\news\services.py:394
+msgid "Лимит комментариев на этот час исчерпан. Даже у радио бывает пауза."
+msgstr "You have used up this hour's comments. Even team radio takes a break."
+
+#: .\news\templates\news\_clip.html:4 .\news\templates\news\mine.html:24
+msgid "демо"
+msgstr "demo"
+
+#: .\news\templates\news\_comment.html:2
+msgid "автор"
+msgstr "author"
+
+#: .\news\templates\news\_comment.html:2
+msgid "изменён"
+msgstr "edited"
+
+#: .\news\templates\news\_comment.html:2
+msgid "скрыт"
+msgstr "hidden"
+
+#: .\news\templates\news\_comment.html:8 .\news\templates\news\editor.html:80
+msgid "Сохранить"
+msgstr "Save"
+
+#: .\news\templates\news\_comment.html:9
+msgid "Отмена"
+msgstr "Cancel"
+
+#: .\news\templates\news\_comment.html:16
+msgid "Изменить"
+msgstr "Edit"
+
+#: .\news\templates\news\_comment.html:19
+msgid "Удалить комментарий?"
+msgstr "Delete the comment?"
+
+#: .\news\templates\news\_comment.html:19 .\news\templates\news\detail.html:24
+msgid "Удалить"
+msgstr "Delete"
+
+#: .\news\templates\news\_comment.html:22
+msgid "Показать"
+msgstr "Show"
+
+#: .\news\templates\news\_comment.html:22
+msgid "Скрыть"
+msgstr "Hide"
+
+#: .\news\templates\news\_comments.html:2
+msgid "Командное радио"
+msgstr "Team radio"
+
+#: .\news\templates\news\_comments.html:6
+msgid "В эфире тишина. Скажите что-нибудь первым."
+msgstr "Radio silence. Be the first to say something."
+
+#: .\news\templates\news\_comments.html:13
+msgid "В эфир"
+msgstr "Send"
+
+#: .\news\templates\news\_comments.html:16
+msgid "Войти и прокомментировать"
+msgstr "Log in to comment"
+
+#: .\news\templates\news\_reactions.html:2
+msgid "Реакция пит-уолла"
+msgstr "Pit wall reaction"
+
+#: .\news\templates\news\_reactions.html:8
+msgid "Одна реакция на читателя. Нажмите ещё раз, чтобы убрать."
+msgstr "One reaction per reader. Press it again to take it back."
+
+#: .\news\templates\news\_reactions.html:11
+msgid "Войдите"
+msgstr "Log in"
+
+#: .\news\templates\news\_reactions.html:11
+msgid ", чтобы выбрать свою."
+msgstr " to pick yours."
+
+#: .\news\templates\news\_stamp.html:1
+msgid "Демо"
+msgstr "Demo"
+
+#: .\news\templates\news\comment_edit.html:3
+#: .\news\templates\news\comment_edit.html:6
+msgid "Изменить комментарий"
+msgstr "Edit comment"
+
+#: .\news\templates\news\detail.html:9 .\news\templates\news\editor.html:19
+#: .\news\templates\news\editor.html:77
+msgid "Предпросмотр"
+msgstr "Preview"
+
+#: .\news\templates\news\detail.html:10
+#, python-format
+msgid "Статус: %(s)s. Читатели эту страницу не видят."
+msgstr "Status: %(s)s. Readers cannot see this page."
+
+#: .\news\templates\news\detail.html:11
+msgid "Вернуться к редактированию"
+msgstr "Back to editing"
+
+#: .\news\templates\news\detail.html:22 .\news\templates\news\mine.html:28
+msgid "Редактировать"
+msgstr "Edit"
+
+#: .\news\templates\news\detail.html:24 .\news\templates\news\editor.html:100
+msgid "Убрать статью в архив? Читатели перестанут её видеть."
+msgstr "Move the article to the archive? Readers will no longer see it."
+
+#: .\news\templates\news\detail.html:39
+msgid "Демо-статья: текст выдуман, чтобы показать, как выглядит сайт."
+msgstr "Demo article: the text is made up to show how the site looks."
+
+#: .\news\templates\news\detail.html:43
+msgid "В статье"
+msgstr "In this article"
+
+#: .\news\templates\news\detail.html:54
+msgid "Ещё по теме"
+msgstr "More on this"
+
+#: .\news\templates\news\editor.html:3 .\news\templates\news\editor.html:16
+msgid "Новая статья"
+msgstr "New article"
+
+#: .\news\templates\news\editor.html:9
+msgid ""
+"Подпишите каждую картинку в тексте: подпись станет и описанием для незрячих."
+msgstr ""
+"Caption every picture in the text: the caption also becomes the description "
+"for blind readers."
+
+#: .\news\templates\news\editor.html:10
+msgid "Сохраняем…"
+msgstr "Saving…"
+
+#: .\news\templates\news\editor.html:19
+msgid "Открыть на сайте"
+msgstr "Open on the site"
+
+#: .\news\templates\news\editor.html:35
+msgid ""
+"Текст. Новый блок: Enter, затем «+» слева: подзаголовок, список, цитата, "
+"картинка. У картинки обязательна подпись."
+msgstr ""
+"Text. New block: Enter, then “+” on the left: subheading, list, quote, "
+"picture. Pictures need a caption."
+
+#: .\news\templates\news\editor.html:36
+msgid "Начните с главного…"
+msgstr "Start with the main thing…"
+
+#: .\news\templates\news\editor.html:37
+msgid "Редактору нужен JavaScript."
+msgstr "The editor needs JavaScript."
+
+#: .\news\templates\news\editor.html:43
+msgid "Обложка 16:9"
+msgstr "Cover 16:9"
+
+#: .\news\templates\news\editor.html:45
+msgid "Выбор кадра обложки"
+msgstr "Choosing the cover frame"
+
+#: .\news\templates\news\editor.html:60
+msgid "Теги"
+msgstr "Tags"
+
+#: .\news\templates\news\editor.html:61 .\news\templates\news\editor.html:62
+msgid "Найти пилота или команду"
+msgstr "Find a driver or a team"
+
+#: .\news\templates\news\editor.html:70
+msgid "Выход в эфир"
+msgstr "Going on air"
+
+#: .\news\templates\news\editor.html:75
+msgid "Опубликовать"
+msgstr "Publish"
+
+#: .\news\templates\news\editor.html:76
+msgid "Запланировать"
+msgstr "Schedule"
+
+#: .\news\templates\news\editor.html:78
+msgid "Сохранить черновик"
+msgstr "Save draft"
+
+#: .\news\templates\news\editor.html:81
+msgid "Перенести"
+msgstr "Reschedule"
+
+#: .\news\templates\news\editor.html:82
+msgid "Опубликовать сейчас"
+msgstr "Publish now"
+
+#: .\news\templates\news\editor.html:83
+msgid "Снять с расписания"
+msgstr "Unschedule"
+
+#: .\news\templates\news\editor.html:85
+msgid "Сохранить изменения"
+msgstr "Save changes"
+
+#: .\news\templates\news\editor.html:86
+msgid "Снять с публикации"
+msgstr "Unpublish"
+
+#: .\news\templates\news\editor.html:88
+msgid "Опубликовать снова"
+msgstr "Publish again"
+
+#: .\news\templates\news\editor.html:89
+msgid "Вернуть в черновики"
+msgstr "Back to drafts"
+
+#: .\news\templates\news\editor.html:95
+msgid "Удалить (в архив)"
+msgstr "Delete (to the archive)"
+
+#: .\news\templates\news\list.html:6
+msgid "Лента"
+msgstr "Feed"
+
+#: .\news\templates\news\list.html:9
+msgid "Язык статей"
+msgstr "Article language"
+
+#: .\news\templates\news\list.html:10
+msgid "Все"
+msgstr "All"
+
+#: .\news\templates\news\list.html:11
+msgid "На русском"
+msgstr "На русском"
+
+#: .\news\templates\news\list.html:12
+msgid "In English"
+msgstr "In English"
+
+#: .\news\templates\news\list.html:21
+msgid "Страницы"
+msgstr "Pages"
+
+#: .\news\templates\news\list.html:22
+msgid "Новее"
+msgstr "Newer"
+
+#: .\news\templates\news\list.html:23
+msgid "Старее"
+msgstr "Older"
+
+#: .\news\templates\news\list.html:28
+msgid "Новостей пока нет"
+msgstr "No news yet"
+
+#: .\news\templates\news\list.html:29
+msgid "Редакция ещё в пробке на выезде с паркинга. Загляните позже."
+msgstr "The newsroom is still stuck leaving the car park. Come back later."
+
+#: .\news\templates\news\mine.html:7
+msgid "Все статьи"
+msgstr "All articles"
+
+#: .\news\templates\news\mine.html:10
+msgid "Чьи статьи"
+msgstr "Whose articles"
+
+#: .\news\templates\news\mine.html:11
+msgid "Мои"
+msgstr "Mine"
+
+#: .\news\templates\news\mine.html:12
+msgid "Всех авторов"
+msgstr "All authors"
+
+#: .\news\templates\news\mine.html:20
+msgid "Статья"
+msgstr "Article"
+
+#: .\news\templates\news\mine.html:20
+msgid "Статус"
+msgstr "Status"
+
+#: .\news\templates\news\mine.html:20
+msgid "Изменена"
+msgstr "Changed"
+
+#: .\news\templates\news\mine.html:20
+msgid "Действия"
+msgstr "Actions"
+
+#: .\news\templates\news\mine.html:36
+msgid "Пусто, как пит-лейн в понедельник"
+msgstr "Empty as a pit lane on Monday"
+
+#: .\news\templates\news\mine.html:37
+msgid "Первая статья ждёт. Заголовок, обложка, пара абзацев, и в эфир."
+msgstr ""
+"Your first article is waiting. A title, a cover, a couple of paragraphs, and"
+" on air."
+
+#: .\news\views.py:174
+msgid "Статья сохранена, но пока не вышла."
+msgstr "The article is saved but not out yet."
+
+#: .\news\views.py:178
+msgid "Опубликовано."
+msgstr "Published."
+
+#: .\news\views.py:181
+msgid "Запланировано."
+msgstr "Scheduled."
+
+#: .\news\views.py:185
+msgid "Статья снова в черновиках."
+msgstr "The article is back in drafts."
+
+#: .\news\views.py:189
+msgid "Сохранено."
+msgstr "Saved."
+
+#: .\news\views.py:200
+msgid "Статья убрана в архив. Вернуть её можно из «Моих статей»."
+msgstr ""
+"The article is in the archive. You can bring it back from “My articles”."
+
+#: .\news\views.py:228
+msgid "Нет прав."
+msgstr "Not allowed."
+
+#: .\news\views.py:231
+msgid "Файл не пришёл."
+msgstr "No file arrived."
+
+#: .\news\views.py:278 .\news\views.py:306
+msgid "Комментарий пустой."
+msgstr "The comment is empty."
 
 #: .\schedule\templates\schedule\_results.html:5
 #: .\schedule\templates\schedule\round.html:34
@@ -931,11 +1642,6 @@ msgstr "sec"
 msgid "Смотреть всё"
 msgstr "View all"
 
-#: .\templates\components\stamp.html:2
-#: .\templates\partials\legacy_footer.html:24
-msgid "Сатира"
-msgstr "Satire"
-
 #: .\templates\components\ticker.html:4
 msgid "Срочно"
 msgstr "Breaking"
@@ -965,12 +1671,6 @@ msgstr "1 pit stop"
 #: .\templates\partials\legacy_footer.html:10
 msgid "Разделы"
 msgstr "Sections"
-
-#: .\templates\partials\header.html:16 .\templates\partials\header.html:24
-#: .\templates\partials\legacy_header.html:31
-#: .\templates\partials\legacy_header.html:72
-msgid "Войти"
-msgstr "Log in"
 
 #: .\templates\partials\header.html:18 .\templates\partials\header.html:21
 #: .\templates\partials\legacy_header.html:45
@@ -1014,11 +1714,6 @@ msgstr "Main navigation"
 msgid "Скоро"
 msgstr "Coming soon"
 
-#: .\templates\partials\legacy_header.html:32
-#: .\templates\partials\legacy_header.html:73
-msgid "Регистрация"
-msgstr "Sign up"
-
 #: .\templates\partials\legacy_header.html:37
 msgid "Открыть меню"
 msgstr "Open menu"
@@ -1052,6 +1747,11 @@ msgstr "d"
 #: .\templates\partials\next_event.html:18
 msgid "с"
 msgstr "s"
+
+#: .\templates\partials\user_menu.html:3
+#, python-format
+msgid "Меню пользователя %(u)s"
+msgstr "User menu for %(u)s"
 
 #~ msgid "Срочно из паддока"
 #~ msgstr "Breaking from the paddock"

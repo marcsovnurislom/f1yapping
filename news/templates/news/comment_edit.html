@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Изменить комментарий' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap comments">
+  <h1 class="sec-title">{% translate 'Изменить комментарий' %}</h1>
+  <p><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></p>
+  <ol class="c-list">{% include "news/_comment.html" %}</ol>
+</section>
+{% endblock %}

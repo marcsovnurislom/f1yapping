@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Пауза' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="soon wrap">
+  <span class="exclusive">{% translate 'Красный флаг' %}</span>
+  <h1 class="headline">{% translate 'Слишком много неверных паролей' %}</h1>
+  <p>{% translate 'Вход для этого логина с вашего адреса закрыт на час. Это защита от перебора паролей, а не наказание. Почти.' %}</p>
+  <a href="{% url 'core:home' %}" class="btn">{% translate 'На главную' %}</a>
+</article>
+{% endblock %}

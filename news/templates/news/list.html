@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Новости' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap page-top">
+  <span class="exclusive">{% translate 'Лента' %}</span>
+  <h1 class="headline">{% translate 'Свежие сплетни' %}</h1>
+  <div class="page-tools">
+    <nav class="switch" aria-label="{% translate 'Язык статей' %}">
+      <a href="{% url 'news:list' %}" class="sticker"{% if not lang %} aria-current="page"{% endif %}>{% translate 'Все' %}</a>
+      <a href="?lang=ru" class="sticker"{% if lang == "ru" %} aria-current="page"{% endif %}>{% translate 'На русском' %}</a>
+      <a href="?lang=en" class="sticker"{% if lang == "en" %} aria-current="page"{% endif %}>{% translate 'In English' %}</a>
+    </nav>
+    {% if roles.author %}<a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>{% endif %}
+  </div>
+</section>
+<section class="wrap news">
+  {% if page.object_list %}
+    <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
+    {% if page.has_other_pages %}
+      <nav class="pager" aria-label="{% translate 'Страницы' %}">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}{% if lang %}&lang={{ lang }}{% endif %}">{% translate 'Новее' %}</a>{% else %}<span></span>{% endif %}
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}{% if lang %}&lang={{ lang }}{% endif %}">{% translate 'Старее' %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty">
+      <h2>{% translate 'Новостей пока нет' %}</h2>
+      <p>{% translate 'Редакция ещё в пробке на выезде с паркинга. Загляните позже.' %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

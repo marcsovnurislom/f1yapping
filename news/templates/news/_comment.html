@@ -1,0 +1,27 @@
+{% load i18n %}<li class="c-item{% if c.author_id == article.author_id %} by-author{% endif %}{% if c.is_hidden %} hidden-c{% endif %}" id="c{{ c.pk }}">
+  <p class="c-meta"><b>{{ c.author.username }}</b>{% if c.author_id == article.author_id %} <span class="c-badge">{% translate 'автор' %}</span>{% endif %} <time datetime="{{ c.created_at|date:'c' }}">{{ c.created_at|date:"j E, H:i" }}</time>{% if c.edited_at %} <span class="c-edited">{% translate 'изменён' %}</span>{% endif %}{% if c.is_hidden %} <span class="c-badge">{% translate 'скрыт' %}</span>{% endif %}</p>
+  {% if edit_form %}
+    <form action="{% url 'news:comment_edit' c.pk %}" method="post" class="form" hx-post="{% url 'news:comment_edit' c.pk %}" hx-target="#c{{ c.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      {% if edit_error %}<p class="field-error" role="alert">{{ edit_error }}</p>{% endif %}
+      {{ edit_form.text.as_field_group }}
+      <div class="c-tools"><button type="submit" class="btn">{% translate 'Сохранить' %}</button>
+      <a href="{{ article.get_absolute_url }}#c{{ c.pk }}" hx-get="{% url 'news:comment_edit' c.pk %}?cancel=1" hx-target="#c{{ c.pk }}" hx-swap="outerHTML">{% translate 'Отмена' %}</a></div>
+    </form>
+  {% else %}
+    <div class="c-text">{{ c.text|linebreaks }}</div>
+    {% if user.is_authenticated %}
+    <div class="c-tools">
+      {% if c.author_id == user.pk and not c.is_hidden %}
+        <a href="{% url 'news:comment_edit' c.pk %}" hx-get="{% url 'news:comment_edit' c.pk %}" hx-target="#c{{ c.pk }}" hx-swap="outerHTML">{% translate 'Изменить' %}</a>
+      {% endif %}
+      {% if c.author_id == user.pk and not c.is_hidden or moderator %}
+        <form action="{% url 'news:comment_delete' c.pk %}" method="post" hx-post="{% url 'news:comment_delete' c.pk %}" hx-target="#comments" hx-swap="outerHTML" hx-confirm="{% translate 'Удалить комментарий?' %}">{% csrf_token %}<button type="submit">{% translate 'Удалить' %}</button></form>
+      {% endif %}
+      {% if moderator %}
+        <form action="{% url 'news:comment_hide' c.pk %}" method="post" hx-post="{% url 'news:comment_hide' c.pk %}" hx-target="#comments" hx-swap="outerHTML">{% csrf_token %}<button type="submit">{% if c.is_hidden %}{% translate 'Показать' %}{% else %}{% translate 'Скрыть' %}{% endif %}</button></form>
+      {% endif %}
+    </div>
+    {% endif %}
+  {% endif %}
+</li>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ user.username }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap auth">
+  <div class="auth-copy">
+    <span class="exclusive">{% translate 'Профиль' %}</span>
+    <h1 class="headline">{{ user.username }}</h1>
+    <p class="lede">{% blocktranslate with d=user.date_joined|date:"j E Y" %}В паддоке с {{ d }}.{% endblocktranslate %}</p>
+    <div class="page-tools">
+      {% if can_write %}<a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>
+      <a href="{% url 'news:mine' %}" class="sticker">{% translate 'Мои статьи' %}</a>{% endif %}
+      {% if can_admin %}<a href="{% url 'admin:index' %}" class="sticker">{% translate 'Админка' %}</a>{% endif %}
+      <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button type="submit" class="sticker">{% translate 'Выйти' %}</button></form>
+    </div>
+  </div>
+  <div class="pass-wrap">
+    <div class="lanyard" aria-hidden="true"></div>
+    <div class="pass">
+      <div class="pass-head"><span>F<b>(1Y)</b></span><span>{{ role }}</span></div>
+      <div class="pass-body">
+        <p class="pass-name">{{ user.username }}</p>
+        {% if article_counts %}
+          <dl class="pass-stats">
+            <div><dt>{% translate 'Опубликовано' %}</dt><dd>{{ article_counts.published }}</dd></div>
+            <div><dt>{% translate 'Черновики' %}</dt><dd>{{ article_counts.draft }}</dd></div>
+            <div><dt>{% translate 'Запланировано' %}</dt><dd>{{ article_counts.scheduled }}</dd></div>
+          </dl>
+        {% else %}
+          <p class="pass-note">{% translate 'Читатель: комментарии и реакции. Чтобы писать статьи, попросите администратора выдать роль автора.' %}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

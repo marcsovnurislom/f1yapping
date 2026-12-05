@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Мои статьи' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap page-top">
+  <span class="exclusive">{% translate 'Редакция' %}</span>
+  <h1 class="headline">{% if everyone %}{% translate 'Все статьи' %}{% else %}{% translate 'Мои статьи' %}{% endif %}</h1>
+  <div class="page-tools">
+    <a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>
+    {% if can_see_all %}<nav class="switch" aria-label="{% translate 'Чьи статьи' %}">
+      <a href="{% url 'news:mine' %}" class="sticker"{% if not everyone %} aria-current="page"{% endif %}>{% translate 'Мои' %}</a>
+      <a href="?all=1" class="sticker"{% if everyone %} aria-current="page"{% endif %}>{% translate 'Всех авторов' %}</a>
+    </nav>{% endif %}
+  </div>
+</section>
+<section class="wrap sheet">
+  {% if articles %}
+  <div class="scroll">
+    <table class="results desk">
+      <thead><tr><th>{% translate 'Статья' %}</th><th>{% translate 'Статус' %}</th>{% if everyone %}<th>{% translate 'Автор' %}</th>{% endif %}<th>{% translate 'Изменена' %}</th><th><span class="sr">{% translate 'Действия' %}</span></th></tr></thead>
+      <tbody>
+      {% for a in articles %}
+        <tr>
+          <td class="t"><a href="{{ a.get_absolute_url }}">{{ a.title }}</a>{% if a.is_demo %} <small>{% translate 'демо' %}</small>{% endif %}</td>
+          <td><span class="state {{ a.status }}">{{ a.get_status_display }}</span>{% if a.status == "scheduled" %}<small class="when"><time datetime="{{ a.published_at|date:'c' }}" data-local>{{ a.published_at|date:"j E, H:i" }} UTC</time></small>{% endif %}</td>
+          {% if everyone %}<td>{{ a.author.username|default:"—" }}</td>{% endif %}
+          <td><time datetime="{{ a.updated_at|date:'c' }}">{{ a.updated_at|date:"j E, H:i" }}</time></td>
+          <td class="num"><a href="{% url 'news:edit' a.slug %}" class="edit-link">{% translate 'Редактировать' %}</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">
+      <h2>{% translate 'Пусто, как пит-лейн в понедельник' %}</h2>
+      <p>{% translate 'Первая статья ждёт. Заголовок, обложка, пара абзацев, и в эфир.' %}</p>
+      <a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

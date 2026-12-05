@@ -12,6 +12,8 @@ urlpatterns += i18n_patterns(
     path("", include("core.urls")),
     path("", include("standings.urls")),
     path("", include("schedule.urls")),
+    path("", include("accounts.urls")),
+    path("", include("news.urls")),
     prefix_default_language=True,
 )
 

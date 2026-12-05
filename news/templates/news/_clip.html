@@ -1,0 +1,8 @@
+{% load i18n %}<article class="clip">
+  {% if a.stamp == "almost" %}<span class="almost">{% translate 'Почти правда' %}</span>{% endif %}
+  <div class="ph">{% if a.has_cover %}<img src="{{ a.cover_md.url }}" srcset="{{ a.cover_srcset }}" sizes="(max-width: 600px) 100vw, 420px" alt="" width="800" height="450" loading="lazy">{% else %}<span class="no-cover" aria-hidden="true">F(1Y)</span>{% endif %}</div>
+  <span class="team">{% if a.published_at %}<time datetime="{{ a.published_at|date:'c' }}">{{ a.published_at|date:"j E" }}</time>{% endif %}{% if a.is_demo %} {% translate 'демо' %}{% endif %}</span>
+  <h3><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></h3>
+  {% if a.lead %}<p>{{ a.lead }}</p>{% endif %}
+  {% if a.n_comments is not None %}<p class="c">{% blocktranslate with n=a.n_comments %}Комментариев: {{ n }}{% endblocktranslate %}</p>{% endif %}
+</article>

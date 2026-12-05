@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Вход' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap auth">
+  <div class="auth-copy">
+    <span class="exclusive">{% translate 'Паддок' %}</span>
+    <h1 class="headline">{% translate 'Предъявите пропуск' %}</h1>
+    <p class="lede">{% translate 'Вход нужен, чтобы комментировать, ставить реакции и, если вы автор, писать статьи.' %}</p>
+    <p class="auth-alt">{% translate 'Пропуска нет?' %} <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate 'Получить за минуту' %}</a></p>
+  </div>
+  <div class="pass-wrap">
+    <div class="lanyard" aria-hidden="true"></div>
+    <form method="post" class="pass form" novalidate>
+      <div class="pass-head" aria-hidden="true"><span>F<b>(1Y)</b></span><span>{% translate 'Пропуск' %}</span></div>
+      <div class="pass-body">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+        {{ form.username.as_field_group }}
+        {{ form.password.as_field_group }}
+        <button type="submit" class="btn">{% translate 'Войти' %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

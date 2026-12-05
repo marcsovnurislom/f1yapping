@@ -1,0 +1,18 @@
+{% load i18n %}<section class="wrap comments" id="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">{% translate 'Командное радио' %} <span>{{ comments|length }}</span></h2>
+  {% if comments %}
+    <ol class="c-list">{% for c in comments %}{% include "news/_comment.html" %}{% endfor %}</ol>
+  {% else %}
+    <p class="c-empty">{% translate 'В эфире тишина. Скажите что-нибудь первым.' %}</p>
+  {% endif %}
+  {% if can_comment %}
+    <form action="{% url 'news:comment_create' article.slug %}" method="post" class="form c-form" hx-post="{% url 'news:comment_create' article.slug %}" hx-target="#comments" hx-swap="outerHTML">
+      {% csrf_token %}
+      {% if comment_error %}<p class="field-error" role="alert">{{ comment_error }}</p>{% endif %}
+      {{ comment_form.text.as_field_group }}
+      <button type="submit" class="btn">{% translate 'В эфир' %}</button>
+    </form>
+  {% elif article.is_public %}
+    <p class="c-login"><a href="{% url 'accounts:login' %}?next={{ article.get_absolute_url|urlencode }}%23comments" class="btn">{% translate 'Войти и прокомментировать' %}</a></p>
+  {% endif %}
+</section>

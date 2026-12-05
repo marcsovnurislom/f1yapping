@@ -13,7 +13,7 @@
     <div class="tools">
       {% include "partials/lang.html" %}
       <a href="{{ search_url }}" class="icon-btn" aria-label="{% translate 'Поиск' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
-      <a href="{{ auth_urls.login }}" class="sticker login-c">{% translate 'Войти' %}</a>
+      {% include "partials/user_menu.html" %}
     </div>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">{% translate 'Меню' %}</button>
   </div>
@@ -21,5 +21,5 @@
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="{% translate 'Меню' %}" hidden>
   <div class="menu-top"><span class="mini">F<b>(1Y)</b>apping</span><button type="button" class="menu-close">{% translate 'Закрыть' %}</button></div>
   <nav class="menu-links" aria-label="{% translate 'Разделы' %}">{% for i in main_nav %}<a href="{{ i.url }}"{% if i.f15 %} class="f15"{% endif %}{% if i.active %} aria-current="page"{% endif %}>{{ i.label }}</a>{% endfor %}</nav>
-  <div class="menu-foot">{% include "partials/lang.html" %}<a href="{{ auth_urls.login }}" class="login-a">{% translate 'Войти' %}</a></div>
+  <div class="menu-foot">{% include "partials/lang.html" %}{% if user.is_authenticated %}<a href="{% url 'accounts:profile' %}" class="login-a">{{ user.username }}</a>{% else %}<a href="{{ auth_urls.login }}" class="login-a">{% translate 'Войти' %}</a>{% endif %}</div>
 </div>

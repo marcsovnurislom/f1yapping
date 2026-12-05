@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ article.title }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ article.lead|default:article.title|truncatechars:160 }}{% endblock %}
+{% block content %}
+<article class="story" style="--accent: {{ accent }}" lang="{{ article.lang }}">
+  {% if not article.is_public %}
+    <div class="preview-band" role="note"><div class="wrap">
+      <b>{% translate 'Предпросмотр' %}</b>
+      <span>{% blocktranslate with s=article.get_status_display|lower %}Статус: {{ s }}. Читатели эту страницу не видят.{% endblocktranslate %}</span>
+      {% if editable %}<a href="{% url 'news:edit' article.slug %}">{% translate 'Вернуться к редактированию' %}</a>{% endif %}
+    </div></div>
+  {% endif %}
+
+  <header class="wrap story-head">
+    <div class="stamps">{% include "news/_stamp.html" with a=article %}</div>
+    <h1 class="headline">{{ article.title }}</h1>
+    {% if article.lead %}<p class="standfirst">{{ article.lead }}</p>{% endif %}
+    <p class="byline"><b>{{ article.author.username|default:_("Редакция") }}</b>{% if article.published_at %}, <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"j E Y, H:i" }}</time>{% endif %}</p>
+    {% if editable %}
+      <div class="owner-tools">
+        <a href="{% url 'news:edit' article.slug %}" class="sticker">{% translate 'Редактировать' %}</a>
+        {% if article.status != "archived" %}
+        <form action="{% url 'news:archive' article.slug %}" method="post" data-confirm="{% translate 'Убрать статью в архив? Читатели перестанут её видеть.' %}">{% csrf_token %}<button type="submit" class="sticker danger">{% translate 'Удалить' %}</button></form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if article.has_cover %}
+  <figure class="wrap story-cover lead-photo">
+    <div class="frame"><img src="{{ article.cover_md.url }}" srcset="{{ article.cover_srcset }}" sizes="(max-width: 1320px) 100vw, 1272px" width="{{ article.cover_w }}" height="{{ article.cover_h }}" alt="{{ article.cover_alt }}" fetchpriority="high"></div>
+  </figure>
+  {% endif %}
+
+  <div class="wrap story-cols">
+    <div class="story-body">
+      {{ body_html }}
+      {% if article.is_demo %}<p class="demo-note">{% translate 'Демо-статья: текст выдуман, чтобы показать, как выглядит сайт.' %}</p>{% endif %}
+    </div>
+    <aside class="story-side">
+      {% if tags %}
+        <h2>{% translate 'В статье' %}</h2>
+        <ul class="tags">{% for t in tags %}<li><a href="{{ t.url }}" class="tag"{% if t.color %} style="--team: {{ t.color }}"{% endif %}>{{ t.name }}</a></li>{% endfor %}</ul>
+      {% endif %}
+      {% include "news/_reactions.html" %}
+    </aside>
+  </div>
+
+  {% include "news/_comments.html" %}
+
+  {% if related %}
+  <section class="wrap news related" aria-labelledby="related-title">
+    <div class="sec-head"><h2 id="related-title">{% translate 'Ещё по теме' %}</h2><a href="{% url 'news:list' %}">{% translate 'Все новости' %}</a></div>
+    <div class="news-grid three">{% for a in related %}{% include "news/_clip.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

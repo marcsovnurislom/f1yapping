@@ -68,6 +68,18 @@
     }
   }
 
+  // Forms that ask first ("archive this article?")
+  document.addEventListener("submit", (e) => {
+    const f = e.target.closest("form[data-confirm]");
+    if (f && !confirm(f.dataset.confirm)) e.preventDefault();
+  }, true);
+
+  // Times printed in UTC by the server, shown in the reader's own zone
+  document.querySelectorAll("time[data-local]").forEach((t) => {
+    const d = new Date(t.getAttribute("datetime"));
+    if (!isNaN(d)) t.textContent = d.toLocaleString(document.documentElement.lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  });
+
   // Team radio: a new bubble every few seconds, the oldest drops off
   const box = document.getElementById("bubbles");
   const data = document.getElementById("radio-data");

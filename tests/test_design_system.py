@@ -88,7 +88,7 @@ def test_concepts_do_not_exist_in_production(client):
 def test_header_marks_home_active_and_future_sections_lead_to_soon_pages(client):
     html = client.get(reverse("core:home")).content.decode()
     assert html.count('aria-current="page"') == 2  # the sticker and the phone-menu link
-    assert html.count("/ru/soon/") >= 12  # 6 future sections, twice (strip + phone menu)
+    assert html.count("/ru/soon/") >= 4  # lab and predictions, twice (strip + phone menu)
     assert 'aria-disabled="true"' not in html  # no greyed-out stickers
     assert 'id="menu"' in html and "nav-c" in html
 
@@ -98,7 +98,8 @@ def test_nav_links_future_sections_to_soon_pages():
     items = build_nav("core:home")
     by_label = {str(i["label"]): i for i in items}
     assert by_label["Главная"]["url"] == "/ru/" and by_label["Главная"]["active"]
-    assert by_label["Новости"]["url"] == "/ru/soon/news/" and by_label["Новости"]["soon"]
+    assert by_label["Новости"]["url"] == "/ru/news/" and not by_label["Новости"]["soon"]
+    assert by_label["Лаборатория F1.X"]["url"] == "/ru/soon/lab/" and by_label["Лаборатория F1.X"]["soon"]
     assert by_label["Таблица F1.5"]["f15"] is True
     soon_nav = {str(i["label"]): i["active"] for i in build_nav("core:soon", "f15")}
     assert soon_nav["Таблица F1.5"] and not soon_nav["Главная"]
