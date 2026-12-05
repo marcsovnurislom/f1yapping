@@ -1,0 +1,48 @@
+name: Cron
+
+# The free web service sleeps, so the clock lives here: every 30 minutes publish scheduled
+# articles, post new ones to Telegram, and sync F1 results (incremental, a few API calls).
+# Needs repository secrets DATABASE_URL (Neon) and, for Telegram, SITE_URL + TELEGRAM_*.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: cron
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY || 'cron-only-no-sessions-signed-here' }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Is the database configured?
+        id: setup
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::DATABASE_URL secret is not set yet, nothing to do (see DEPLOY.md)"
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.setup.outputs.ready == 'yes'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - if: steps.setup.outputs.ready == 'yes'
+        run: pip install -r requirements.txt
+      - name: Publish, post to Telegram, sync F1
+        if: steps.setup.outputs.ready == 'yes'
+        run: python manage.py run_scheduler --once

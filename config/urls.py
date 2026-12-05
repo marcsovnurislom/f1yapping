@@ -33,7 +33,7 @@ urlpatterns += i18n_patterns(
     prefix_default_language=True,
 )
 
-if settings.DEBUG or settings.SERVE_MEDIA:
+if (settings.DEBUG or settings.SERVE_MEDIA) and settings.MEDIA_URL.startswith("/"):
     # uploads from the local disk: development, or a single server without object storage
     from django.urls import re_path
     from django.views.static import serve

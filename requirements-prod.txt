@@ -1,0 +1,3 @@
+-r requirements.txt
+# production extras: uploads to Cloudflare R2 (MEDIA_BACKEND=s3)
+django-storages[s3]>=1.14

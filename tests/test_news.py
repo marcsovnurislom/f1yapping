@@ -588,12 +588,17 @@ def test_seed_demo_creates_users_and_marked_articles(db, settings):
     out = io.StringIO()
     call_command("seed_demo", stdout=out)
     call_command("seed_demo", stdout=out)  # idempotent
-    assert Article.objects.filter(is_demo=True, status="published").count() == 9
-    assert Article.objects.count() == 9
+    assert Article.objects.filter(is_demo=True, status="published").count() == 14
+    assert Article.objects.count() == 14
+    assert Article.objects.filter(lang="en").count() == 2
+    assert Comment.objects.count() == 2 and Reaction.objects.count() == 2
     assert is_author(User.objects.get(username="author")) and User.objects.get(username="admin").is_superuser
     article = Article.objects.public().first()
     assert article.has_cover and any(b["type"] == "image" for b in article.body["blocks"])
     assert "already there" in out.getvalue()
+    Article.objects.filter(lang="en").first().delete()  # a missing one is added back, nothing else
+    call_command("seed_demo", stdout=out)
+    assert Article.objects.count() == 14 and Comment.objects.count() == 2
 
 
 def test_publish_scheduled_command(author):

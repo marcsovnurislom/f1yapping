@@ -8,9 +8,11 @@ If a file cannot be read, the tag falls back to an ordinary <link>.
 
 import re
 from functools import cache
+from pathlib import Path
 
 from django import template
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.templatetags.static import static
 from django.utils.html import format_html
@@ -30,7 +32,10 @@ def _inline(name: str) -> str | None:
         with staticfiles_storage.open(stored) as fh:
             css = fh.read().decode("utf-8")
     except (OSError, ValueError):
-        return None
+        source = finders.find(name)  # not collected (development, tests): the file in static/
+        if not source:
+            return None
+        css = Path(source).read_text(encoding="utf-8")
     base = settings.STATIC_URL.rstrip("/") + "/"
     css = _RELATIVE.sub(lambda m: f"url({m.group(1)}{base}", css)
     return css.replace("</", "<\\/")  # a stylesheet never needs to close the <style> element

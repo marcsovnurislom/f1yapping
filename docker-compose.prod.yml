@@ -1,0 +1,64 @@
+# Your own server later (VPS + domain): copy .env.example to .env, fill it, then
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Caddy gets an HTTPS certificate for DOMAIN by itself. Uploads stay on the server's disk.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: f1yapping
+      POSTGRES_USER: f1yapping
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U f1yapping"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: &app-env
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://f1yapping:${POSTGRES_PASSWORD}@db:5432/f1yapping
+      ALLOWED_HOSTS: ${DOMAIN:?set DOMAIN in .env}
+      SITE_URL: https://${DOMAIN}
+      MEDIA_BACKEND: ${MEDIA_BACKEND:-local}
+      SERVE_MEDIA: "True" # uploads from the media volume, through Django (fine for a small site)
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # publishes scheduled articles every minute, posts to Telegram, syncs F1 results
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: *app-env
+    command: ["python", "manage.py", "run_scheduler"]
+    volumes:
+      - media:/app/media
+    depends_on:
+      web:
+        condition: service_started
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN}", "--to", "web:8000"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy:/data
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  media:
+  caddy:

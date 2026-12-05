@@ -5,6 +5,8 @@ from pathlib import Path
 import environ
 from django.utils.translation import gettext_lazy as _
 
+from .media import media_storage
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 env = environ.Env()
@@ -87,6 +89,7 @@ TEMPLATES = [
 # Database: DATABASE_URL decides (postgres://… or sqlite:///…).
 DATABASES = {"default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
 DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=60)
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = True  # a sleeping Neon drops idle connections
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
@@ -123,11 +126,13 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 # Put the CSS into each page instead of linking it: one round trip less before the first paint.
 INLINE_CSS = env.bool("INLINE_CSS", default=False)
+MEDIA_BACKEND = env("MEDIA_BACKEND", default="local")  # local | s3 (Cloudflare R2), see media.py
+_media_storage, _media_url = media_storage(MEDIA_BACKEND, env)
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": _media_storage,
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
-MEDIA_URL = "/media/"
+MEDIA_URL = _media_url or "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 SERVE_MEDIA = env.bool("SERVE_MEDIA", default=False)  # let Django serve uploads with DEBUG=False
 

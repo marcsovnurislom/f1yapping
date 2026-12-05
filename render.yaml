@@ -1,0 +1,44 @@
+# Render Blueprint: New → Blueprint → this repository. Values marked sync: false are asked for
+# once in the Render dashboard (see DEPLOY.md). The free plan sleeps after 15 minutes without visitors.
+services:
+  - type: web
+    name: f1yapping
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeploy: true
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL # Neon connection string (…?sslmode=require)
+        sync: false
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DEMO_CONTENT # 1 = add the demo articles; set 0 when real ones arrive
+        value: "1"
+      - key: DJANGO_SUPERUSER_USERNAME # your admin login (not "admin": the demo uses it)
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      # uploads go to Cloudflare R2 (the free disk is wiped on every deploy)
+      - key: MEDIA_BACKEND
+        value: s3
+      - key: MEDIA_BUCKET
+        sync: false
+      - key: MEDIA_ENDPOINT_URL # https://<account id>.r2.cloudflarestorage.com
+        sync: false
+      - key: MEDIA_ACCESS_KEY_ID
+        sync: false
+      - key: MEDIA_SECRET_ACCESS_KEY
+        sync: false
+      - key: MEDIA_PUBLIC_URL # https://pub-….r2.dev or your own domain
+        sync: false
+      # optional
+      - key: SITE_URL # empty = https://<name>.onrender.com
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

@@ -35,7 +35,8 @@ CSS уже собран и лежит в репозитории, Tailwind ска
 | `author` | `f1yapping-author` | Автор: пишет статьи |
 | `reader` | `f1yapping-reader` | Читатель: комментарии и реакции |
 
-и 9 демо-статей с пометкой «Демо».
+и 14 демо-статей с пометкой «Демо» (12 на русском, 2 на английском).
+Всё работает без интернета: данные сезона, шрифты и библиотеки лежат в репозитории.
 
 ## Быстрый старт для разработки (Windows, Git Bash)
 
@@ -144,6 +145,12 @@ python manage.py run_scheduler                  # локальный плани�
 - `SERVE_MEDIA=True` позволяет Django раздавать загрузки при `DEBUG=False`. Это нужно для одного
   сервера без объектного хранилища.
 
+## Деплой
+
+Бесплатно на Render + Neon + Cloudflare R2 + GitHub Actions: пошаговая инструкция в [DEPLOY.md](DEPLOY.md).
+Файлы: `Dockerfile`, `render.yaml`, `scripts/start-web.sh`, `.github/workflows/cron.yml`,
+`docker-compose.prod.yml` (свой сервер с доменом). Зависимости прода: `requirements-prod.txt`.
+
 ## PostgreSQL (целевая база)
 
 Нужен Docker. Затем:
@@ -190,4 +197,4 @@ tests/             pytest
 ```
 
 Настройки выбираются переменной `DJANGO_SETTINGS_MODULE`: `manage.py` по умолчанию берёт `dev`, `wsgi/asgi` — `prod`, pytest — `test`.
-В проде обязательны `SECRET_KEY`, `ALLOWED_HOSTS`, `DATABASE_URL`.
+В проде обязательны `SECRET_KEY`, `ALLOWED_HOSTS` (на Render подставляется сам), `DATABASE_URL`.
