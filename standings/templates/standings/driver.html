@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ driver.full_name }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap hero" style="--team: {{ team.color|default:'#000' }}">
+  <span class="bignum{% if not driver.number %} code{% endif %}" aria-hidden="true">{% if driver.number %}{{ driver.number }}{% else %}{{ driver.code }}{% endif %}</span>
+  <div>
+    <h1 class="headline"><span class="given">{{ driver.given_name }}</span>{{ driver.family_name }}</h1>
+    <div class="facts">
+      {% if team %}<a href="{% url 'standings:team' team.api_id %}" class="sticker" style="box-shadow: inset 0 -6px 0 {{ team.color }}, 3px 3px 0 var(--ink)">{{ team.display_name }}</a>{% endif %}
+      <span class="sticker dark">{% blocktranslate with p=f1.position %}F1: {{ p }}-е место{% endblocktranslate %}</span>
+      <span class="sticker">{% translate 'Очки' %}: {{ f1.points|floatformat:"-1" }}</span>
+      <span class="sticker">{% translate 'Победы' %}: {{ f1.wins }}</span>
+      {% if f15 %}<span class="sticker f15">{% blocktranslate with p=f15.position %}F1.5: {{ p }}-е место{% endblocktranslate %}</span>
+      {% elif f15_excluded %}<span class="sticker f15">{% translate 'В F1.5 не пускают: слишком хорошая машина' %}</span>{% endif %}
+      <span class="meta">{{ driver.nationality }}{% if driver.date_of_birth %}, {% blocktranslate with d=driver.date_of_birth|date:"d.m.Y" %}родился {{ d }}{% endblocktranslate %}{% endif %}</span>
+    </div>
+  </div>
+</section>
+
+{% include "standings/_bars.html" with color=team.color %}
+
+<section class="wrap sheet" aria-labelledby="season-title">
+  <h2 id="season-title">{% blocktranslate with y=season %}Сезон {{ y }}{% endblocktranslate %}</h2>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th scope="col">{% translate 'Этап' %}</th><th scope="col" class="num">{% translate 'Квал.' %}</th><th scope="col" class="num">{% translate 'Спринт' %}</th><th scope="col" class="num">{% translate 'Гонка' %}</th><th scope="col" class="num">{% translate 'Очки' %}</th></tr></thead>
+      <tbody>
+        {% for l in lines %}
+          <tr>
+            <td class="driver" style="--team: {{ l.team.color }}"><a href="{% url 'schedule:round' l.race.season_id l.race.round %}">{{ l.race.round }}. {{ l.race.name }}</a>{% if l.team != team %}<small>{{ l.team.display_name }}</small>{% endif %}</td>
+            <td class="num">{{ l.quali.position|default:"—" }}</td>
+            <td class="num">{% if l.sprint %}{% if l.sprint.classified %}{{ l.sprint.position }}{% else %}<span class="out">{{ l.sprint.position_text }}</span>{% endif %}{% else %}—{% endif %}</td>
+            <td class="num pos">{% if l.gp %}{% if l.gp.classified %}{{ l.gp.position }}{% else %}<span class="out">{{ l.gp.position_text }}</span>{% endif %}{% else %}—{% endif %}</td>
+            <td class="num">{{ l.points|floatformat:"-1" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="wrap pager"><a href="{% url 'standings:f1' %}">{% translate 'Вся таблица F1' %}</a><a href="{% url 'standings:f15' %}">{% translate 'Вся таблица F1.5' %}</a></div>
+{% endblock %}

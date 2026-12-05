@@ -10,6 +10,8 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path("", include("core.urls")),
+    path("", include("standings.urls")),
+    path("", include("schedule.urls")),
     prefix_default_language=True,
 )
 

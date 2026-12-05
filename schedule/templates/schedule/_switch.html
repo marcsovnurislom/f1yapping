@@ -1,0 +1,4 @@
+{% load i18n %}<nav class="switch" aria-label="{% translate 'Расписание' %}">
+  <a href="{% url 'schedule:past' %}" class="sticker"{% if current == "past" %} aria-current="page"{% endif %}>{% translate 'Прошедшие' %}</a>
+  <a href="{% url 'schedule:index' %}" class="sticker"{% if current == "ahead" %} aria-current="page"{% endif %}>{% translate 'Ближайшие' %}</a>
+</nav>

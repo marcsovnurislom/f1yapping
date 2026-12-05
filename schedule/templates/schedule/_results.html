@@ -1,0 +1,28 @@
+{% load i18n %}<div class="scroll">
+  <table class="results">
+    <thead>
+      <tr>
+        <th scope="col">{% translate 'Место' %}</th>
+        <th scope="col" title="{% translate 'Место в зачёте F1.5' %}">F1.5</th>
+        <th scope="col">{% translate 'Пилот' %}</th>
+        <th scope="col" class="num">{% translate 'Старт' %}</th>
+        <th scope="col" class="num">{% translate 'Круги' %}</th>
+        <th scope="col">{% translate 'Время или статус' %}</th>
+        <th scope="col" class="num">{% translate 'Очки' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td class="pos{% if not r.classified %} out{% endif %}">{% if r.classified %}{{ r.position }}{% else %}{{ r.position_text }}{% endif %}</td>
+          <td class="f15p">{% if not r.f15_place %}<span class="none">—</span>{% elif r.classified %}<span>{{ r.f15_place }}</span>{% else %}<span class="none out">{{ r.position_text }}</span>{% endif %}</td>
+          <td class="driver" style="--team: {{ r.team.color }}"><a href="{% url 'standings:driver' r.driver.api_id %}">{{ r.driver.family_name }}</a><small>{{ r.team.display_name }}</small></td>
+          <td class="num">{{ r.grid|default:"—" }}</td>
+          <td class="num">{{ r.laps }}</td>
+          <td>{% if r.time %}{{ r.time }}{% else %}{{ r.status }}{% endif %}</td>
+          <td class="num">{{ r.points|floatformat:"-1" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

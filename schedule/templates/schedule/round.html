@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ race.name }} {{ race.season_id }} · {{ SITE_NAME }}{% endblock %}
+{% block next_event %}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  <span class="exclusive">{% blocktranslate with n=race.round y=race.season_id %}Этап {{ n }}, сезон {{ y }}{% endblocktranslate %}</span>
+  <h1 class="headline">{{ race.name }}</h1>
+  <p class="lede">{{ race.circuit.name }}, {{ race.circuit.locality }}, {{ race.circuit.country }}. {% include "schedule/_dates.html" with start=start end=race.race_start %}</p>
+  {% if results.race or results.sprint or results.qualifying %}
+    <div class="page-tools">
+      <nav class="switch" aria-label="{% translate 'Сессии этапа' %}">
+        {% if results.race %}<a href="#race" class="sticker">{% translate 'Гонка' %}</a>{% endif %}
+        {% if results.sprint %}<a href="#sprint" class="sticker">{% translate 'Спринт' %}</a>{% endif %}
+        {% if results.qualifying %}<a href="#qualifying" class="sticker">{% translate 'Квалификация' %}</a>{% endif %}
+      </nav>
+    </div>
+  {% endif %}
+</section>
+
+<div class="wrap">
+  {% if results.race %}
+    <section class="sheet" id="race" aria-labelledby="race-title"><h2 id="race-title">{% translate 'Гонка' %}</h2>{% include "schedule/_results.html" with rows=results.race %}</section>
+  {% endif %}
+  {% if results.sprint %}
+    <section class="sheet" id="sprint" aria-labelledby="sprint-title"><h2 id="sprint-title">{% translate 'Спринт' %}</h2>{% include "schedule/_results.html" with rows=results.sprint %}</section>
+  {% endif %}
+  {% if results.qualifying %}
+    <section class="sheet" id="qualifying" aria-labelledby="quali-title">
+      <h2 id="quali-title">{% translate 'Квалификация' %}</h2>
+      {% if not quali_times %}<p class="lede" style="margin: -4px 0 16px">{% translate 'Время кругов Jolpica ещё не опубликовала, есть только порядок.' %}</p>{% endif %}
+      <div class="scroll">
+        <table class="results">
+          <thead><tr><th scope="col">{% translate 'Место' %}</th><th scope="col">{% translate 'Пилот' %}</th>{% if quali_times %}<th scope="col" class="num">Q1</th><th scope="col" class="num">Q2</th><th scope="col" class="num">Q3</th>{% endif %}</tr></thead>
+          <tbody>
+            {% for q in results.qualifying %}
+              <tr>
+                <td class="pos">{{ q.position }}</td>
+                <td class="driver" style="--team: {{ q.team.color }}"><a href="{% url 'standings:driver' q.driver.api_id %}">{{ q.driver.family_name }}</a><small>{{ q.team.display_name }}</small></td>
+                {% if quali_times %}<td class="num">{{ q.q1|default:"—" }}</td><td class="num">{{ q.q2|default:"—" }}</td><td class="num">{{ q.q3|default:"—" }}</td>{% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+  {% if not results.race and not results.sprint and not results.qualifying %}
+    <section class="sheet">
+      <div class="empty">
+        <h2>{% translate 'Результатов пока нет' %}</h2>
+        <p>{% translate 'Этап ещё не прошёл или стюарды всё ещё смотрят повторы. Расписание сессий ниже.' %}</p>
+      </div>
+      <ul class="sessions" style="max-width: 520px; margin-top: 28px">
+        {% for s in sessions %}<li{% if s.kind == "race" %} class="race"{% endif %}><span>{{ s.get_kind_display }}</span><time datetime="{{ s.start|date:'c' }}" data-local-time>{{ s.start|date:"d.m H:i" }} UTC</time></li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  <nav class="pager" aria-label="{% translate 'Соседние этапы' %}">
+    <span>{% if previous %}<a href="{% url 'schedule:round' previous.season_id previous.round %}">{% blocktranslate with n=previous.round %}Этап {{ n }}{% endblocktranslate %}: {{ previous.name }}</a>{% endif %}</span>
+    <span>{% if next %}<a href="{% url 'schedule:round' next.season_id next.round %}">{% blocktranslate with n=next.round %}Этап {{ n }}{% endblocktranslate %}: {{ next.name }}</a>{% endif %}</span>
+  </nav>
+</div>
+{% endblock %}

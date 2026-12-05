@@ -3,18 +3,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 15:44+0500\n"
+"POT-Creation-Date: 2026-12-05 15:57+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\config\settings\base.py:90
+#: .\config\settings\base.py:92
 msgid "Русский"
 msgstr "Russian"
 
-#: .\config\settings\base.py:90
+#: .\config\settings\base.py:92
 msgid "English"
 msgstr "English"
 
@@ -55,16 +55,23 @@ msgid "Новости"
 msgstr "News"
 
 #: .\core\navigation.py:23 .\core\templates\core\home.html:56
-#: .\core\views.py:32
+#: .\core\views.py:32 .\standings\templates\standings\table.html:3
+#: .\standings\templates\standings\table.html:7
 msgid "Таблица F1"
 msgstr "F1 standings"
 
 #: .\core\navigation.py:24 .\core\templates\core\home.html:82
-#: .\core\views.py:33
+#: .\core\views.py:33 .\standings\templates\standings\table.html:3
+#: .\standings\templates\standings\table.html:7
+#: .\standings\templates\standings\team.html:60
 msgid "Таблица F1.5"
 msgstr "F1.5 standings"
 
 #: .\core\navigation.py:25 .\core\views.py:34
+#: .\schedule\templates\schedule\_switch.html:1
+#: .\schedule\templates\schedule\index.html:3
+#: .\schedule\templates\schedule\index.html:8
+#: .\standings\templates\standings\_board.html:48
 #: .\templates\components\next_event.html:32
 msgid "Расписание"
 msgstr "Schedule"
@@ -152,6 +159,7 @@ msgid "Зачёт F1"
 msgstr "F1 standings"
 
 #: .\core\templates\core\home.html:58 .\core\templates\core\home.html:84
+#: .\standings\templates\standings\team.html:22 .\standings\views.py:12
 msgid "Пилоты"
 msgstr "Drivers"
 
@@ -164,6 +172,7 @@ msgid "Официальные очки. Те же лица, что и в про�
 msgstr "Official points. Same faces as last year."
 
 #: .\core\templates\core\home.html:77
+#: .\standings\templates\standings\driver.html:42
 msgid "Вся таблица F1"
 msgstr "Full F1 standings"
 
@@ -172,6 +181,7 @@ msgid "Зачёт F1.5"
 msgstr "F1.5 standings"
 
 #: .\core\templates\core\home.html:88
+#: .\standings\templates\standings\_board.html:12
 msgid "Без"
 msgstr "Without"
 
@@ -180,6 +190,7 @@ msgid "Здесь ещё случаются сюрпризы."
 msgstr "Surprises still happen here."
 
 #: .\core\templates\core\home.html:103
+#: .\standings\templates\standings\driver.html:42
 msgid "Вся таблица F1.5"
 msgstr "Full F1.5 standings"
 
@@ -382,14 +393,21 @@ msgid "Квалификация спринта"
 msgstr "Sprint qualifying"
 
 #: .\f1data\models.py:151 .\f1data\models.py:180
+#: .\schedule\templates\schedule\round.html:14
+#: .\schedule\templates\schedule\round.html:26
+#: .\standings\templates\standings\driver.html:27
 msgid "Спринт"
 msgstr "Sprint"
 
-#: .\f1data\models.py:152
+#: .\f1data\models.py:152 .\schedule\templates\schedule\round.html:15
+#: .\schedule\templates\schedule\round.html:30
 msgid "Квалификация"
 msgstr "Qualifying"
 
 #: .\f1data\models.py:153 .\f1data\models.py:179
+#: .\schedule\templates\schedule\round.html:13
+#: .\schedule\templates\schedule\round.html:23
+#: .\standings\templates\standings\driver.html:27
 msgid "Гонка"
 msgstr "Race"
 
@@ -560,6 +578,291 @@ msgstr "F1.5 settings"
 msgid "Настройки F1.5"
 msgstr "F1.5 settings"
 
+#: .\schedule\templates\schedule\_results.html:5
+#: .\schedule\templates\schedule\round.html:34
+#: .\standings\templates\standings\_board.html:25
+#: .\standings\templates\standings\team.html:25
+msgid "Место"
+msgstr "Pos"
+
+#: .\schedule\templates\schedule\_results.html:6
+msgid "Место в зачёте F1.5"
+msgstr "Place in the F1.5 standings"
+
+#: .\schedule\templates\schedule\_results.html:7
+#: .\schedule\templates\schedule\round.html:34
+#: .\standings\templates\standings\_board.html:26
+#: .\standings\templates\standings\team.html:25
+msgid "Пилот"
+msgstr "Driver"
+
+#: .\schedule\templates\schedule\_results.html:8
+msgid "Старт"
+msgstr "Grid"
+
+#: .\schedule\templates\schedule\_results.html:9
+msgid "Круги"
+msgstr "Laps"
+
+#: .\schedule\templates\schedule\_results.html:10
+msgid "Время или статус"
+msgstr "Time or status"
+
+#: .\schedule\templates\schedule\_results.html:11
+#: .\standings\templates\standings\_board.html:29
+#: .\standings\templates\standings\driver.html:12
+#: .\standings\templates\standings\driver.html:27
+#: .\standings\templates\standings\team.html:11
+#: .\standings\templates\standings\team.html:25
+#: .\standings\templates\standings\team.html:47
+msgid "Очки"
+msgstr "Points"
+
+#: .\schedule\templates\schedule\_switch.html:2
+msgid "Прошедшие"
+msgstr "Past"
+
+#: .\schedule\templates\schedule\_switch.html:3
+msgid "Ближайшие"
+msgstr "Upcoming"
+
+#: .\schedule\templates\schedule\index.html:7
+#: .\schedule\templates\schedule\past.html:7
+#: .\standings\templates\standings\driver.html:24
+#: .\standings\templates\standings\team.html:44
+#, python-format
+msgid "Сезон %(y)s"
+msgstr "Season %(y)s"
+
+#: .\schedule\templates\schedule\index.html:9
+msgid "Время сессий показано в вашем часовом поясе."
+msgstr "Session times are in your time zone."
+
+#: .\schedule\templates\schedule\index.html:17
+msgid "Эта неделя"
+msgstr "This week"
+
+#: .\schedule\templates\schedule\index.html:19
+#: .\schedule\templates\schedule\past.html:18
+#: .\schedule\templates\schedule\round.html:60
+#: .\schedule\templates\schedule\round.html:61
+#: .\templates\partials\next_event.html:9
+#, python-format
+msgid "Этап %(n)s"
+msgstr "Round %(n)s"
+
+#: .\schedule\templates\schedule\index.html:34
+#: .\templates\components\next_event.html:10
+#: .\templates\partials\next_event.html:6
+msgid "Межсезонье"
+msgstr "Off-season"
+
+#: .\schedule\templates\schedule\index.html:35
+msgid ""
+"Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, механики "
+"делают вид, что тоже."
+msgstr ""
+"Next season’s calendar is not out yet. The drivers are resting, the "
+"mechanics pretend to."
+
+#: .\schedule\templates\schedule\index.html:36
+#: .\schedule\templates\schedule\past.html:3
+#: .\schedule\templates\schedule\past.html:8
+msgid "Прошедшие этапы"
+msgstr "Past rounds"
+
+#: .\schedule\templates\schedule\past.html:9
+msgid ""
+"Подиум каждой гонки и победитель F1.5: лучший из тех, кого не пускают на "
+"настоящий подиум."
+msgstr ""
+"Every race podium, plus the F1.5 winner: the best of those who never get "
+"near the real one."
+
+#: .\schedule\templates\schedule\past.html:34
+msgid "Ещё ни одной гонки"
+msgstr "No races yet"
+
+#: .\schedule\templates\schedule\past.html:35
+msgid "Сезон не начался. Подиумы появятся здесь после первого финиша."
+msgstr ""
+"The season has not started. Podiums appear here after the first finish."
+
+#: .\schedule\templates\schedule\past.html:36
+msgid "Ближайшие этапы"
+msgstr "Upcoming rounds"
+
+#: .\schedule\templates\schedule\round.html:7
+#, python-format
+msgid "Этап %(n)s, сезон %(y)s"
+msgstr "Round %(n)s, season %(y)s"
+
+#: .\schedule\templates\schedule\round.html:12
+msgid "Сессии этапа"
+msgstr "Sessions of the round"
+
+#: .\schedule\templates\schedule\round.html:31
+msgid "Время кругов Jolpica ещё не опубликовала, есть только порядок."
+msgstr "Jolpica has not published the lap times yet, only the order."
+
+#: .\schedule\templates\schedule\round.html:51
+msgid "Результатов пока нет"
+msgstr "No results yet"
+
+#: .\schedule\templates\schedule\round.html:52
+msgid ""
+"Этап ещё не прошёл или стюарды всё ещё смотрят повторы. Расписание сессий "
+"ниже."
+msgstr ""
+"The round has not happened yet, or the stewards are still watching replays. "
+"Session times are below."
+
+#: .\schedule\templates\schedule\round.html:59
+msgid "Соседние этапы"
+msgstr "Neighbouring rounds"
+
+#: .\standings\templates\standings\_bars.html:3
+msgid "Очки по этапам"
+msgstr "Points by round"
+
+#: .\standings\templates\standings\_bars.html:4
+msgid ""
+"Гонка и спринт вместе. Полный график сезона появится вместе с Лабораторией."
+msgstr "Race and sprint together. The full season chart arrives with the Lab."
+
+#: .\standings\templates\standings\_board.html:5
+msgid "Зачёт"
+msgstr "Standings"
+
+#: .\standings\templates\standings\_board.html:14
+msgid "Собрать свой чемпионат в Лаборатории"
+msgstr "Build your own championship in the Lab"
+
+#: .\standings\templates\standings\_board.html:22
+#: .\standings\templates\standings\team.html:60
+msgid "Кубок конструкторов"
+msgstr "Constructors’ standings"
+
+#: .\standings\templates\standings\_board.html:22
+msgid "Личный зачёт пилотов"
+msgstr "Drivers’ standings"
+
+#: .\standings\templates\standings\_board.html:26
+msgid "Команда"
+msgstr "Team"
+
+#: .\standings\templates\standings\_board.html:27
+#: .\standings\templates\standings\driver.html:13
+#: .\standings\templates\standings\team.html:12
+#: .\standings\templates\standings\team.html:25
+msgid "Победы"
+msgstr "Wins"
+
+#: .\standings\templates\standings\_board.html:28
+#: .\standings\templates\standings\team.html:25
+msgid "За этап"
+msgstr "Last round"
+
+#: .\standings\templates\standings\_board.html:39
+msgid "лидер"
+msgstr "leader"
+
+#: .\standings\templates\standings\_board.html:46
+msgid "Таблица пока пустая"
+msgstr "The table is empty for now"
+
+#: .\standings\templates\standings\_board.html:47
+msgid ""
+"Сезон ещё не стартовал, а очки не раздают за красивые ливреи. Загляните "
+"после первой гонки."
+msgstr ""
+"The season has not started, and nobody scores for a nice livery. Come back "
+"after the first race."
+
+#: .\standings\templates\standings\_move.html:1
+msgid "Новичок таблицы"
+msgstr "New in the table"
+
+#: .\standings\templates\standings\_move.html:1
+msgid "новый"
+msgstr "new"
+
+#: .\standings\templates\standings\_move.html:1
+msgid "места вверх"
+msgstr "places up"
+
+#: .\standings\templates\standings\_move.html:1
+msgid "места вниз"
+msgstr "places down"
+
+#: .\standings\templates\standings\_move.html:1
+#: .\templates\components\delta.html:1
+msgid "без изменений"
+msgstr "no change"
+
+#: .\standings\templates\standings\driver.html:11
+#, python-format
+msgid "F1: %(p)s-е место"
+msgstr "F1: P%(p)s"
+
+#: .\standings\templates\standings\driver.html:14
+#: .\standings\templates\standings\team.html:13
+#, python-format
+msgid "F1.5: %(p)s-е место"
+msgstr "F1.5: P%(p)s"
+
+#: .\standings\templates\standings\driver.html:15
+msgid "В F1.5 не пускают: слишком хорошая машина"
+msgstr "Not allowed in F1.5: the car is too good"
+
+#: .\standings\templates\standings\driver.html:16
+#, python-format
+msgid "родился %(d)s"
+msgstr "born %(d)s"
+
+#: .\standings\templates\standings\driver.html:27
+#: .\standings\templates\standings\team.html:47
+msgid "Этап"
+msgstr "Round"
+
+#: .\standings\templates\standings\driver.html:27
+msgid "Квал."
+msgstr "Quali"
+
+#: .\standings\templates\standings\table.html:6
+#, python-format
+msgid "Сезон %(y)s, этапов позади: %(n)s"
+msgstr "Season %(y)s, rounds done: %(n)s"
+
+#: .\standings\templates\standings\table.html:8
+msgid ""
+"Чемпионат остальных: из каждой гонки и спринта убираем четыре лучшие команды"
+" Кубка конструкторов, остальным заново раздаём места и очки."
+msgstr ""
+"The championship of everyone else: we remove the top four constructors from "
+"every race and sprint, then hand out places and points again."
+
+#: .\standings\templates\standings\team.html:10
+#, python-format
+msgid "Кубок конструкторов: %(p)s-е место"
+msgstr "Constructors: P%(p)s"
+
+#: .\standings\templates\standings\team.html:14
+msgid "В F1.5 не участвует: топ-4"
+msgstr "Not in F1.5: top 4"
+
+#: .\standings\templates\standings\team.html:24
+msgid "Пилоты команды в личном зачёте"
+msgstr "The team’s drivers in the drivers’ standings"
+
+#: .\standings\templates\standings\team.html:47
+msgid "Машины в гонке"
+msgstr "Cars in the race"
+
+#: .\standings\views.py:12
+msgid "Конструкторы"
+msgstr "Constructors"
+
 #: .\templates\base.html:9 .\templates\base_legacy.html:9
 msgid "Сатирические новости Формулы 1 и чемпионат F1.5"
 msgstr "Satirical Formula 1 news and the F1.5 championship"
@@ -583,10 +886,6 @@ msgstr "up"
 msgid "вниз"
 msgstr "down"
 
-#: .\templates\components\delta.html:1
-msgid "без изменений"
-msgstr "no change"
-
 #: .\templates\components\mini_table.html:13
 msgid "Вся таблица"
 msgstr "Full standings"
@@ -594,11 +893,6 @@ msgstr "Full standings"
 #: .\templates\components\news_meta.html:6
 msgid "Комментарии:"
 msgstr "Comments:"
-
-#: .\templates\components\next_event.html:10
-#: .\templates\partials\next_event.html:6
-msgid "Межсезонье"
-msgstr "Off-season"
 
 #: .\templates\components\next_event.html:11
 msgid ""
@@ -741,11 +1035,6 @@ msgstr "soon"
 msgid "Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, мы нет."
 msgstr ""
 "Next season’s calendar is not out yet. The drivers are resting, we are not."
-
-#: .\templates\partials\next_event.html:9
-#, python-format
-msgid "Этап %(n)s"
-msgstr "Round %(n)s"
 
 #: .\templates\partials\next_event.html:14
 msgid "Гонка финишировала. Результаты появятся после проверки стюардов."

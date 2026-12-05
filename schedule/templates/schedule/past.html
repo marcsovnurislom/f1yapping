@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Прошедшие этапы' %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
+{% block next_event %}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  {% if season %}<span class="exclusive">{% blocktranslate with y=season %}Сезон {{ y }}{% endblocktranslate %}</span>{% endif %}
+  <h1 class="headline">{% translate 'Прошедшие этапы' %}</h1>
+  <p class="lede">{% translate 'Подиум каждой гонки и победитель F1.5: лучший из тех, кого не пускают на настоящий подиум.' %}</p>
+  <div class="page-tools">{% include "schedule/_switch.html" with current="past" %}</div>
+</section>
+<section class="wrap">
+  {% if rounds %}
+    <div class="tickets">
+      {% for r in rounds %}
+        <article class="ticket">
+          <div class="top">
+            <span class="round">{% blocktranslate with n=r.race.round %}Этап {{ n }}{% endblocktranslate %}</span>
+            {% include "schedule/_dates.html" with start=r.start end=r.race.race_start %}
+          </div>
+          <h2><a href="{% url 'schedule:round' r.race.season_id r.race.round %}">{{ r.race.name }}</a></h2>
+          <p class="where">{{ r.race.circuit.locality }}, {{ r.race.circuit.country }}</p>
+          {% if r.podium %}
+            <ol class="podium">
+              {% for p in r.podium.top3 %}<li style="--team: {{ p.team.color }}"><span class="pl">{{ p.position }}</span><span class="nm">{{ p.driver.family_name }}</span><span class="tm">{{ p.team.display_name }}</span></li>{% endfor %}
+              {% if r.podium.f15 %}<li class="f15" style="--team: {{ r.podium.f15.team.color }}"><span class="pl">F1.5</span><span class="nm">{{ r.podium.f15.driver.family_name }}</span><span class="tm">{{ r.podium.f15.team.display_name }}</span></li>{% endif %}
+            </ol>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty" style="margin-block: 20px 90px">
+      <h2>{% translate 'Ещё ни одной гонки' %}</h2>
+      <p>{% translate 'Сезон не начался. Подиумы появятся здесь после первого финиша.' %}</p>
+      <a href="{% url 'schedule:index' %}" class="btn">{% translate 'Ближайшие этапы' %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load i18n %}<section class="board" aria-labelledby="bars-title" style="margin-top: 10px">
+  <div class="wrap">
+    <h2 id="bars-title">{% translate 'Очки по этапам' %}</h2>
+    <p class="note">{% translate 'Гонка и спринт вместе. Полный график сезона появится вместе с Лабораторией.' %}</p>
+    <ol class="bars" style="--team: {{ color }}">
+      {% for b in chart %}
+        <li title="{{ b.name }}" style="--h: {{ b.height }}%"><span class="t"><span class="b"></span><span class="v">{% if b.points %}{{ b.points|floatformat:"-1" }}{% endif %}</span></span><span class="n">{{ b.round }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

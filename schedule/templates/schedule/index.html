@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Расписание' %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
+{% block next_event %}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  {% if season %}<span class="exclusive">{% blocktranslate with y=season %}Сезон {{ y }}{% endblocktranslate %}</span>{% endif %}
+  <h1 class="headline">{% translate 'Расписание' %}</h1>
+  <p class="lede">{% translate 'Время сессий показано в вашем часовом поясе.' %}</p>
+  <div class="page-tools">{% include "schedule/_switch.html" with current="ahead" %}</div>
+</section>
+<section class="wrap">
+  {% if rounds %}
+    <div class="tickets">
+      {% for r in rounds %}
+        <article class="ticket{% if r.state == 'current' %} now{% endif %}">
+          {% if r.state == "current" %}<span class="this-week">{% translate 'Эта неделя' %}</span>{% endif %}
+          <div class="top">
+            <span class="round">{% blocktranslate with n=r.race.round %}Этап {{ n }}{% endblocktranslate %}</span>
+            {% include "schedule/_dates.html" with start=r.start end=r.race.race_start %}
+          </div>
+          <h2><a href="{% url 'schedule:round' r.race.season_id r.race.round %}">{{ r.race.name }}</a></h2>
+          <p class="where">{{ r.race.circuit.name }}, {{ r.race.circuit.locality }}, {{ r.race.circuit.country }}</p>
+          <ul class="sessions">
+            {% for s in r.sessions %}
+              <li{% if s.kind == "race" %} class="race"{% endif %}><span>{{ s.get_kind_display }}</span>{% if s.time_known %}<time datetime="{{ s.start|date:'c' }}" data-local-time>{{ s.start|date:"d.m H:i" }} UTC</time>{% else %}<span>{{ s.start|date:"d.m" }}</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty" style="margin-block: 20px 90px">
+      <h2>{% translate 'Межсезонье' %}</h2>
+      <p>{% translate 'Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, механики делают вид, что тоже.' %}</p>
+      <a href="{% url 'schedule:past' %}" class="btn">{% translate 'Прошедшие этапы' %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -292,6 +292,135 @@
   .soon { padding-block: 56px 96px; }
   .soon p { font: 500 23px/1.42 var(--serif); max-width: 40ch; margin: 24px 0 30px; }
 
+  /* ---------- Inner pages: head, sticker switches ---------- */
+  .page-top { padding-block: 30px 30px; }
+  .page-top .headline { font-size: clamp(46px, 7.4vw, 108px); }
+  .page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+  .switch { display: flex; flex-wrap: wrap; gap: 10px; }
+  .switch .sticker:nth-child(2n) { --r: 1deg; }
+  .switch .sticker[aria-current] { background: var(--ink); color: #fff; }
+  .lede { font: 500 21px/1.42 var(--serif); max-width: 46ch; margin: 16px 0 0; }
+  .lede a { border-bottom: 3px solid var(--red); }
+
+  /* F1.5: the four teams that are not invited, struck off the entry list */
+  .without { background: var(--yellow); padding-block: 22px; }
+  .without .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+  .without h2 { margin: 0 8px 0 0; font: 900 26px/1 var(--cond); text-transform: uppercase; }
+  .without .decal { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: currentColor; }
+  .without .lab { margin-left: auto; font: 900 20px/1 var(--cond); text-transform: uppercase; border-bottom: 4px solid var(--ink); padding-bottom: 3px; }
+  .without .lab:hover { color: var(--red); border-color: var(--red); }
+
+  /* ---------- The board: black band holding a timing tower ---------- */
+  .board { background: var(--ink); color: #fff; padding-block: 44px 64px; position: relative; }
+  .board::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--blue) 0 62%, var(--yellow) 62% 88%, var(--red) 88%); }
+  .tower { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+  .tower th { font: 700 13px/1 var(--sans); color: #8a8a8a; text-align: left; padding: 0 12px 4px; }
+  .tower th.num, .tower td.num { text-align: right; }
+  .tower td { background: #121212; padding: 10px 12px; vertical-align: middle; }
+  .tower tr:hover td { background: #1d1d1d; }
+  .tower td.p { width: 56px; padding: 0; background: none; }
+  .tower .plate { display: grid; place-items: center; height: 56px; background: #262626; font: 900 28px/1 var(--cond); clip-path: var(--slant); padding-right: 6px; }
+  .tower .plate.p1 { background: var(--purple); }
+  .board.f15 .tower .plate.p1 { background: var(--yellow); color: var(--ink); }
+  .tower td.who { box-shadow: inset 8px 0 0 var(--team); padding-left: 22px; }
+  .tower .who a { font: 800 25px/1 var(--cond); text-transform: uppercase; }
+  .tower .who a:hover { color: var(--yellow); }
+  .tower .who small { display: block; margin-top: 4px; font-size: 13px; color: #9a9a9a; }
+  .tower .who small a { font: inherit; text-transform: none; }
+  .tower .wins { font: 800 20px/1 var(--cond); }
+  .tower .move { font: 800 18px/1 var(--cond); white-space: nowrap; }
+  .tower .up { color: #39d353; } .tower .down { color: #ff4d4d; } .tower .same { color: #6b6b6b; }
+  .tower .pts { font: 900 32px/1 var(--cond); font-variant-numeric: tabular-nums; }
+  .tower .gap { display: block; margin-top: 3px; color: #8a8a8a; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .empty { border: 4px solid var(--ink); padding: 26px 28px; max-width: 760px; transform: rotate(-.6deg); background: #fff; color: var(--ink); }
+  .empty h2 { margin: 0 0 8px; font: 900 40px/.95 var(--cond); text-transform: uppercase; }
+  .empty p { margin: 0 0 18px; font: 18px/1.45 var(--serif); }
+
+  /* ---------- Schedule: race tickets ---------- */
+  .tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 30px; align-items: start; padding-block: 20px 80px; }
+  .ticket { position: relative; background: #fff; border: 3px solid var(--ink); padding: 16px 16px 20px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(var(--r, -.6deg)); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .ticket:nth-child(3n+2) { --r: .8deg; } .ticket:nth-child(3n) { --r: -1deg; }
+  .ticket:hover, .ticket:focus-within { transform: none; }
+  .ticket.now { background: var(--yellow); }
+  .ticket .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .ticket .round { background: var(--ink); color: var(--yellow); font: 900 18px/1 var(--cond); text-transform: uppercase; padding: 8px 18px 6px 10px; clip-path: var(--slant); }
+  .ticket .dates { font: 800 18px/1 var(--cond); text-transform: uppercase; }
+  .ticket h2, .ticket h3 { margin: 14px 0 4px; font: 900 34px/.95 var(--cond); text-transform: uppercase; text-wrap: balance; }
+  .ticket h2 a::after, .ticket h3 a::after { content: ""; position: absolute; inset: 0; }
+  .ticket:hover h2, .ticket:hover h3 { color: var(--red); }
+  .ticket .where { margin: 0 0 12px; color: var(--grey); font-size: 14px; }
+  .ticket.now .where { color: var(--ink); }
+  .ticket .this-week { position: absolute; z-index: 1; right: -14px; top: -18px; background: var(--red); color: #fff; font: 900 18px/1 var(--cond); text-transform: uppercase; padding: 8px 12px 6px; transform: rotate(5deg); }
+  .sessions { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+  .sessions li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgb(0 0 0 / .18); font-size: 15px; }
+  .sessions li.race { font-weight: 800; }
+  .sessions time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .podium { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+  .podium li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgb(0 0 0 / .18); }
+  .podium .pl { width: 30px; font: 900 20px/1 var(--cond); }
+  .podium .nm { font: 800 19px/1 var(--cond); text-transform: uppercase; }
+  .podium .tm { margin-left: auto; font-size: 13px; color: var(--grey); display: flex; align-items: center; gap: 6px; }
+  .podium .tm::before { content: ""; width: 20px; height: 5px; background: var(--team); }
+  .podium li.f15 { background: var(--yellow); margin-top: 6px; padding: 8px; border: 0; }
+  .podium li.f15 .pl { width: auto; font-size: 15px; background: var(--ink); color: var(--yellow); padding: 5px 7px 3px; }
+
+  /* ---------- Round page: results sheets ---------- */
+  .sheet { padding-block: 26px 10px; }
+  .sheet h2 { margin: 0 0 14px; font: 900 clamp(38px, 5vw, 64px)/.9 var(--cond); text-transform: uppercase; }
+  .scroll { overflow-x: auto; }
+  .results { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+  .results th { font: 800 15px/1 var(--cond); text-transform: uppercase; text-align: left; padding: 10px; border-bottom: 4px solid var(--ink); }
+  .results td { padding: 9px 10px; border-bottom: 1px solid rgb(0 0 0 / .18); vertical-align: middle; }
+  .results .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .results .pos { font: 900 22px/1 var(--cond); width: 52px; }
+  .results .out { color: var(--red); }
+  .results .driver { box-shadow: inset 6px 0 0 var(--team); padding-left: 16px; }
+  .results .driver a { font: 800 20px/1 var(--cond); text-transform: uppercase; }
+  .results .driver a:hover { color: var(--red); }
+  .results .driver small { display: block; color: var(--grey); font-size: 13px; margin-top: 3px; }
+  .results .f15p span { display: inline-block; min-width: 30px; text-align: center; background: var(--yellow); font: 900 18px/1 var(--cond); padding: 5px 6px 3px; }
+  .results .f15p .none { background: none; color: #b0b0b0; }
+  .results tr:hover td { background: #f4f4f4; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; padding-block: 34px 80px; }
+  .pager a { font: 900 22px/1 var(--cond); text-transform: uppercase; border-bottom: 4px solid var(--red); padding-bottom: 3px; }
+  .pager a:hover { color: var(--red); }
+
+  /* ---------- Driver and team pages ---------- */
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: end; padding-block: 34px 30px; }
+  .bignum { display: grid; place-items: center; min-width: 190px; height: 190px; padding: 0 30px 0 18px; background: var(--team); color: #fff; font: 900 150px/1 var(--cond); clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); text-shadow: 4px 4px 0 var(--ink); }
+  .bignum.code { font-size: 96px; }
+  .hero .given { display: block; font: 800 30px/1 var(--cond); text-transform: uppercase; margin-bottom: 6px; }
+  .hero .headline { font-size: clamp(54px, 9vw, 132px); }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+  .facts .sticker:nth-child(2n) { --r: 1.2deg; }
+  .facts .sticker.f15 { background: var(--yellow); }
+  .facts .sticker.dark { background: var(--ink); color: #fff; }
+  .facts .meta { font-size: 15px; color: var(--grey); }
+  .bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(26px, 1fr); gap: 6px; height: 240px; margin: 8px 0 0; padding: 0; }
+  .bars li { list-style: none; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 22px; }
+  .bars .t { position: relative; }
+  .bars .b { position: absolute; left: 0; right: 0; bottom: 0; height: max(3px, var(--h)); background: var(--team); }
+  .bars .v { position: absolute; left: 0; right: 0; bottom: calc(var(--h) + 5px); text-align: center; font: 800 15px/1 var(--cond); color: #fff; }
+  .bars .n { margin-top: 6px; text-align: center; font-size: 12px; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+  .board h2 { margin: 0 0 18px; font: 900 clamp(38px, 5vw, 64px)/.9 var(--cond); text-transform: uppercase; }
+  .board .note { color: #bdbdbd; font: 17px/1.4 var(--serif); margin: -8px 0 18px; }
+
+  @media (max-width: 1000px) {
+    .tickets { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .tickets { grid-template-columns: 1fr; }
+    .tower .wins-col { display: none; }
+    .tower .who a { font-size: 21px; }
+    .hero { grid-template-columns: 1fr; }
+    .bignum { min-width: 0; width: max-content; height: 130px; font-size: 100px; }
+    .bignum.code { font-size: 70px; }
+    .without .lab { margin-left: 0; }
+    .bars { overflow-x: auto; grid-auto-columns: 28px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }

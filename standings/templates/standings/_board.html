@@ -1,0 +1,52 @@
+{% load i18n %}{% comment %}The switchable part of a standings page (swapped by HTMX on Drivers/Teams).{% endcomment %}
+<div id="standings">
+  <div class="wrap page-tools">
+    <nav class="switch" aria-label="{% translate 'Зачёт' %}">
+      {% for key, label in switch %}<a href="?view={{ key }}" class="sticker" hx-get="?view={{ key }}" hx-target="#standings" hx-swap="outerHTML" hx-push-url="true"{% if key == view %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+  </div>
+  {% if kind == "f15" and excluded %}
+    <div class="without" style="margin-top: 26px">
+      <div class="wrap">
+        <h2>{% translate 'Без' %}</h2>
+        {% for t in excluded %}<a href="{% url 'standings:team' t.api_id %}" class="decal{% cycle ' r' '' ' b' ' k' %}" style="--r: {% cycle '-3deg' '2deg' '-1.5deg' '2.5deg' %}">{{ t.display_name }}</a>{% endfor %}
+        <a href="{{ lab_url }}" class="lab">{% translate 'Собрать свой чемпионат в Лаборатории' %}</a>
+      </div>
+    </div>
+  {% endif %}
+  <section class="board{% if kind == 'f15' %} f15{% endif %}" style="margin-top: {% if kind == 'f15' and excluded %}0{% else %}26px{% endif %}">
+    <div class="wrap">
+      {% if rows %}
+        <table class="tower">
+          <caption class="sr">{% if view == "constructors" %}{% translate 'Кубок конструкторов' %}{% else %}{% translate 'Личный зачёт пилотов' %}{% endif %}</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">{% translate 'Место' %}</span></th>
+              <th scope="col">{% if view == "constructors" %}{% translate 'Команда' %}{% else %}{% translate 'Пилот' %}{% endif %}</th>
+              <th scope="col" class="num wins-col">{% translate 'Победы' %}</th>
+              <th scope="col" class="num">{% translate 'За этап' %}</th>
+              <th scope="col" class="num">{% translate 'Очки' %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr style="--team: {{ r.team_color }}">
+                <td class="p"><span class="plate{% if r.pos == 1 %} p1{% endif %}">{{ r.pos }}</span></td>
+                <td class="who"><a href="{{ r.url }}">{{ r.name }}</a><small>{% if view == "constructors" %}{{ r.full_name }}{% else %}<a href="{{ r.team_url }}">{{ r.team }}</a>{% endif %}</small></td>
+                <td class="num wins-col"><span class="wins">{{ r.wins }}</span></td>
+                <td class="num">{% include "standings/_move.html" with change=r.change %}</td>
+                <td class="num"><span class="pts">{{ r.points }}</span><span class="gap">{% if forloop.first %}{% translate 'лидер' %}{% else %}−{{ r.gap }}{% endif %}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">
+          <h2>{% translate 'Таблица пока пустая' %}</h2>
+          <p>{% translate 'Сезон ещё не стартовал, а очки не раздают за красивые ливреи. Загляните после первой гонки.' %}</p>
+          <a href="{% url 'schedule:index' %}" class="btn">{% translate 'Расписание' %}</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
