@@ -31,6 +31,21 @@ cp .env.example .env                       # по умолчанию SQLite, н�
 
 На macOS/Linux вместо `.venv/Scripts/` пишите `.venv/bin/`.
 
+## Данные F1 (Jolpica)
+
+Сайт никогда не ходит в API из запроса пользователя: данные кладёт в базу sync-worker.
+
+```bash
+python manage.py sync_f1 2026 --from-snapshot   # сезон из офлайн-снимка fixtures/jolpica/2026 (без интернета)
+python manage.py sync_f1                        # из API: первый раз целиком, дальше только новые этапы
+python manage.py sync_f1 2026 --full            # перечитать весь сезон из API
+python manage.py dump_f1_snapshot 2026          # обновить офлайн-снимок (~60 запросов)
+python manage.py run_scheduler                  # локальный планировщик: 15 мин в гоночный уикенд, иначе 6 ч
+```
+
+Повторный запуск ничего не дублирует (в выводе `created 0, updated 0`). Каждый запуск пишется в
+журнал синхронизации, цвета команд и настройки F1.5 правятся в админке (`/ru/admin/` → «Данные F1»).
+
 ## PostgreSQL (целевая база)
 
 Нужен Docker. Затем:
