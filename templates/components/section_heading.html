@@ -1,0 +1,7 @@
+{% load i18n ui %}{# Args: title, f15 (bool), link_url, link_label, tag ("h2" default) #}
+<div class="mb-5 flex items-end justify-between gap-4">
+  <h2 class="section-title{% if f15 %} is-f15{% endif %}">{{ title }}</h2>
+  {% if link_url %}
+    <a class="link-arrow shrink-0" href="{{ link_url }}">{{ link_label|default:_("Смотреть всё") }} {% icon "arrow-right" 14 %}</a>
+  {% endif %}
+</div>

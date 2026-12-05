@@ -1,0 +1,9 @@
+Django>=5.2.8,<6.0
+django-environ>=0.12
+psycopg[binary]>=3.2
+whitenoise>=6.9
+django-htmx>=1.23
+django-tailwind-cli>=4.2
+polib>=1.2
+gunicorn>=23; sys_platform != "win32"
+Pillow>=11

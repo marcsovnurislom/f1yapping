@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .08 0"/></filter>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a1a"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
+<pattern id="k" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="40" fill="#ff3b2f"/><rect x="20" width="20" height="40" fill="#f5f4f0"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#v)"/>
+<g transform="skewX(-20)"><rect x="940" y="-50" width="260" height="1000" fill="#b36bff" opacity=".9"/><rect x="1240" y="-50" width="40" height="1000" fill="#b36bff" opacity=".45"/><rect x="1320" y="-50" width="12" height="1000" fill="#b36bff" opacity=".3"/></g>
+<text x="80" y="760" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="620" fill="none" stroke="#b36bff" stroke-width="6" opacity=".55" transform="skewX(-10)">44</text>
+<rect x="0" y="842" width="900" height="22" fill="url(#k)" opacity=".85"/>
+<text x="80" y="110" font-family="Consolas, monospace" font-size="30" letter-spacing="6" fill="#f5f4f0" opacity=".6">ОБРАЗЕЦ ФОТО · 16:9 · #06</text>
+<rect width="1600" height="900" filter="url(#g)"/>
+</svg>

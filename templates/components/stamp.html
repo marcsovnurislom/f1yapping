@@ -1,0 +1,2 @@
+{% load i18n %}{# Satire stamp. Args: kind ("satire" | "almost") #}
+{% if kind == "almost" %}<span class="stamp stamp-almost">{% translate 'Почти правда' %}</span>{% else %}<span class="stamp">{% translate 'Сатира' %}</span>{% endif %}

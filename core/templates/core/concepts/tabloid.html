@@ -1,0 +1,255 @@
+{% extends "core/concepts/_base.html" %}
+{% load static %}
+{% block title %}Жёлтая пресса{% endblock %}
+
+{% block fonts %}
+<style>
+  @font-face { font-family: "Fira XC"; font-weight: 800; font-display: swap; src: url("{% static 'fonts/fsec-cyrillic-800.woff2' %}") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Fira XC"; font-weight: 800; font-display: swap; src: url("{% static 'fonts/fsec-latin-800.woff2' %}") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+  @font-face { font-family: "Fira XC"; font-weight: 900; font-display: swap; src: url("{% static 'fonts/fsec-cyrillic-900.woff2' %}") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Fira XC"; font-weight: 900; font-display: swap; src: url("{% static 'fonts/fsec-latin-900.woff2' %}") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+</style>
+<link rel="preload" href="{% static 'fonts/fsec-cyrillic-900.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{% block style %}
+<style>
+  :root {
+    --paper: #ffffff; --ink: #000000; --red: #e2001a; --yellow: #fff200;
+    --cyan: #00a0e3; --magenta: #e6007e; --grey: #5b5b5b;
+    --cond: "Fira XC", "Arial Narrow", sans-serif;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Onest", system-ui, sans-serif;
+  }
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--sans); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* Top bar */
+  .topbar { background: var(--ink); color: #fff; font-size: 14px; }
+  .topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 44px; }
+  .topbar nav { display: flex; gap: 20px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .topbar nav a { white-space: nowrap; color: #d6d6d6; }
+  .topbar nav a:hover, .topbar nav a[aria-current] { color: var(--yellow); }
+  .topbar .issue { color: #9a9a9a; white-space: nowrap; }
+  .topbar .login { font-weight: 700; color: #fff; white-space: nowrap; }
+
+  /* Masthead */
+  .masthead { background: var(--red); color: #fff; overflow: hidden; }
+  .masthead .wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 10px; }
+  .logo { font-family: var(--cond); font-weight: 900; font-size: clamp(64px, 12.5vw, 172px); line-height: .78; letter-spacing: -.01em; text-transform: uppercase; }
+  .logo b { background: var(--yellow); color: var(--ink); padding: 0 .06em; margin: 0 .03em; display: inline-block; transform: rotate(-3deg); }
+  .price {
+    flex: none; align-self: center; width: 148px; height: 148px; display: grid; place-items: center; text-align: center;
+    background: var(--yellow); color: var(--ink); border-radius: 50%; transform: rotate(12deg);
+    font: 800 20px/1 var(--cond); text-transform: uppercase; padding: 18px;
+    clip-path: polygon(50% 0, 61% 12%, 75% 4%, 79% 20%, 95% 21%, 89% 36%, 100% 50%, 89% 63%, 95% 79%, 79% 80%, 75% 96%, 61% 88%, 50% 100%, 39% 88%, 25% 96%, 21% 80%, 5% 79%, 11% 63%, 0 50%, 11% 36%, 5% 21%, 21% 20%, 25% 4%, 39% 12%);
+  }
+  .price span { display: block; font-size: 36px; }
+  .nextrace { background: var(--yellow); color: var(--ink); font: 700 17px/1.3 var(--sans); }
+  .nextrace .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 10px; padding-bottom: 10px; }
+  .nextrace strong { font-family: var(--cond); font-weight: 900; font-size: 22px; text-transform: uppercase; }
+  .countdown { font-variant-numeric: tabular-nums; }
+
+  /* Front page */
+  .front { padding-block: 28px 40px; }
+  .exclusive { display: inline-block; background: var(--ink); color: var(--yellow); font: 900 22px/1 var(--cond); text-transform: uppercase; padding: 8px 12px 6px; transform: rotate(-2deg); margin-bottom: 14px; }
+  .headline {
+    font-family: var(--cond); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(48px, 8.4vw, 124px); line-height: .86; letter-spacing: -.005em; margin: 0;
+    text-shadow: -3px 0 0 rgb(0 160 227 / .85), 3px 2px 0 rgb(230 0 126 / .75);
+    animation: register 1.1s cubic-bezier(.2, .9, .1, 1) .15s both;
+  }
+  @keyframes register {
+    0% { text-shadow: -26px -8px 0 rgb(0 160 227 / .85), 24px 10px 0 rgb(230 0 126 / .75); color: transparent; }
+    35% { color: var(--ink); }
+    100% { text-shadow: -3px 0 0 rgb(0 160 227 / .85), 3px 2px 0 rgb(230 0 126 / .75); }
+  }
+  .front-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+  .lead-photo { position: relative; margin: 0; }
+  .lead-photo .frame { position: relative; overflow: hidden; border: 4px solid var(--ink); }
+  .lead-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: contrast(1.12) saturate(1.15); }
+  .lead-photo .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .28;
+    background: radial-gradient(circle, #000 .9px, transparent 1.4px) 0 0 / 4px 4px; }
+  .shock {
+    position: absolute; z-index: 2; left: -22px; top: -30px; width: 150px; height: 150px; display: grid; place-items: center;
+    background: var(--yellow); color: var(--red); transform: rotate(-14deg);
+    font: 900 50px/1 var(--cond); text-transform: uppercase;
+    clip-path: polygon(50% 0, 58% 18%, 77% 6%, 76% 27%, 97% 25%, 85% 43%, 100% 58%, 80% 64%, 88% 85%, 67% 80%, 59% 100%, 47% 84%, 30% 97%, 28% 76%, 6% 80%, 16% 61%, 0 47%, 18% 38%, 9% 17%, 31% 21%, 34% 0);
+    animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) 1.05s both;
+  }
+  @keyframes pop { from { transform: rotate(-40deg) scale(0); } to { transform: rotate(-14deg) scale(1); } }
+  .lead-photo figcaption { font: italic 15px/1.45 var(--serif); color: var(--grey); margin-top: 8px; }
+  .standfirst { font: 500 24px/1.42 var(--serif); margin: 0; }
+  .standfirst::first-line { font-weight: 700; }
+  .byline { margin: 18px 0 22px; font-size: 14px; color: var(--grey); }
+  .byline b { color: var(--ink); }
+  .btn-read { display: inline-block; background: var(--ink); color: #fff; font: 900 22px/1 var(--cond); text-transform: uppercase; padding: 14px 22px 12px; }
+  .btn-read:hover { background: var(--red); }
+  .quote { margin: 30px 0 0; padding: 18px 20px; background: var(--ink); color: #fff; position: relative; font: 700 21px/1.3 var(--serif); }
+  .quote::after { content: ""; position: absolute; left: 36px; bottom: -18px; border: 18px solid transparent; border-top-color: var(--ink); border-bottom: 0; border-left: 0; }
+  .quote cite { display: block; margin-top: 10px; font: 600 14px/1 var(--sans); font-style: normal; color: var(--yellow); }
+
+  /* Cut-outs */
+  .cutouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 20px 64px; }
+  .cutout { position: relative; background: #fff; border: 3px solid var(--ink); padding: 12px 12px 16px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .cutout:nth-child(1) { transform: rotate(-1.6deg); }
+  .cutout:nth-child(2) { transform: rotate(1.1deg) translateY(14px); }
+  .cutout:nth-child(3) { transform: rotate(-.7deg); }
+  .cutout:hover, .cutout:focus-within { transform: none; }
+  .cutout::before { content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgb(255 242 0 / .75); }
+  .cutout img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .cutout h3 { font: 800 28px/1 var(--cond); text-transform: uppercase; margin: 12px 0 8px; }
+  .cutout h3 a::after { content: ""; position: absolute; inset: 0; }
+  .cutout p { font: 16px/1.45 var(--serif); margin: 0; color: #222; }
+  .almost { position: absolute; right: -10px; top: 20px; background: var(--cyan); color: #fff; font: 800 15px/1 var(--cond); text-transform: uppercase; padding: 6px 8px 4px; transform: rotate(4deg); }
+
+  /* Standings */
+  .tables { background: var(--ink); color: #fff; padding-block: 56px 64px; }
+  .tables .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .tables h2 { font: 900 clamp(40px, 5vw, 64px)/.9 var(--cond); text-transform: uppercase; margin: 0 0 8px; }
+  .tables .note { margin: 0 0 22px; color: #bdbdbd; font: 17px/1.4 var(--serif); max-width: 46ch; }
+  .f15 h2 { color: var(--ink); background: var(--yellow); display: inline-block; padding: 6px 12px 2px; transform: rotate(-1.5deg); margin-bottom: 14px; }
+  .row { display: grid; grid-template-columns: 64px 8px 1fr auto; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 2px solid #262626; }
+  .row .pos { font: 900 44px/1 var(--cond); color: #444; }
+  .row:first-of-type .pos { color: var(--yellow); }
+  .row .bar { height: 34px; background: var(--team); }
+  .row .who { font: 800 24px/1 var(--cond); text-transform: uppercase; }
+  .row .who small { display: block; font: 500 14px/1.3 var(--sans); text-transform: none; color: #9a9a9a; margin-top: 4px; }
+  .row .pts { font: 900 36px/1 var(--cond); font-variant-numeric: tabular-nums; }
+  .more { display: inline-block; margin-top: 22px; font: 800 20px/1 var(--cond); text-transform: uppercase; border-bottom: 3px solid var(--red); padding-bottom: 4px; }
+  .f15 .more { border-color: var(--yellow); }
+
+  /* Briefs */
+  .briefs { padding-block: 56px 120px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
+  .briefs .cut { border: 3px solid var(--ink); transform: rotate(-2deg); padding: 10px; }
+  .briefs .cut img { width: 100%; display: block; }
+  .briefs .cut p { font: italic 14px/1.4 var(--serif); margin: 8px 2px 0; }
+  .briefs h2 { font: 900 56px/.9 var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .briefs ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+  .briefs li { break-inside: avoid; padding: 16px 0; border-top: 4px solid var(--ink); }
+  .briefs li h3 { font: 800 26px/1.02 var(--cond); text-transform: uppercase; margin: 0 0 6px; }
+  .briefs li p { margin: 0; font: 16px/1.45 var(--serif); color: #333; }
+  .briefs li .c { font-size: 13px; color: var(--red); font-weight: 700; margin-top: 8px; }
+
+  .foot { background: var(--red); color: #fff; padding: 22px 0 90px; font-size: 14px; }
+  .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: space-between; }
+  .foot strong { font: 900 24px/1 var(--cond); text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .front-grid, .tables .wrap, .briefs { grid-template-columns: 1fr; }
+    .cutouts { grid-template-columns: 1fr; gap: 40px; }
+    .briefs ol { columns: 1; }
+    .price { width: 104px; height: 104px; font-size: 14px; }
+    .price span { font-size: 24px; }
+    .shock { width: 104px; height: 104px; font-size: 34px; left: -8px; top: -24px; }
+    .topbar .issue { display: none; }
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <span class="issue">Выпуск 23, суббота</span>
+      <nav aria-label="Разделы">
+        <a href="#" aria-current="page">Главная</a><a href="#">Новости</a><a href="#">Таблица F1</a><a href="#">Таблица F1.5</a><a href="#">Расписание</a><a href="#">Лаборатория F1.X</a><a href="#">Прогнозы</a>
+      </nav>
+      <a href="#" class="login">Войти</a>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="F(1Y)apping, на главную">F<b>(1Y)</b>apping</a>
+      <div class="price" aria-hidden="true"><div>Цена<span>1 пит-стоп</span></div></div>
+    </div>
+  </div>
+  <div class="nextrace">
+    <div class="wrap">
+      <strong>Гран-при Образца</strong>
+      <span>Квалификация через <span class="countdown" data-countdown="{{ event_upcoming.session_start|date:'c' }}"><span data-cd="d">--</span>&nbsp;д <span data-cd="h">--</span>&nbsp;ч <span data-cd="m">--</span>&nbsp;мин <span data-cd="s">--</span>&nbsp;с</span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="front wrap">
+    <span class="exclusive">Эксклюзив</span>
+    <h1 class="headline"><a href="#">{{ top.title }}</a></h1>
+    <div class="front-grid">
+      <figure class="lead-photo">
+        <div class="shock" aria-hidden="true">Шок!</div>
+        <div class="frame"><img src="{{ top.image }}" alt="Разбитый болид поднимают краном на эвакуатор" width="1600" height="1067" fetchpriority="high"></div>
+        <figcaption>Самый быстрый момент гонки: болид развил 4 км/ч на крюке крана.</figcaption>
+      </figure>
+      <div>
+        <p class="standfirst">{{ top.lead }}</p>
+        <p class="byline"><b>Редакция</b>, сегодня в 14:02. Комментариев: {{ top.comments }}</p>
+        <a href="#" class="btn-read">Читать полностью</a>
+        <blockquote class="quote">«Мы были самыми быстрыми среди тех, кого везли»<cite>Руководитель команды</cite></blockquote>
+      </div>
+    </div>
+  </article>
+
+  <section class="wrap" aria-label="Другие новости">
+    <div class="cutouts">
+      {% for s in stories|slice:":3" %}
+        <article class="cutout">
+          {% if s.stamp == "almost" %}<span class="almost">Почти правда</span>{% endif %}
+          <img src="{{ s.image_small }}" alt="" width="800" height="500" loading="lazy">
+          <h3><a href="{{ s.url }}">{{ s.title }}</a></h3>
+          <p>{{ s.lead }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="tables" aria-label="Таблицы чемпионата">
+    <div class="wrap">
+      <div>
+        <h2>Таблица F1</h2>
+        <p class="note">Официальные очки. Те же лица, что и в прошлом году.</p>
+        {% for r in drivers_top4 %}
+          <div class="row" style="--team: {{ r.team_color }}"><span class="pos">{{ r.pos }}</span><span class="bar"></span><span class="who">{{ r.name }}<small>{{ r.team }}</small></span><span class="pts">{{ r.points }}</span></div>
+        {% endfor %}
+        <a href="#" class="more">Вся таблица F1</a>
+      </div>
+      <div class="f15">
+        <h2>Таблица F1.5</h2>
+        <p class="note">Чемпионат без четырёх топ-команд. Здесь ещё случаются сюрпризы.</p>
+        {% for r in drivers_f15 %}
+          <div class="row" style="--team: {{ r.team_color }}"><span class="pos">{{ r.pos }}</span><span class="bar"></span><span class="who">{{ r.name }}<small>{{ r.team }}</small></span><span class="pts">{{ r.points }}</span></div>
+        {% endfor %}
+        <a href="#" class="more">Вся таблица F1.5</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap briefs" aria-labelledby="briefs-title">
+    <figure class="cut">
+      <img src="{{ halftone_medical }}" alt="Медицинская машина на мокрой трассе, растровая печать" width="800" height="676" loading="lazy">
+      <p>Машина, которая обгоняет чаще пилотов.</p>
+    </figure>
+    <div>
+      <h2 id="briefs-title">Коротко</h2>
+      <ol>
+        {% for s in stories|slice:"3:" %}
+          <li><h3><a href="{{ s.url }}">{{ s.title }}</a></h3><p>{{ s.lead }}</p><p class="c">Комментариев: {{ s.comments }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <strong>F(1Y)apping</strong>
+    <span>Это сатира. Мы не связаны с Formula 1, FOM и FIA.</span>
+    <span>{{ photo_credits }}</span>
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/site.js' %}" defer></script>{% endblock %}

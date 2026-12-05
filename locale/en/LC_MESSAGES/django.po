@@ -1,0 +1,252 @@
+# English UI strings for F(1Y)apping. Source language is Russian.
+msgid ""
+msgstr ""
+"Project-Id-Version: f1yapping\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 14:04+0500\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\config\settings\base.py:89
+msgid "Русский"
+msgstr "Russian"
+
+#: .\config\settings\base.py:89
+msgid "English"
+msgstr "English"
+
+#: .\core\forms.py:26
+msgid "Заголовок"
+msgstr "Headline"
+
+#: .\core\forms.py:26
+msgid "До 120 символов. Чем абсурднее, тем лучше."
+msgstr "Up to 120 characters. The more absurd, the better."
+
+#: .\core\forms.py:28
+msgid "Лид"
+msgstr "Lead"
+
+#: .\core\forms.py:29
+msgid "Язык статьи"
+msgstr "Article language"
+
+#: .\core\forms.py:30
+msgid "Пароль"
+msgstr "Password"
+
+#: .\core\forms.py:31
+msgid "Показать на главной"
+msgstr "Show on the home page"
+
+#: .\core\forms.py:33
+msgid "Недоступное поле"
+msgstr "Unavailable field"
+
+#: .\core\navigation.py:20
+msgid "Главная"
+msgstr "Home"
+
+#: .\core\navigation.py:21
+msgid "Новости"
+msgstr "News"
+
+#: .\core\navigation.py:22
+msgid "Таблица F1"
+msgstr "F1 standings"
+
+#: .\core\navigation.py:23
+msgid "Таблица F1.5"
+msgstr "F1.5 standings"
+
+#: .\core\navigation.py:24 .\templates\components\next_event.html:32
+msgid "Расписание"
+msgstr "Schedule"
+
+#: .\core\navigation.py:25
+msgid "Лаборатория F1.X"
+msgstr "F1.X Lab"
+
+#: .\core\navigation.py:26
+msgid "Прогнозы"
+msgstr "Predictions"
+
+#: .\core\templates\core\_language_switch.html:2
+msgid "Язык сайта"
+msgstr "Site language"
+
+#: .\core\templates\core\home.html:6
+msgid "Срочно из паддока"
+msgstr "Breaking from the paddock"
+
+#: .\core\templates\core\home.html:8
+msgid "Сайт заехал на пит-стоп"
+msgstr "The site has pitted"
+
+#: .\core\templates\core\home.html:10
+msgid ""
+"Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся "
+"здесь в ближайших этапах."
+msgstr ""
+"Mechanics are changing tyres and repainting the cars. News, F1 and F1.5 "
+"standings arrive here in the next stages."
+
+#: .\core\templates\core\home.html:12
+msgid "Открыть стайлгайд"
+msgstr "Open the styleguide"
+
+#: .\templates\base.html:9
+msgid "Сатирические новости Формулы 1 и чемпионат F1.5"
+msgstr "Satirical Formula 1 news and the F1.5 championship"
+
+#: .\templates\base.html:20
+msgid "К содержимому"
+msgstr "Skip to content"
+
+#: .\templates\components\delta.html:1
+#, python-format
+msgid "+%(n)s позиция"
+msgid_plural "+%(n)s позиций"
+msgstr[0] "+%(n)s place"
+msgstr[1] "+%(n)s places"
+
+#: .\templates\components\delta.html:1
+msgid "вверх"
+msgstr "up"
+
+#: .\templates\components\delta.html:1
+msgid "вниз"
+msgstr "down"
+
+#: .\templates\components\delta.html:1
+msgid "без изменений"
+msgstr "no change"
+
+#: .\templates\components\mini_table.html:13
+msgid "Вся таблица"
+msgstr "Full standings"
+
+#: .\templates\components\news_meta.html:6
+msgid "Комментарии:"
+msgstr "Comments:"
+
+#: .\templates\components\next_event.html:10
+msgid "Межсезонье"
+msgstr "Off-season"
+
+#: .\templates\components\next_event.html:11
+msgid ""
+"Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, мы — нет."
+msgstr ""
+"Next season's calendar isn't out yet. The drivers are resting. We are not."
+
+#: .\templates\components\next_event.html:18
+msgid "Идёт"
+msgstr "Live"
+
+#: .\templates\components\next_event.html:20
+msgid "через"
+msgstr "in"
+
+#: .\templates\components\next_event.html:22
+msgid "дн"
+msgstr "d"
+
+#: .\templates\components\next_event.html:24
+msgid "ч"
+msgstr "h"
+
+#: .\templates\components\next_event.html:26
+msgid "мин"
+msgstr "min"
+
+#: .\templates\components\next_event.html:28
+msgid "сек"
+msgstr "sec"
+
+#: .\templates\components\section_heading.html:5
+msgid "Смотреть всё"
+msgstr "View all"
+
+#: .\templates\components\stamp.html:2
+msgid "Почти правда"
+msgstr "Almost true"
+
+#: .\templates\components\stamp.html:2 .\templates\partials\footer.html:24
+msgid "Сатира"
+msgstr "Satire"
+
+#: .\templates\components\ticker.html:4
+msgid "Срочно"
+msgstr "Breaking"
+
+#: .\templates\components\ticker.html:5
+msgid "Последние заголовки"
+msgstr "Latest headlines"
+
+#: .\templates\partials\footer.html:7
+msgid ""
+"Новости Формулы 1, которые могли бы быть правдой. И чемпионат F1.5 — для "
+"тех, кто не на подиуме."
+msgstr ""
+"Formula 1 news that could be true. And the F1.5 championship, for everyone "
+"off the podium."
+
+#: .\templates\partials\footer.html:9 .\templates\partials\footer.html:10
+msgid "Разделы"
+msgstr "Sections"
+
+#: .\templates\partials\footer.html:18
+msgid "Данные"
+msgstr "Data"
+
+#: .\templates\partials\footer.html:19
+msgid "Результаты и календарь — открытый API"
+msgstr "Results and calendar: the open"
+
+#: .\templates\partials\footer.html:19
+msgid "Таблица F1.5 пересчитывается нами после каждой гонки."
+msgstr "We recalculate the F1.5 table after every race."
+
+#: .\templates\partials\footer.html:24
+msgid "Не связано с Formula 1, FOM или FIA."
+msgstr "Not affiliated with Formula 1, FOM or the FIA."
+
+#: .\templates\partials\header.html:7 .\templates\partials\header.html:50
+msgid "Основная навигация"
+msgstr "Main navigation"
+
+#: .\templates\partials\header.html:18
+msgid "Скоро"
+msgstr "Coming soon"
+
+#: .\templates\partials\header.html:31 .\templates\partials\header.html:72
+msgid "Войти"
+msgstr "Log in"
+
+#: .\templates\partials\header.html:32 .\templates\partials\header.html:73
+msgid "Регистрация"
+msgstr "Sign up"
+
+#: .\templates\partials\header.html:37
+msgid "Открыть меню"
+msgstr "Open menu"
+
+#: .\templates\partials\header.html:45
+msgid "Меню"
+msgstr "Menu"
+
+#: .\templates\partials\header.html:48
+msgid "Закрыть меню"
+msgstr "Close menu"
+
+#: .\templates\partials\header.html:62
+msgid "скоро"
+msgstr "soon"
+
+#: .\templates\partials\logo.html:1
+msgid "на главную"
+msgstr "home"

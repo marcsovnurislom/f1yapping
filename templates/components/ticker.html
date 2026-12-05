@@ -1,0 +1,20 @@
+{% load i18n %}{# "Breaking" ticker. Args: items [{title, url}] #}
+{% if items %}
+<div class="ticker flex h-10 items-stretch overflow-hidden border-b border-line bg-tarmac">
+  <span class="relative z-10 flex shrink-0 items-center bg-flag pl-4 pr-6 font-display text-xs font-extrabold uppercase tracking-wider text-white [clip-path:polygon(0_0,100%_0,calc(100%-12px)_100%,0_100%)]">{% translate 'Срочно' %}</span>
+  <div class="relative min-w-0 flex-1 overflow-hidden" aria-label="{% translate 'Последние заголовки' %}">
+    <div class="ticker-track h-full items-center">
+      {% for pass in "12" %}
+        <ul class="flex shrink-0 items-center" {% if forloop.last %}aria-hidden="true"{% endif %}>
+          {% for item in items %}
+            <li class="flex items-center whitespace-nowrap px-5 text-sm">
+              <span class="mr-5 inline-block h-2.5 w-1.5 -skew-x-12 bg-sc" aria-hidden="true"></span>
+              <a href="{{ item.url }}" class="font-semibold hover:text-flag" {% if forloop.parentloop.last %}tabindex="-1"{% endif %}>{{ item.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Концепт{% endblock %} · F(1Y)apping</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block fonts %}{% endblock %}
+  <style>
+    .concept-switch {
+      position: fixed; z-index: 100; left: 50%; bottom: 16px; transform: translateX(-50%);
+      display: flex; gap: 4px; padding: 4px; background: #000; color: #fff; border-radius: 999px;
+      font: 600 13px/1 "Onest", system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .35);
+    }
+    .concept-switch a { padding: 9px 14px; border-radius: 999px; color: #bbb; }
+    .concept-switch a:hover { color: #fff; }
+    .concept-switch a[aria-current="page"] { background: #fff; color: #000; }
+    .concept-switch span { padding: 9px 10px 9px 14px; color: #777; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  {% block style %}{% endblock %}
+</head>
+<body>
+  {% block body %}{% endblock %}
+  <nav class="concept-switch" aria-label="Сравнить концепты">
+    <span>Концепт</span>
+    {% for slug, label in concepts.items %}<a href="{% url 'core:concept' slug %}" {% if slug == current %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load i18n ui %}{% comment %} Next-event strip under the main nav.
+  Args: event {state: "upcoming" | "live" | "offseason", round, name, start (datetime), end (datetime),
+               session, session_start (datetime), url}
+  Renders nothing when `event` is not provided at all. {% endcomment %}
+{% if event %}
+<div class="border-b border-line bg-tarmac">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm">
+    {% if event.state == "offseason" %}
+      <span class="badge text-muted">{% translate 'Межсезонье' %}</span>
+      <p class="text-muted">{% translate 'Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, мы — нет.' %}</p>
+    {% else %}
+      <span class="plate"><span>R{{ event.round }}</span></span>
+      <time class="num text-xs text-muted uppercase" datetime="{{ event.start|date:'Y-m-d' }}" data-local-range data-start="{{ event.start|date:'c' }}" data-end="{{ event.end|date:'c' }}">{{ event.start|date:"d" }}–{{ event.end|date:"d M" }}</time>
+      <a href="{{ event.url }}" class="font-display text-[0.8125rem] font-extrabold uppercase tracking-wide hover:text-flag">{{ event.name }}</a>
+      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+      {% if event.state == "live" %}
+        <span class="flex items-center gap-2 font-bold text-flag"><span class="live-dot" aria-hidden="true"></span>{% translate 'Идёт' %}: {{ event.session }}</span>
+      {% else %}
+        <span class="flex items-center gap-2 text-muted">{% icon "clock" 14 %}<span><span class="text-chalk font-semibold">{{ event.session }}</span> {% translate 'через' %}</span></span>
+        <span class="flex items-center gap-1" data-countdown="{{ event.session_start|date:'c' }}" role="timer" aria-live="off">
+          <span class="cd-unit"><span class="cd-num" data-cd="d">--</span><span class="cd-lbl">{% translate 'дн' %}</span></span>
+          <span class="cd-num text-line" aria-hidden="true">:</span>
+          <span class="cd-unit"><span class="cd-num" data-cd="h">--</span><span class="cd-lbl">{% translate 'ч' %}</span></span>
+          <span class="cd-num text-line" aria-hidden="true">:</span>
+          <span class="cd-unit"><span class="cd-num" data-cd="m">--</span><span class="cd-lbl">{% translate 'мин' %}</span></span>
+          <span class="cd-num text-line" aria-hidden="true">:</span>
+          <span class="cd-unit"><span class="cd-num text-flag" data-cd="s">--</span><span class="cd-lbl">{% translate 'сек' %}</span></span>
+        </span>
+        <time class="num hidden text-xs text-muted lg:inline" datetime="{{ event.session_start|date:'c' }}" data-local-time>{{ event.session_start|date:"d.m H:i" }} UTC</time>
+      {% endif %}
+      {% if event.url %}<a href="{{ event.url }}" class="link-arrow ml-auto">{% translate 'Расписание' %} {% icon "arrow-right" 14 %}</a>{% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endif %}

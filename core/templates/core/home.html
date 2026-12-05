@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-16 md:py-24">
+  <p class="kicker mb-5 text-flag">{% translate 'Срочно из паддока' %}</p>
+  <h1 class="max-w-[16ch] font-display text-[clamp(2.25rem,6.5vw,5.25rem)] font-black uppercase leading-[0.92] tracking-[-0.035em]">
+    {% translate 'Сайт заехал на пит-стоп' %}
+  </h1>
+  <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{% translate 'Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся здесь в ближайших этапах.' %}</p>
+  {% if debug %}
+    <a href="{% url 'core:styleguide' %}" class="btn btn-primary mt-10">{% translate 'Открыть стайлгайд' %} {% icon "arrow-right" 16 %}</a>
+  {% endif %}
+</section>
+<div class="mx-auto max-w-7xl px-4"><hr class="kerb kerb-thin"></div>
+{% endblock %}

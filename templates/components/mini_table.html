@@ -1,0 +1,14 @@
+{% load i18n ui %}{% comment %} Home-page mini standings (top 4).
+  Args: title, rows, url, f15 (bool), kind ("drivers" | "teams") {% endcomment %}
+<section class="flex flex-col border border-line bg-tarmac {% if f15 %}border-t-sc{% else %}border-t-flag{% endif %} border-t-[3px]" aria-label="{{ title }}">
+  <header class="flex items-center justify-between gap-3 px-4 pb-3 pt-4">
+    <h3 class="font-display text-[0.8125rem] font-extrabold uppercase leading-tight tracking-wide">{{ title }}</h3>
+    {% if f15 %}<span class="badge text-sc">F1.5</span>{% else %}<span class="badge text-muted">F1</span>{% endif %}
+  </header>
+  <div class="tower flex-1" role="table" aria-label="{{ title }}">
+    {% for row in rows %}{% include "components/tower_row.html" with row=row full=False f15=f15 kind=kind %}{% endfor %}
+  </div>
+  {% if url %}
+    <a href="{{ url }}" class="link-arrow justify-between px-4 py-3 {% if f15 %}hover:text-sc!{% endif %}">{% translate 'Вся таблица' %} {% icon "arrow-right" 14 %}</a>
+  {% endif %}
+</section>

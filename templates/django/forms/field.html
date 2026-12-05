@@ -1,0 +1,16 @@
+{% comment %} Project-wide field layout (FORM_RENDERER = TemplatesSetting). Django adds aria-invalid
+   and aria-describedby to the widget itself. {% endcomment %}
+{% if field.widget_type == "checkbox" %}
+  <div>
+    <label class="flex cursor-pointer items-center gap-3 text-sm font-semibold">{{ field }}<span>{{ field.label }}</span></label>
+    {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>{% endif %}
+    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+{% else %}
+  <div>
+    {% if field.label %}<label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="text-flag" aria-hidden="true"> *</span>{% endif %}</label>{% endif %}
+    {{ field }}
+    {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>{% endif %}
+    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+{% endif %}

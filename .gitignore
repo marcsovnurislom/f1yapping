@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+media/
+staticfiles/
+static/css/site.css
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.django_tailwind_cli/

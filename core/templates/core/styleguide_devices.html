@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Devices · F(1Y)apping</title>
+<style>
+  body { margin: 0; background: #2a2a31; font: 13px/1.4 Consolas, monospace; color: #9a9aa5; }
+  .row { display: flex; gap: 32px; padding: 24px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 8px; }
+  iframe { border: 0; background: #0d0d0f; display: block; box-shadow: 0 0 0 8px #0d0d0f; }
+</style></head>
+<body>
+  <div class="row">
+    {% if desktop_width %}<figure><figcaption>Компьютер · {{ desktop_width }}px</figcaption><iframe src="{{ frame_path }}" width="{{ desktop_width }}" height="{{ request.GET.h|default:'800' }}" title="{{ desktop_width }}px"></iframe></figure>{% endif %}
+    <figure><figcaption>Телефон · 390px · {{ frame_path }}</figcaption><iframe src="{{ frame_path }}" width="390" height="{{ request.GET.h|default:'844' }}" title="390px"></iframe></figure>
+    <figure><figcaption>Планшет · 768px</figcaption><iframe src="{{ frame_path }}" width="768" height="{{ request.GET.h|default:'1024' }}" title="768px"></iframe></figure>
+  </div>
+</body>
+</html>

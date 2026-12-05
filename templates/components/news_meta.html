@@ -1,0 +1,7 @@
+{% load i18n ui %}{# Article meta line. Args: a, compact (bool), paper (bool) #}
+<p class="{% if compact %}mt-2{% else %}mt-4{% endif %} flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] {% if paper %}text-ink-muted{% else %}text-muted{% endif %}">
+  <time datetime="{{ a.published|date:'c' }}">{{ a.published|date:"d.m.Y" }}</time>
+  {% if not compact and a.author %}<span>{{ a.author }}</span>{% endif %}
+  {% if a.lang %}<span class="badge" lang="{{ a.lang }}">{{ a.lang }}</span>{% endif %}
+  {% if a.comments %}<span class="inline-flex items-center gap-1">{% icon "comment" 12 %}<span class="sr-only">{% translate 'Комментарии:' %}</span>{{ a.comments }}</span>{% endif %}
+</p>

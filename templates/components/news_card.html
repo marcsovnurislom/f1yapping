@@ -1,0 +1,56 @@
+{% load i18n %}{% comment %} News card.
+  Args: a {title, lead, url, image, image_srcset, kicker, team_color, published (datetime), author, stamp, lang, comments},
+        size: "hero" | "medium" | "compact" | "paper",
+        eager (bool): above the fold → no lazy loading, high fetch priority {% endcomment %}
+{% if size == "hero" %}
+<article class="news-card group relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden bg-tarmac md:min-h-[26rem]">
+  <div class="card-media absolute! inset-0 -z-10 aspect-auto!">
+    {% if a.image %}<img src="{{ a.image }}" {% if a.image_srcset %}srcset="{{ a.image_srcset }}" sizes="(min-width: 1024px) 50vw, 100vw"{% endif %} alt="" width="1600" height="900" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}
+  </div>
+  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="relative p-5 md:p-8">
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      {% include "components/stamp.html" with kind=a.stamp %}
+      {% if a.kicker %}<span class="kicker flex items-center gap-2 text-chalk"><span class="inline-block h-3 w-1.5 -skew-x-12" style="background: {{ a.team_color|default:'var(--color-flag)' }}" aria-hidden="true"></span>{{ a.kicker }}</span>{% endif %}
+    </div>
+    <h3 class="max-w-[24ch] text-[clamp(1.6rem,3.2vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+      <a href="{{ a.url }}" class="news-title after:absolute after:inset-0">{{ a.title }}</a>
+    </h3>
+    {% include "components/news_meta.html" with a=a %}
+  </div>
+</article>
+
+{% elif size == "compact" %}
+<article class="news-card group relative grid grid-cols-[1fr_6.5rem] gap-4 border-t border-line py-4">
+  <div class="min-w-0">
+    {% if a.kicker %}<span class="kicker mb-1.5 block" style="color: {{ a.team_color|default:'var(--color-muted)' }}">{{ a.kicker }}</span>{% endif %}
+    <h3 class="text-[0.9375rem] font-bold leading-snug"><a href="{{ a.url }}" class="news-title after:absolute after:inset-0">{{ a.title }}</a></h3>
+    {% include "components/news_meta.html" with a=a compact=True %}
+  </div>
+  <div class="card-media self-start">{% if a.image %}<img src="{{ a.image }}" alt="" width="400" height="225" loading="lazy" decoding="async">{% endif %}</div>
+</article>
+
+{% elif size == "paper" %}
+<article class="news-card on-paper group relative flex h-full flex-col bg-paper text-ink">
+  <div class="card-media">{% if a.image %}<img src="{{ a.image }}" alt="" width="800" height="450" loading="lazy" decoding="async">{% endif %}</div>
+  <div class="flex flex-1 flex-col p-4">
+    {% if a.kicker %}<span class="kicker mb-2 text-flag-deep">{{ a.kicker }}</span>{% endif %}
+    <h3 class="font-serif text-lg font-semibold leading-snug"><a href="{{ a.url }}" class="news-title after:absolute after:inset-0">{{ a.title }}</a></h3>
+    <div class="mt-auto pt-4">{% include "components/news_meta.html" with a=a compact=True paper=True %}</div>
+  </div>
+</article>
+
+{% else %}
+<article class="news-card group relative flex h-full flex-col">
+  <div class="card-media">
+    {% if a.image %}<img src="{{ a.image }}" {% if a.image_srcset %}srcset="{{ a.image_srcset }}" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"{% endif %} alt="" width="800" height="450" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}
+    {% if a.stamp == "almost" %}<span class="absolute left-3 top-3">{% include "components/stamp.html" with kind="almost" %}</span>{% endif %}
+  </div>
+  <div class="flex flex-1 flex-col border-l-[3px] pl-3 pt-3" style="border-color: {{ a.team_color|default:'var(--color-line)' }}">
+    {% if a.kicker %}<span class="kicker mb-1.5 text-muted">{{ a.kicker }}</span>{% endif %}
+    <h3 class="text-[1.0625rem] font-bold leading-[1.25] tracking-[-0.01em]"><a href="{{ a.url }}" class="news-title after:absolute after:inset-0">{{ a.title }}</a></h3>
+    {% if a.lead %}<p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{{ a.lead }}</p>{% endif %}
+    <div class="mt-auto pt-3">{% include "components/news_meta.html" with a=a compact=True %}</div>
+  </div>
+</article>
+{% endif %}

@@ -1,0 +1,23 @@
+{% load ui %}{% comment %} One timing-tower row.
+  Args: row {pos, name, first_name, team, team_color, points, wins, delta, url}, leader_points,
+        full (bool: show wins/gap/delta columns), f15 (bool), kind ("drivers" | "teams") {% endcomment %}
+<div class="tower-row" role="row" style="--team: {{ row.team_color }}">
+  <div role="cell">{% if row.pos == 1 %}{% include "components/plate.html" with pos=row.pos variant=f15|yesno:"f15,lead" %}{% else %}{% include "components/plate.html" with pos=row.pos %}{% endif %}</div>
+  <span class="team-bar" aria-hidden="true"></span>
+  <div role="cell" class="min-w-0">
+    {% if kind == "teams" %}
+      <a {% if row.url %}href="{{ row.url }}"{% endif %} class="block truncate font-bold hover:text-flag">{{ row.name }}</a>
+    {% else %}
+      <a {% if row.url %}href="{{ row.url }}"{% endif %} class="block truncate hover:text-flag">{% if full %}<span class="hidden text-muted sm:inline">{{ row.first_name }} </span>{% endif %}<span class="font-bold uppercase tracking-wide">{{ row.name }}</span></a>
+      <span class="block truncate text-xs text-muted">{{ row.team }}</span>
+    {% endif %}
+  </div>
+  {% if full %}
+    <div role="cell" class="col-opt num text-right text-sm text-muted">{{ row.wins }}</div>
+    <div role="cell" class="col-opt num text-right text-sm text-muted">{{ row.points|gap:leader_points }}</div>
+    <div role="cell" class="num text-right text-base font-bold">{{ row.points|floatformat:"-1" }}</div>
+    <div role="cell" class="text-right">{% delta row.delta %}</div>
+  {% else %}
+    <div role="cell" class="num text-right font-bold">{{ row.points|floatformat:"-1" }}</div>
+  {% endif %}
+</div>

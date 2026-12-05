@@ -1,0 +1,80 @@
+# F(1Y)apping
+
+Сатирический новостной сайт про Формулу 1, живые данные чемпионата и «чемпионат остальных» **F1.5**.
+Django 5.2 LTS · Tailwind CSS 4 (standalone CLI, без Node) · HTMX · Alpine.js.
+
+> Сатира. Не связано с Formula 1, FOM или FIA.
+
+## Быстрый старт (Windows, Git Bash)
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements-dev.txt
+cp .env.example .env                       # по умолчанию SQLite, ничего ставить не нужно
+.venv/Scripts/python manage.py migrate
+.venv/Scripts/python manage.py compile_translations
+.venv/Scripts/python manage.py tailwind build   # при первом запуске скачает Tailwind CLI
+.venv/Scripts/python manage.py runserver
+```
+
+Откройте http://127.0.0.1:8000/ — вас перенаправит на `/ru/`. Переключатель RU/EN в шапке.
+
+Для работы над вёрсткой удобнее `manage.py tailwind runserver`: он сразу пересобирает CSS при изменении шаблонов.
+
+## Дизайн-система
+
+- `/ru/styleguide/` — все компоненты сайта на одной странице (только при `DEBUG=True`).
+- `/ru/styleguide/devices/?path=/ru/` — любая страница сайта в рамках телефона (390px) и планшета (768px).
+- Токены (цвета, шрифты) — `assets/css/source.css`, блок `@theme`. Компоненты — `templates/components/`.
+- Новые страницы собираются только из компонентов. Правила и запреты — в `PROMPT_dlya_AI.md`, раздел 6.
+- Debug-toolbar в dev свёрнут; выключить совсем: `DEBUG_TOOLBAR=0` в `.env`.
+
+На macOS/Linux вместо `.venv/Scripts/` пишите `.venv/bin/`.
+
+## PostgreSQL (целевая база)
+
+Нужен Docker. Затем:
+
+```bash
+docker compose up -d
+# в .env раскомментируйте строку DATABASE_URL=postgres://…
+.venv/Scripts/python manage.py migrate
+```
+
+SQLite подходит для старта. Postgres понадобится для полнотекстового поиска (этап 6) и используется в CI и в проде.
+
+## Проверки
+
+```bash
+.venv/Scripts/ruff check . && .venv/Scripts/ruff format --check .
+.venv/Scripts/pytest --cov=.
+```
+
+Те же проверки (плюс контроль забытых миграций) запускает GitHub Actions на каждый push — на PostgreSQL 16.
+
+## Переводы
+
+Язык исходных строк — русский, английский перевод лежит в `locale/en/LC_MESSAGES/django.po`.
+После правки `.po` выполните `manage.py compile_translations`: это аналог `compilemessages` на чистом Python, GNU gettext не нужен.
+Чтобы автоматически собирать новые строки, нужен GNU gettext. На Linux и в CI он есть; на Windows подойдёт портативная сборка (https://github.com/mlocati/gettext-iconv-windows) — распакуйте и добавьте `bin` в PATH:
+
+```bash
+export PATH="$HOME/tools/gettext/bin:$PATH"
+.venv/Scripts/python manage.py makemessages -l en --no-obsolete --ignore=.venv --ignore=static --ignore=staticfiles --ignore="core/templates/core/styleguide*.html"
+```
+
+## Структура
+
+```
+config/settings/   base.py (общие, всё из env), dev.py, test.py, prod.py
+core/              макет, главная, контекст-процессоры, команды управления
+accounts/          кастомная модель User (вход по логину и паролю)
+templates/         base.html, partials/ (шапка, футер, логотип), components/ (плашки, таблицы, карточки…), django/forms/ (вид полей форм)
+assets/css/        исходник Tailwind (вне static/, чтобы collectstatic его не трогал)
+static/            собранный CSS, fonts/ (self-hosted, OFL), js/site.js (отсчёт, местное время), vendor/ (htmx 2.0.11, Alpine.js 3.17.6 — локально, без CDN)
+locale/            переводы
+tests/             pytest
+```
+
+Настройки выбираются переменной `DJANGO_SETTINGS_MODULE`: `manage.py` по умолчанию берёт `dev`, `wsgi/asgi` — `prod`, pytest — `test`.
+В проде обязательны `SECRET_KEY`, `ALLOWED_HOSTS`, `DATABASE_URL`.

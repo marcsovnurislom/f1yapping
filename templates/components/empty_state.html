@@ -1,0 +1,7 @@
+{% load i18n %}{# Empty state. Args: title, text, action_url, action_label #}
+<div class="relative overflow-hidden border border-dashed border-line px-6 py-10 sm:px-10">
+  <p class="num text-5xl font-bold text-line" aria-hidden="true">DNF</p>
+  <p class="mt-4 font-display text-base font-extrabold uppercase">{{ title }}</p>
+  {% if text %}<p class="mt-2 max-w-md text-sm text-muted">{{ text }}</p>{% endif %}
+  {% if action_url %}<a href="{{ action_url }}" class="btn btn-outline btn-sm mt-6">{{ action_label }}</a>{% endif %}
+</div>

@@ -1,0 +1,26 @@
+[project]
+name = "f1yapping"
+version = "0.1.0"
+description = "F(1Y)apping — satirical Formula 1 news site with the F1.5 championship"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["*/migrations/*", "static/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # Cyrillic text is intentional (RU is the source language)
+    "RUF012",  # mutable class attrs are normal in Django Meta/admin
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "core", "accounts"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
