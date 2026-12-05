@@ -40,4 +40,10 @@
   </div>
 </section>
 <div class="wrap pager"><a href="{% url 'standings:f1' %}">{% translate 'Вся таблица F1' %}</a><a href="{% url 'standings:f15' %}">{% translate 'Вся таблица F1.5' %}</a></div>
+{% if news %}
+<section class="wrap news" aria-labelledby="tag-news-title">
+  <div class="sec-head"><h2 id="tag-news-title">{% translate 'В новостях' %}</h2><a href="{% url 'news:list' %}?driver={{ driver.api_id }}">{% translate 'Все новости' %}</a></div>
+  <div class="news-grid three">{% for a in news %}{% include "news/_clip.html" %}{% endfor %}</div>
+</section>
+{% endif %}
 {% endblock %}

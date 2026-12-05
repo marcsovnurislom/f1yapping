@@ -16,7 +16,7 @@
     <div class="stamps">{% include "news/_stamp.html" with a=article %}</div>
     <h1 class="headline">{{ article.title }}</h1>
     {% if article.lead %}<p class="standfirst">{{ article.lead }}</p>{% endif %}
-    <p class="byline"><b>{{ article.author.username|default:_("Редакция") }}</b>{% if article.published_at %}, <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"j E Y, H:i" }}</time>{% endif %}</p>
+    <p class="byline">{% if article.author %}<a href="{% url 'news:author' article.author.username %}"><b>{{ article.author.username }}</b></a>{% else %}<b>{% translate 'Редакция' %}</b>{% endif %}{% if article.published_at %}, <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"j E Y, H:i" }}</time>{% endif %}</p>
     {% if editable %}
       <div class="owner-tools">
         <a href="{% url 'news:edit' article.slug %}" class="sticker">{% translate 'Редактировать' %}</a>

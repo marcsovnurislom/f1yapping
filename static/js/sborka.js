@@ -68,6 +68,11 @@
     }
   }
 
+  // Filters that apply as soon as a choice is made (the button stays for keyboards and no-JS)
+  document.querySelectorAll("form[data-autosubmit] select").forEach((sel) => {
+    sel.addEventListener("change", () => sel.form.requestSubmit());
+  });
+
   // Forms that ask first ("archive this article?")
   document.addEventListener("submit", (e) => {
     const f = e.target.closest("form[data-confirm]");

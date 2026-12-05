@@ -60,6 +60,20 @@ def _chart(entry, rounds: dict, order: list[int]) -> list[dict]:
     ]
 
 
+def photo_credits(articles) -> str:
+    from news.selectors import photo_credits as credits
+
+    return credits(articles)
+
+
+def tagged_news(**tag) -> list:
+    """The latest public articles with this driver or team tag."""
+    from news.models import Article
+    from news.selectors import cards
+
+    return list(cards(Article.objects.public().filter(**tag))[:6])
+
+
 def driver(request: HttpRequest, api_id: str) -> HttpResponse:
     person = get_object_or_404(Driver, api_id=api_id)
     year = current_season()
@@ -83,6 +97,8 @@ def driver(request: HttpRequest, api_id: str) -> HttpResponse:
             "f1_leader": f1.leader_points,
             "chart": _chart(entry, season_rounds(year), f1.rounds),
             "lines": driver_season(person, year),
+            "news": (news := tagged_news(drivers=person)),
+            "photo_credits": photo_credits(news),
         },
     )
 
@@ -109,5 +125,7 @@ def team(request: HttpRequest, api_id: str) -> HttpResponse:
             "drivers": drivers,
             "chart": _chart(entry, season_rounds(year), f1.rounds),
             "lines": team_season(outfit, year),
+            "news": (news := tagged_news(teams=outfit)),
+            "photo_credits": photo_credits(news),
         },
     )

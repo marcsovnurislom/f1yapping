@@ -12,9 +12,10 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from accounts.roles import is_admin
+from accounts.models import User
+from accounts.roles import is_admin, is_author
 
-from . import services
+from . import selectors, services
 from .forms import ArticleForm, CommentForm
 from .models import Article, Comment, Reaction, reaction_counts
 from .permissions import can_change_comment, can_edit, can_moderate, can_see, can_write
@@ -23,17 +24,64 @@ PAGE_SIZE = 12
 
 
 def article_list(request: HttpRequest) -> HttpResponse:
-    articles = (
-        Article.objects.public()
-        .select_related("author")
-        .annotate(n_comments=Count("comments", filter=Q(comments__is_hidden=False)))
-    )
-    lang = request.GET.get("lang")
-    if lang in Article.Lang.values:
-        articles = articles.filter(lang=lang)
-    page = Paginator(articles, PAGE_SIZE).get_page(request.GET.get("page"))
+    """The feed: newest first, 12 per page, filters by language, driver and team.
+    "Load more" asks for the next page over HTMX and gets only the cards and the next button."""
+    flt = selectors.FeedFilter.from_query(request.GET)
+    page = Paginator(selectors.feed(flt), PAGE_SIZE).get_page(request.GET.get("page"))
+    context = {
+        "page": page,
+        "flt": flt,
+        "lang": flt.lang,
+        "lang_all": flt.query(lang=""),
+        "lang_ru": flt.query(lang="ru"),
+        "lang_en": flt.query(lang="en"),
+        "more_query": flt.query(page=page.next_page_number()) if page.has_next() else "",
+        "photo_credits": selectors.photo_credits(page.object_list),
+        **selectors.tag_choices(),
+    }
+    context["driver"] = next((d for d in context["drivers"] if d.api_id == flt.driver), None)
+    context["team"] = next((t for t in context["teams"] if t.api_id == flt.team), None)
+    if request.htmx and request.GET.get("more"):
+        return render(request, "news/_feed_page.html", context)
+    return render(request, "news/list.html", context)
+
+
+def search(request: HttpRequest) -> HttpResponse:
+    q = request.GET.get("q", "").strip()
+    results = selectors.search(q) if q else Article.objects.none()
+    page = Paginator(results, PAGE_SIZE).get_page(request.GET.get("page"))
     return render(
-        request, "news/list.html", {"page": page, "lang": lang if lang in Article.Lang.values else ""}
+        request,
+        "news/search.html",
+        {
+            "q": q,
+            "page": page,
+            "too_short": bool(q) and len(q) < selectors.MIN_QUERY,
+            "photo_credits": selectors.photo_credits(page.object_list),
+        },
+    )
+
+
+def author(request: HttpRequest, username: str) -> HttpResponse:
+    person = get_object_or_404(User, username=username)
+    articles = selectors.cards(Article.objects.public().filter(author=person))
+    if not articles.exists() and not is_author(person):
+        raise Http404
+    page = Paginator(articles, PAGE_SIZE).get_page(request.GET.get("page"))
+    stats = (
+        Article.objects.public()
+        .filter(author=person)
+        .aggregate(n=Count("id"), comments=Count("comments", filter=Q(comments__is_hidden=False)))
+    )
+    return render(
+        request,
+        "news/author.html",
+        {
+            "person": person,
+            "page": page,
+            "stats": stats,
+            "photo_credits": selectors.photo_credits(page.object_list),
+        },
     )
 
 
@@ -78,14 +126,14 @@ def detail(request: HttpRequest, slug: str) -> HttpResponse:
     article = _article(slug)
     if not can_see(request.user, article):
         raise Http404
-    related = (
-        Article.objects.public()
-        .exclude(pk=article.pk)
-        .filter(Q(drivers__in=article.drivers.all()) | Q(teams__in=article.teams.all()))
-        .distinct()[:3]
+    if article.is_public and not can_edit(request.user, article):
+        selectors.count_view(request, article)
+    others = selectors.cards().exclude(pk=article.pk)
+    related = list(
+        others.filter(Q(drivers__in=article.drivers.all()) | Q(teams__in=article.teams.all())).distinct()[:3]
     )
     if not related:
-        related = Article.objects.public().exclude(pk=article.pk)[:3]
+        related = list(others[:3])
     tags = [
         {"name": d.full_name, "url": reverse("standings:driver", args=[d.api_id]), "color": ""}
         for d in article.drivers.all()
@@ -103,6 +151,7 @@ def detail(request: HttpRequest, slug: str) -> HttpResponse:
             "related": related,
             "tags": tags,
             "accent": _team_color(article),
+            "photo_credits": selectors.photo_credits([article, *related]),
             **reactions_context(article, request.user),
             **comments_context(article, request.user),
         },

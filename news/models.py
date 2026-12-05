@@ -64,6 +64,9 @@ class Article(models.Model):
     drivers = models.ManyToManyField("f1data.Driver", blank=True, related_name="articles")
     teams = models.ManyToManyField("f1data.Team", blank=True, related_name="articles")
     is_demo = models.BooleanField(default=False, help_text=_("Тестовая статья из seed_demo"))
+    # lower-cased title + lead + body text: search on any database (SQLite cannot lower Cyrillic)
+    search_text = models.TextField(blank=True, editable=False)
+    views = models.PositiveIntegerField(default=0, editable=False)  # all time, one per session
 
     objects = ArticleQuerySet.as_manager()
 
@@ -74,6 +77,14 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        from .services import body_text
+
+        self.search_text = " ".join((self.title, self.lead, body_text(self.body))).lower()
+        if kwargs.get("update_fields") is not None and "body" in kwargs["update_fields"]:
+            kwargs["update_fields"] = {*kwargs["update_fields"], "search_text"}
+        super().save(*args, **kwargs)
 
     def get_absolute_url(self) -> str:
         return reverse("news:detail", args=[self.slug])
@@ -97,6 +108,22 @@ class Article(models.Model):
             if field:
                 parts.append(f"{field.url} {field.name.rsplit('-', 1)[-1].split('.')[0]}w")
         return ", ".join(parts)
+
+
+class DailyViews(models.Model):
+    """Reads per article per day (UTC), for "popular this week"."""
+
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="daily_views")
+    day = models.DateField(db_index=True)
+    views = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["article", "day"], name="one_row_per_article_day")]
+        verbose_name = _("просмотры за день")
+        verbose_name_plural = _("просмотры за день")
+
+    def __str__(self):
+        return f"{self.article_id} {self.day}: {self.views}"
 
 
 class ArticleImage(models.Model):

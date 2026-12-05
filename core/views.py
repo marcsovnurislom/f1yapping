@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from f1data.selectors import current_season, lanes
 from f1data.standings import f1_standings, f15_standings
 
-from .concepts import CONCEPTS, NAV_VARIANTS, concept_context
+from .concepts import CONCEPTS, NAV_VARIANTS, PHOTO_CREDITS, concept_context
 from .forms import StyleguideDemoForm
 from .navigation import link
 from .styleguide import sample_context
@@ -40,14 +40,30 @@ SOON_SECTIONS = {
 
 
 def home(request: HttpRequest) -> HttpResponse:
-    """Front page. The standings are real (f1data); the stories are samples until the news stage."""
+    """Front page, all real: the newest story on top, the next six in the clippings grid, readers'
+    comments as intercepted radio, popular this week, and the four standings."""
+    from news import selectors as news
+
+    sample = concept_context()
+    stories = news.latest(8)
+    hero, grid = (stories[0], stories[1:7]) if stories else (None, [])
+    comments = news.latest_comments(6)
     context = {
-        key: value for key, value in concept_context().items() if key not in {"concepts", "event_upcoming"}
-    }
-    context["links"] = {
-        "news": link("news:list", "news"),
-        "f1": link("standings:f1", "f1"),
-        "f15": link("standings:f15", "f15"),
+        "hero": hero,
+        "grid": grid,
+        "ticker": stories[:8] if len(stories) > 1 else [],
+        "radio": comments,
+        "radio_data": [[f"{c.author.username} · {c.article.title[:60]}", c.text[:160]] for c in comments],
+        "popular": news.popular_week(5),
+        "sponsors": sample["sponsors"],
+        "halftone_medical": sample["halftone_medical"],
+        "photo_credits": PHOTO_CREDITS,
+        "links": {
+            "news": link("news:list", "news"),
+            "f1": link("standings:f1", "f1"),
+            "f15": link("standings:f15", "f15"),
+            "predict": link("predictions:index", "predict"),
+        },
     }
     year = current_season()
     if year:
@@ -59,6 +75,7 @@ def home(request: HttpRequest) -> HttpResponse:
             drivers_f15=lanes(f15.drivers),
             teams_f15=lanes(f15.teams, teams=True),
             f15_without=lanes(f1.teams, len(f15.excluded), teams=True) if f15.excluded else [],
+            leader_points=f1.leader_points,
         )
     return render(request, "core/home.html", context)
 

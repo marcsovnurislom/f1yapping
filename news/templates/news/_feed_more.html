@@ -1,0 +1,8 @@
+{% load i18n %}<div class="feed-more" id="feed-more">
+  {% if page.has_next %}
+    <a href="?{{ more_query }}" class="btn" hx-get="?{{ more_query }}&amp;more=1" hx-target="#feed-more" hx-swap="outerHTML">{% translate 'Загрузить ещё' %}</a>
+  {% elif page.number > 1 %}
+    <p class="c-empty">{% translate 'Это всё. Дальше только архив пит-лейна.' %}</p>
+  {% endif %}
+  {% if page.has_previous %}<a href="?{{ flt.query }}{% if page.previous_page_number > 1 %}&amp;page={{ page.previous_page_number }}{% endif %}" class="newer">{% translate 'Новее' %}</a>{% endif %}
+</div>

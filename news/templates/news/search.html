@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if q %}{{ q }} · {% endif %}{% translate 'Поиск' %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap page-top">
+  <span class="exclusive">{% translate 'Поиск' %}</span>
+  <h1 class="headline">{% if q %}«{{ q|truncatechars:40 }}»{% else %}{% translate 'Что ищем?' %}{% endif %}</h1>
+  <form method="get" action="{% url 'news:search' %}" class="form search-form" role="search">
+    <label class="sr" for="q">{% translate 'Поиск по статьям' %}</label>
+    <input type="search" id="q" name="q" value="{{ q }}" placeholder="{% translate 'Пилот, команда, слово из статьи' %}" maxlength="100" {% if not q %}autofocus{% endif %}>
+    <button type="submit" class="btn">{% translate 'Найти' %}</button>
+  </form>
+  {% if q and not too_short %}<p class="lede">{% blocktranslate with n=page.paginator.count %}Найдено статей: {{ n }}.{% endblocktranslate %}</p>{% endif %}
+</section>
+<section class="wrap news">
+  {% if page.object_list %}
+    <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
+    {% if page.has_other_pages %}
+      <nav class="pager" aria-label="{% translate 'Страницы' %}">
+        {% if page.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">{% translate 'Назад' %}</a>{% else %}<span></span>{% endif %}
+        {% if page.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">{% translate 'Дальше' %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% elif too_short %}
+    <div class="empty"><h2>{% translate 'Слишком коротко' %}</h2><p>{% translate 'Нужно хотя бы две буквы. Даже позывной пилота длиннее.' %}</p></div>
+  {% elif q %}
+    <div class="empty"><h2>{% translate 'Ничего не нашлось' %}</h2><p>{% translate 'Ни одной статьи по этому запросу. Проверьте написание или поищите фамилию пилота.' %}</p><a href="{% url 'news:list' %}" class="btn">{% translate 'Все новости' %}</a></div>
+  {% endif %}
+</section>
+{% endblock %}

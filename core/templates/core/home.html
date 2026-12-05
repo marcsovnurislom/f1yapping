@@ -1,49 +1,63 @@
 {% extends "base.html" %}
 {% load i18n ui %}
-{% comment %}Front page in the approved «Сборка» look. Standings: real data (f1data). Stories, radio and sponsors: samples until the news stage replaces them.{% endcomment %}
+{% comment %}Front page in the approved «Сборка» look. Everything is real: articles, readers' comments (the radio), popular this week, standings. Only the sponsor decals are a joke.{% endcomment %}
 {% block content %}
+  {% if ticker %}
+  <div class="breaking" role="region" aria-label="{% translate 'Последние заголовки' %}">
+    <span class="breaking-label">{% translate 'Срочно' %}</span>
+    <div class="breaking-run">
+      {% for pass in "12" %}<ul{% if forloop.last %} aria-hidden="true"{% endif %}>{% for a in ticker %}<li><a href="{{ a.get_absolute_url }}"{% if forloop.parentloop.last %} tabindex="-1"{% endif %}>{{ a.title }}</a></li>{% endfor %}</ul>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if hero %}
   <article class="front wrap">
-    <span class="exclusive">{% translate 'Эксклюзив' %}</span>
-    <h1 class="headline"><a href="{{ links.news }}">{{ top.title }}</a></h1>
+    <span class="exclusive">{% if hero.stamp == "almost" %}{% translate 'Почти правда' %}{% else %}{% translate 'Эксклюзив' %}{% endif %}</span>
+    <h1 class="headline"><a href="{{ hero.get_absolute_url }}">{{ hero.title }}</a></h1>
     <div class="front-grid">
       <figure class="lead-photo">
         <div class="shock" aria-hidden="true">{% translate 'Шок!' %}</div>
-        <div class="frame"><img src="{{ top.image }}" alt="{% translate 'Разбитый болид поднимают краном на эвакуатор' %}" width="1600" height="1067" fetchpriority="high"></div>
-        <span class="chyron"><b>{% translate 'Скорость' %}</b>{% translate '4 км/ч на крюке крана' %}</span>
-        <figcaption>{% blocktranslate with team=top.team %}Самый быстрый момент гонки для команды «{{ team }}».{% endblocktranslate %}</figcaption>
+        <div class="frame">{% if hero.has_cover %}<img src="{{ hero.cover_lg.url }}" srcset="{{ hero.cover_srcset }}" sizes="(max-width: 900px) 100vw, 800px" alt="{{ hero.cover_alt }}" width="{{ hero.cover_w }}" height="{{ hero.cover_h }}" fetchpriority="high">{% endif %}</div>
+        <span class="chyron"><b>{% if hero.is_demo %}{% translate 'Демо' %}{% else %}{{ hero.get_stamp_display }}{% endif %}</b>{% blocktranslate with n=hero.n_comments %}Комментариев: {{ n }}{% endblocktranslate %}</span>
+        {% if hero.cover_alt %}<figcaption>{{ hero.cover_alt }}</figcaption>{% endif %}
       </figure>
       <div>
-        <p class="standfirst">{{ top.lead }}</p>
-        <p class="byline"><b>{% translate 'Редакция' %}</b>, {% blocktranslate with n=top.comments %}сегодня в 14:02. Комментариев: {{ n }}{% endblocktranslate %}</p>
-        <a href="{{ links.news }}" class="btn">{% translate 'Читать полностью' %}</a>
+        {% if hero.lead %}<p class="standfirst">{{ hero.lead }}</p>{% endif %}
+        <p class="byline">{% if hero.author %}<a href="{% url 'news:author' hero.author.username %}"><b>{{ hero.author.username }}</b></a>{% else %}<b>{% translate 'Редакция' %}</b>{% endif %}, <time datetime="{{ hero.published_at|date:'c' }}">{{ hero.published_at|date:"j E, H:i" }}</time></p>
+        <a href="{{ hero.get_absolute_url }}" class="btn">{% translate 'Читать полностью' %}</a>
 
+        {% if radio %}
         <section class="radio" aria-labelledby="radio-title">
           <h2 id="radio-title"><i aria-hidden="true"></i>{% translate 'Перехвачено по радио' %}</h2>
           <div class="bubbles" id="bubbles" aria-live="polite">
-            {% for who, text in radio|slice:":2" %}
-              <blockquote class="bubble{% if forloop.counter == 2 %} pit{% endif %}"><cite>{{ who }}</cite>{{ text }}</blockquote>
+            {% for c in radio|slice:":2" %}
+              <blockquote class="bubble{% if forloop.counter == 2 %} pit{% endif %}"><cite>{{ c.author.username }} · <a href="{{ c.article.get_absolute_url }}#c{{ c.pk }}">{{ c.article.title|truncatechars:60 }}</a></cite>{{ c.text|truncatechars:160 }}</blockquote>
             {% endfor %}
           </div>
         </section>
+        {% endif %}
       </div>
     </div>
   </article>
+  {% else %}
+  <section class="front wrap">
+    <div class="empty">
+      <h2>{% translate 'Номер ещё в типографии' %}</h2>
+      <p>{% translate 'Статей пока нет. Как только автор что-нибудь опубликует, оно окажется здесь, на первой полосе.' %}</p>
+      {% if roles.author %}<a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>{% endif %}
+    </div>
+  </section>
+  {% endif %}
 
+  {% if grid %}
   <section class="wrap news" aria-labelledby="news-title">
     <div class="sec-head"><h2 id="news-title">{% translate 'Свежие сплетни' %}</h2><a href="{{ links.news }}">{% translate 'Все новости' %}</a></div>
     <div class="news-grid">
-      {% for s in stories|slice:":6" %}
-        <article class="clip{% if forloop.first or forloop.counter == 6 %} wide{% endif %}" style="--team: {{ s.team_color }}">
-          {% if s.stamp == "almost" %}<span class="almost">{% translate 'Почти правда' %}</span>{% endif %}
-          <div class="ph"><img src="{% if forloop.first or forloop.counter == 6 %}{{ s.image }}{% else %}{{ s.image_small }}{% endif %}" alt="" width="800" height="450" loading="lazy"></div>
-          <span class="team">{{ s.team }}</span>
-          <h3><a href="{{ links.news }}">{{ s.title }}</a></h3>
-          <p>{{ s.lead }}</p>
-          <p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p>
-        </article>
-      {% endfor %}
+      {% for a in grid %}{% if forloop.first or forloop.counter == 6 %}{% include "news/_clip.html" with wide=True %}{% else %}{% include "news/_clip.html" %}{% endif %}{% endfor %}
     </div>
   </section>
+  {% endif %}
 
   {% if season %}
   <section class="tables" aria-labelledby="tables-title">
@@ -113,22 +127,29 @@
     </div>
   </section>
 
-  <section class="wrap briefs" aria-labelledby="briefs-title">
-    <figure class="cut">
+  <section class="wrap briefs" aria-labelledby="popular-title">
+    <figure class="cut teaser">
       <img src="{{ halftone_medical }}" alt="{% translate 'Медицинская машина на мокрой трассе, растровая печать' %}" width="800" height="676" loading="lazy">
-      <p>{% translate 'Машина, которая обгоняет чаще пилотов.' %}</p>
+      {% with e=next_event %}{% if e.name %}
+        <p class="teaser-kicker">{% translate 'Прогноз' %}</p>
+        <p class="teaser-title">{% blocktranslate with gp=e.name %}Кто на подиуме: {{ gp }}?{% endblocktranslate %}</p>
+      {% else %}
+        <p class="teaser-title">{% translate 'Кто будет на подиуме следующей гонки?' %}</p>
+      {% endif %}{% endwith %}
+      <p><a href="{{ links.predict }}">{% translate 'Сделать прогноз' %}</a></p>
     </figure>
     <div>
-      <h2 id="briefs-title">{% translate 'Коротко' %}</h2>
-      <ol>
-        {% for s in stories|slice:"6:" %}
-          <li><h3><a href="{{ links.news }}">{{ s.title }}</a></h3><p>{{ s.lead }}</p><p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p></li>
-        {% endfor %}
-        {% for s in briefs %}
-          <li><h3><a href="{{ links.news }}">{{ s.title }}</a></h3><p>{{ s.lead }}</p><p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p></li>
+      <h2 id="popular-title">{% translate 'Популярное за неделю' %}</h2>
+      {% if popular %}
+      <ol class="popular">
+        {% for a in popular %}
+          <li><span class="rank" aria-hidden="true">{{ forloop.counter }}</span><div><h3><a href="{{ a.get_absolute_url }}">{{ a.title }}</a></h3>{% if a.lead %}<p>{{ a.lead|truncatechars:140 }}</p>{% endif %}<p class="c">{% blocktranslate with n=a.week %}Прочтений за неделю: {{ n }}{% endblocktranslate %}</p></div></li>
         {% endfor %}
       </ol>
+      {% else %}
+        <p class="c-empty">{% translate 'За неделю ещё никто ничего не дочитал. Будьте первым.' %}</p>
+      {% endif %}
     </div>
   </section>
-{{ radio|json_script:"radio-data" }}
+{{ radio_data|json_script:"radio-data" }}
 {% endblock %}

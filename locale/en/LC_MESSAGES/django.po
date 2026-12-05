@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:15+0500\n"
+"POT-Creation-Date: 2026-12-05 17:52+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,7 +33,8 @@ msgstr "Wrong username or password. Letter case matters."
 msgid "Админ"
 msgstr "Admin"
 
-#: .\accounts\roles.py:54 .\news\templates\news\mine.html:20
+#: .\accounts\roles.py:54 .\news\templates\news\author.html:8
+#: .\news\templates\news\mine.html:20
 msgid "Автор"
 msgstr "Author"
 
@@ -71,6 +72,7 @@ msgid "Вход"
 msgstr "Log in"
 
 #: .\accounts\templates\accounts\login.html:7
+#: .\news\templates\news\_clip.html:7
 msgid "Паддок"
 msgstr "Paddock"
 
@@ -116,8 +118,9 @@ msgid "В паддоке с %(d)s."
 msgstr "In the paddock since %(d)s."
 
 #: .\accounts\templates\accounts\profile.html:11
-#: .\news\templates\news\list.html:14 .\news\templates\news\mine.html:9
-#: .\news\templates\news\mine.html:38 .\templates\partials\user_menu.html:6
+#: .\core\templates\core\home.html:49 .\news\templates\news\list.html:14
+#: .\news\templates\news\mine.html:9 .\news\templates\news\mine.html:38
+#: .\templates\partials\user_menu.html:6
 msgid "Написать статью"
 msgstr "Write an article"
 
@@ -233,13 +236,13 @@ msgstr "Home"
 msgid "Новости"
 msgstr "News"
 
-#: .\core\navigation.py:23 .\core\templates\core\home.html:56
+#: .\core\navigation.py:23 .\core\templates\core\home.html:70
 #: .\core\views.py:32 .\standings\templates\standings\table.html:3
 #: .\standings\templates\standings\table.html:7
 msgid "Таблица F1"
 msgstr "F1 standings"
 
-#: .\core\navigation.py:24 .\core\templates\core\home.html:82
+#: .\core\navigation.py:24 .\core\templates\core\home.html:96
 #: .\core\views.py:33 .\standings\templates\standings\table.html:3
 #: .\standings\templates\standings\table.html:7
 #: .\standings\templates\standings\team.html:60
@@ -268,130 +271,156 @@ msgstr "Predictions"
 msgid "Язык сайта"
 msgstr "Site language"
 
-#: .\core\templates\core\home.html:7
-msgid "Эксклюзив"
-msgstr "Exclusive"
+#: .\core\templates\core\home.html:7 .\templates\components\ticker.html:5
+msgid "Последние заголовки"
+msgstr "Latest headlines"
 
-#: .\core\templates\core\home.html:11
-msgid "Шок!"
-msgstr "Shock!"
+#: .\core\templates\core\home.html:8 .\templates\components\ticker.html:4
+msgid "Срочно"
+msgstr "Breaking"
 
-#: .\core\templates\core\home.html:12
-msgid "Разбитый болид поднимают краном на эвакуатор"
-msgstr "A wrecked car is lifted onto a recovery truck by crane"
-
-#: .\core\templates\core\home.html:13
-msgid "Скорость"
-msgstr "Speed"
-
-#: .\core\templates\core\home.html:13
-msgid "4 км/ч на крюке крана"
-msgstr "4 km/h on a crane hook"
-
-#: .\core\templates\core\home.html:14
-#, python-format
-msgid "Самый быстрый момент гонки для команды «%(team)s»."
-msgstr "The fastest moment of the race for “%(team)s”."
-
-#: .\core\templates\core\home.html:18 .\news\templates\news\detail.html:19
-#: .\news\templates\news\mine.html:6
-msgid "Редакция"
-msgstr "Editorial desk"
-
-#: .\core\templates\core\home.html:18
-#, python-format
-msgid "сегодня в 14:02. Комментариев: %(n)s"
-msgstr "today at 14:02. Comments: %(n)s"
-
-#: .\core\templates\core\home.html:19
-msgid "Читать полностью"
-msgstr "Read the full story"
-
-#: .\core\templates\core\home.html:22
-msgid "Перехвачено по радио"
-msgstr "Caught on team radio"
-
-#: .\core\templates\core\home.html:34 .\news\templates\news\list.html:7
-msgid "Свежие сплетни"
-msgstr "Fresh gossip"
-
-#: .\core\templates\core\home.html:34 .\news\templates\news\detail.html:54
-msgid "Все новости"
-msgstr "All news"
-
-#: .\core\templates\core\home.html:38 .\news\models.py:38
+#: .\core\templates\core\home.html:17 .\news\models.py:38
 #: .\news\templates\news\_clip.html:2 .\templates\components\stamp.html:2
 msgid "Почти правда"
 msgstr "Almost true"
 
-#: .\core\templates\core\home.html:43 .\core\templates\core\home.html:126
-#: .\core\templates\core\home.html:129 .\news\templates\news\_clip.html:7
+#: .\core\templates\core\home.html:17
+msgid "Эксклюзив"
+msgstr "Exclusive"
+
+#: .\core\templates\core\home.html:21
+msgid "Шок!"
+msgstr "Shock!"
+
+#: .\core\templates\core\home.html:23 .\news\templates\news\_stamp.html:1
+msgid "Демо"
+msgstr "Demo"
+
+#: .\core\templates\core\home.html:23 .\news\templates\news\_clip.html:10
 #, python-format
 msgid "Комментариев: %(n)s"
 msgstr "Comments: %(n)s"
 
-#: .\core\templates\core\home.html:52
+#: .\core\templates\core\home.html:28 .\news\templates\news\detail.html:19
+#: .\news\templates\news\mine.html:6
+msgid "Редакция"
+msgstr "Editorial desk"
+
+#: .\core\templates\core\home.html:29
+msgid "Читать полностью"
+msgstr "Read the full story"
+
+#: .\core\templates\core\home.html:33
+msgid "Перехвачено по радио"
+msgstr "Caught on team radio"
+
+#: .\core\templates\core\home.html:47
+msgid "Номер ещё в типографии"
+msgstr "The issue is still at the printers"
+
+#: .\core\templates\core\home.html:48
+msgid ""
+"Статей пока нет. Как только автор что-нибудь опубликует, оно окажется здесь,"
+" на первой полосе."
+msgstr ""
+"No articles yet. As soon as an author publishes something, it lands here, on"
+" the front page."
+
+#: .\core\templates\core\home.html:56 .\news\templates\news\list.html:7
+msgid "Свежие сплетни"
+msgstr "Fresh gossip"
+
+#: .\core\templates\core\home.html:56 .\news\templates\news\detail.html:54
+#: .\news\templates\news\list.html:37 .\news\templates\news\search.html:27
+#: .\standings\templates\standings\driver.html:45
+#: .\standings\templates\standings\team.html:63
+msgid "Все новости"
+msgstr "All news"
+
+#: .\core\templates\core\home.html:66
 #, python-format
 msgid "Гонка за очки %(y)s"
 msgstr "The points race %(y)s"
 
-#: .\core\templates\core\home.html:57
+#: .\core\templates\core\home.html:71
 msgid "Зачёт F1"
 msgstr "F1 standings"
 
-#: .\core\templates\core\home.html:58 .\core\templates\core\home.html:84
+#: .\core\templates\core\home.html:72 .\core\templates\core\home.html:98
 #: .\news\forms.py:61 .\standings\templates\standings\team.html:22
 #: .\standings\views.py:12
 msgid "Пилоты"
 msgstr "Drivers"
 
-#: .\core\templates\core\home.html:59 .\core\templates\core\home.html:85
+#: .\core\templates\core\home.html:73 .\core\templates\core\home.html:99
 #: .\news\forms.py:62
 msgid "Команды"
 msgstr "Teams"
 
-#: .\core\templates\core\home.html:62
+#: .\core\templates\core\home.html:76
 msgid "Официальные очки. Те же лица, что и в прошлом году."
 msgstr "Official points. Same faces as last year."
 
-#: .\core\templates\core\home.html:77
+#: .\core\templates\core\home.html:91
 #: .\standings\templates\standings\driver.html:42
 msgid "Вся таблица F1"
 msgstr "Full F1 standings"
 
-#: .\core\templates\core\home.html:83
+#: .\core\templates\core\home.html:97
 msgid "Зачёт F1.5"
 msgstr "F1.5 standings"
 
-#: .\core\templates\core\home.html:88
+#: .\core\templates\core\home.html:102
 #: .\standings\templates\standings\_board.html:12
 msgid "Без"
 msgstr "Without"
 
-#: .\core\templates\core\home.html:88
+#: .\core\templates\core\home.html:102
 msgid "Здесь ещё случаются сюрпризы."
 msgstr "Surprises still happen here."
 
-#: .\core\templates\core\home.html:103
+#: .\core\templates\core\home.html:117
 #: .\standings\templates\standings\driver.html:42
 msgid "Вся таблица F1.5"
 msgstr "Full F1.5 standings"
 
-#: .\core\templates\core\home.html:112
+#: .\core\templates\core\home.html:126
 msgid "Спонсоры, которых у нас нет"
 msgstr "Sponsors we don’t have"
 
-#: .\core\templates\core\home.html:119
+#: .\core\templates\core\home.html:133
 msgid "Медицинская машина на мокрой трассе, растровая печать"
 msgstr "Medical car on a wet track, halftone print"
 
-#: .\core\templates\core\home.html:120
-msgid "Машина, которая обгоняет чаще пилотов."
-msgstr "The car that overtakes more often than the drivers."
+#: .\core\templates\core\home.html:135
+msgid "Прогноз"
+msgstr "Prediction"
 
-#: .\core\templates\core\home.html:123
-msgid "Коротко"
-msgstr "In brief"
+#: .\core\templates\core\home.html:136
+#, python-format
+msgid "Кто на подиуме: %(gp)s?"
+msgstr "Who makes the podium: %(gp)s?"
+
+#: .\core\templates\core\home.html:138
+msgid "Кто будет на подиуме следующей гонки?"
+msgstr "Who makes the podium at the next race?"
+
+#: .\core\templates\core\home.html:140
+msgid "Сделать прогноз"
+msgstr "Make a prediction"
+
+#: .\core\templates\core\home.html:143
+msgid "Популярное за неделю"
+msgstr "Popular this week"
+
+#: .\core\templates\core\home.html:147
+#, python-format
+msgid "Прочтений за неделю: %(n)s"
+msgstr "Reads this week: %(n)s"
+
+#: .\core\templates\core\home.html:151
+msgid "За неделю ещё никто ничего не дочитал. Будьте первым."
+msgstr "Nobody has finished reading anything this week. Be the first."
 
 #: .\core\templates\core\soon.html:6
 msgid "В боксах"
@@ -410,7 +439,8 @@ msgstr ""
 "This section arrives in one of the next stages. The team swears it will be "
 "faster than last year’s car."
 
-#: .\core\views.py:37 .\templates\partials\header.html:15
+#: .\core\views.py:37 .\news\templates\news\search.html:3
+#: .\news\templates\news\search.html:6 .\templates\partials\header.html:15
 msgid "Поиск"
 msgstr "Search"
 
@@ -846,55 +876,59 @@ msgstr "what is on the cover"
 msgid "Тестовая статья из seed_demo"
 msgstr "Demo article from seed_demo"
 
-#: .\news\models.py:72
+#: .\news\models.py:75
 msgid "статья"
 msgstr "article"
 
-#: .\news\models.py:73
+#: .\news\models.py:76
 msgid "статьи"
 msgstr "articles"
 
-#: .\news\models.py:112
+#: .\news\models.py:122 .\news\models.py:123
+msgid "просмотры за день"
+msgstr "daily views"
+
+#: .\news\models.py:139
 msgid "картинка статьи"
 msgstr "article picture"
 
-#: .\news\models.py:113
+#: .\news\models.py:140
 msgid "картинки статей"
 msgstr "article pictures"
 
-#: .\news\models.py:129 .\news\models.py:138
+#: .\news\models.py:156 .\news\models.py:165
 msgid "комментарий"
 msgstr "comment"
 
-#: .\news\models.py:132
+#: .\news\models.py:159
 msgid "скрыт модератором"
 msgstr "hidden by a moderator"
 
-#: .\news\models.py:139
+#: .\news\models.py:166
 msgid "комментарии"
 msgstr "comments"
 
-#: .\news\models.py:147
+#: .\news\models.py:174
 msgid "Box box"
 msgstr "Box box"
 
-#: .\news\models.py:148
+#: .\news\models.py:175
 msgid "Стратегия Ferrari"
 msgstr "Ferrari strategy"
 
-#: .\news\models.py:149
+#: .\news\models.py:176
 msgid "DNF мозга"
 msgstr "Brain DNF"
 
-#: .\news\models.py:150
+#: .\news\models.py:177
 msgid "Чемпионский дубль"
 msgstr "Championship double"
 
-#: .\news\models.py:161
+#: .\news\models.py:188
 msgid "реакция"
 msgstr "reaction"
 
-#: .\news\models.py:162
+#: .\news\models.py:189
 msgid "реакции"
 msgstr "reactions"
 
@@ -952,7 +986,7 @@ msgstr "Too fast: wait %(n)s seconds between comments."
 msgid "Лимит комментариев на этот час исчерпан. Даже у радио бывает пауза."
 msgstr "You have used up this hour's comments. Even team radio takes a break."
 
-#: .\news\templates\news\_clip.html:4 .\news\templates\news\mine.html:24
+#: .\news\templates\news\_clip.html:7 .\news\templates\news\mine.html:24
 msgid "демо"
 msgstr "demo"
 
@@ -988,7 +1022,7 @@ msgstr "Delete the comment?"
 msgid "Удалить"
 msgstr "Delete"
 
-#: .\news\templates\news\_comment.html:22
+#: .\news\templates\news\_comment.html:22 .\news\templates\news\list.html:23
 msgid "Показать"
 msgstr "Show"
 
@@ -1012,6 +1046,19 @@ msgstr "Send"
 msgid "Войти и прокомментировать"
 msgstr "Log in to comment"
 
+#: .\news\templates\news\_feed_more.html:3
+msgid "Загрузить ещё"
+msgstr "Load more"
+
+#: .\news\templates\news\_feed_more.html:5
+msgid "Это всё. Дальше только архив пит-лейна."
+msgstr "That's all. Beyond this, only the pit lane archive."
+
+#: .\news\templates\news\_feed_more.html:7
+#: .\news\templates\news\author.html:31
+msgid "Новее"
+msgstr "Newer"
+
 #: .\news\templates\news\_reactions.html:2
 msgid "Реакция пит-уолла"
 msgstr "Pit wall reaction"
@@ -1028,9 +1075,43 @@ msgstr "Log in"
 msgid ", чтобы выбрать свою."
 msgstr " to pick yours."
 
-#: .\news\templates\news\_stamp.html:1
-msgid "Демо"
-msgstr "Demo"
+#: .\news\templates\news\author.html:4
+#, python-format
+msgid "Статьи автора %(u)s на F(1Y)apping"
+msgstr "Articles by %(u)s on F(1Y)apping"
+
+#: .\news\templates\news\author.html:10
+#, python-format
+msgid "Пишет для F(1Y)apping с %(d)s."
+msgstr "Writing for F(1Y)apping since %(d)s."
+
+#: .\news\templates\news\author.html:15
+msgid "Пресса"
+msgstr "Press"
+
+#: .\news\templates\news\author.html:19
+msgid "Статей"
+msgstr "Articles"
+
+#: .\news\templates\news\author.html:20
+msgid "Комментариев к ним"
+msgstr "Comments on them"
+
+#: .\news\templates\news\author.html:30 .\news\templates\news\search.html:19
+msgid "Страницы"
+msgstr "Pages"
+
+#: .\news\templates\news\author.html:32
+msgid "Старее"
+msgstr "Older"
+
+#: .\news\templates\news\author.html:36
+msgid "Пока ни строчки"
+msgstr "Not a line yet"
+
+#: .\news\templates\news\author.html:36
+msgid "Автор ещё разминает пальцы перед первой статьёй."
+msgstr "The author is still warming up their fingers for the first article."
 
 #: .\news\templates\news\comment_edit.html:3
 #: .\news\templates\news\comment_edit.html:6
@@ -1179,34 +1260,55 @@ msgid "Язык статей"
 msgstr "Article language"
 
 #: .\news\templates\news\list.html:10
-msgid "Все"
-msgstr "All"
+msgid "Все языки"
+msgstr "All languages"
 
 #: .\news\templates\news\list.html:11
 msgid "На русском"
 msgstr "На русском"
 
-#: .\news\templates\news\list.html:12
-msgid "In English"
-msgstr "In English"
+#: .\news\templates\news\list.html:19
+#: .\standings\templates\standings\_board.html:26
+msgid "Команда"
+msgstr "Team"
+
+#: .\news\templates\news\list.html:20
+msgid "Все команды"
+msgstr "All teams"
 
 #: .\news\templates\news\list.html:21
-msgid "Страницы"
-msgstr "Pages"
+#: .\schedule\templates\schedule\_results.html:7
+#: .\schedule\templates\schedule\round.html:34
+#: .\standings\templates\standings\_board.html:26
+#: .\standings\templates\standings\team.html:25
+msgid "Пилот"
+msgstr "Driver"
 
 #: .\news\templates\news\list.html:22
-msgid "Новее"
-msgstr "Newer"
+msgid "Все пилоты"
+msgstr "All drivers"
 
-#: .\news\templates\news\list.html:23
-msgid "Старее"
-msgstr "Older"
+#: .\news\templates\news\list.html:24
+msgid "Сбросить фильтры"
+msgstr "Clear filters"
 
-#: .\news\templates\news\list.html:28
+#: .\news\templates\news\list.html:35
+msgid "По этому фильтру пусто"
+msgstr "Nothing for this filter"
+
+#: .\news\templates\news\list.html:36
+msgid ""
+"Про них пока не написали. Это либо очень хорошие новости, либо очень тихий "
+"сезон."
+msgstr ""
+"Nobody has written about them yet. Either very good news or a very quiet "
+"season."
+
+#: .\news\templates\news\list.html:39
 msgid "Новостей пока нет"
 msgstr "No news yet"
 
-#: .\news\templates\news\list.html:29
+#: .\news\templates\news\list.html:40
 msgid "Редакция ещё в пробке на выезде с паркинга. Загляните позже."
 msgstr "The newsroom is still stuck leaving the car park. Come back later."
 
@@ -1252,40 +1354,88 @@ msgstr ""
 "Your first article is waiting. A title, a cover, a couple of paragraphs, and"
 " on air."
 
-#: .\news\views.py:174
+#: .\news\templates\news\search.html:7
+msgid "Что ищем?"
+msgstr "What are we looking for?"
+
+#: .\news\templates\news\search.html:9
+msgid "Поиск по статьям"
+msgstr "Search articles"
+
+#: .\news\templates\news\search.html:10
+msgid "Пилот, команда, слово из статьи"
+msgstr "A driver, a team, a word from an article"
+
+#: .\news\templates\news\search.html:11
+msgid "Найти"
+msgstr "Search"
+
+#: .\news\templates\news\search.html:13
+#, python-format
+msgid "Найдено статей: %(n)s."
+msgstr "Articles found: %(n)s."
+
+#: .\news\templates\news\search.html:20
+msgid "Назад"
+msgstr "Back"
+
+#: .\news\templates\news\search.html:21
+msgid "Дальше"
+msgstr "Next"
+
+#: .\news\templates\news\search.html:25
+msgid "Слишком коротко"
+msgstr "Too short"
+
+#: .\news\templates\news\search.html:25
+msgid "Нужно хотя бы две буквы. Даже позывной пилота длиннее."
+msgstr "At least two letters, please. Even a driver's call sign is longer."
+
+#: .\news\templates\news\search.html:27
+msgid "Ничего не нашлось"
+msgstr "Nothing found"
+
+#: .\news\templates\news\search.html:27
+msgid ""
+"Ни одной статьи по этому запросу. Проверьте написание или поищите фамилию "
+"пилота."
+msgstr ""
+"No articles match. Check the spelling or search for a driver's surname."
+
+#: .\news\views.py:223
 msgid "Статья сохранена, но пока не вышла."
 msgstr "The article is saved but not out yet."
 
-#: .\news\views.py:178
+#: .\news\views.py:227
 msgid "Опубликовано."
 msgstr "Published."
 
-#: .\news\views.py:181
+#: .\news\views.py:230
 msgid "Запланировано."
 msgstr "Scheduled."
 
-#: .\news\views.py:185
+#: .\news\views.py:234
 msgid "Статья снова в черновиках."
 msgstr "The article is back in drafts."
 
-#: .\news\views.py:189
+#: .\news\views.py:238
 msgid "Сохранено."
 msgstr "Saved."
 
-#: .\news\views.py:200
+#: .\news\views.py:249
 msgid "Статья убрана в архив. Вернуть её можно из «Моих статей»."
 msgstr ""
 "The article is in the archive. You can bring it back from “My articles”."
 
-#: .\news\views.py:228
+#: .\news\views.py:277
 msgid "Нет прав."
 msgstr "Not allowed."
 
-#: .\news\views.py:231
+#: .\news\views.py:280
 msgid "Файл не пришёл."
 msgstr "No file arrived."
 
-#: .\news\views.py:278 .\news\views.py:306
+#: .\news\views.py:327 .\news\views.py:355
 msgid "Комментарий пустой."
 msgstr "The comment is empty."
 
@@ -1299,13 +1449,6 @@ msgstr "Pos"
 #: .\schedule\templates\schedule\_results.html:6
 msgid "Место в зачёте F1.5"
 msgstr "Place in the F1.5 standings"
-
-#: .\schedule\templates\schedule\_results.html:7
-#: .\schedule\templates\schedule\round.html:34
-#: .\standings\templates\standings\_board.html:26
-#: .\standings\templates\standings\team.html:25
-msgid "Пилот"
-msgstr "Driver"
 
 #: .\schedule\templates\schedule\_results.html:8
 msgid "Старт"
@@ -1458,10 +1601,6 @@ msgstr "Constructors’ standings"
 msgid "Личный зачёт пилотов"
 msgstr "Drivers’ standings"
 
-#: .\standings\templates\standings\_board.html:26
-msgid "Команда"
-msgstr "Team"
-
 #: .\standings\templates\standings\_board.html:27
 #: .\standings\templates\standings\driver.html:13
 #: .\standings\templates\standings\team.html:12
@@ -1539,6 +1678,11 @@ msgstr "Round"
 #: .\standings\templates\standings\driver.html:27
 msgid "Квал."
 msgstr "Quali"
+
+#: .\standings\templates\standings\driver.html:45
+#: .\standings\templates\standings\team.html:63
+msgid "В новостях"
+msgstr "In the news"
 
 #: .\standings\templates\standings\table.html:6
 #, python-format
@@ -1642,14 +1786,6 @@ msgstr "sec"
 msgid "Смотреть всё"
 msgstr "View all"
 
-#: .\templates\components\ticker.html:4
-msgid "Срочно"
-msgstr "Breaking"
-
-#: .\templates\components\ticker.html:5
-msgid "Последние заголовки"
-msgstr "Latest headlines"
-
 #: .\templates\partials\footer.html:5
 msgid "Это сатира. Мы не связаны с Formula 1, FOM и FIA."
 msgstr "This is satire. Not affiliated with Formula 1, FOM or the FIA."
@@ -1752,6 +1888,32 @@ msgstr "s"
 #, python-format
 msgid "Меню пользователя %(u)s"
 msgstr "User menu for %(u)s"
+
+#~ msgid "Разбитый болид поднимают краном на эвакуатор"
+#~ msgstr "A wrecked car is lifted onto a recovery truck by crane"
+
+#~ msgid "Скорость"
+#~ msgstr "Speed"
+
+#~ msgid "4 км/ч на крюке крана"
+#~ msgstr "4 km/h on a crane hook"
+
+#, python-format
+#~ msgid "Самый быстрый момент гонки для команды «%(team)s»."
+#~ msgstr "The fastest moment of the race for “%(team)s”."
+
+#, python-format
+#~ msgid "сегодня в 14:02. Комментариев: %(n)s"
+#~ msgstr "today at 14:02. Comments: %(n)s"
+
+#~ msgid "Машина, которая обгоняет чаще пилотов."
+#~ msgstr "The car that overtakes more often than the drivers."
+
+#~ msgid "Все"
+#~ msgstr "All"
+
+#~ msgid "In English"
+#~ msgstr "In English"
 
 #~ msgid "Срочно из паддока"
 #~ msgstr "Breaking from the paddock"

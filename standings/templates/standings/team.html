@@ -58,4 +58,10 @@
   </div>
 </section>
 <div class="wrap pager"><a href="{% url 'standings:f1' %}?view=constructors">{% translate 'Кубок конструкторов' %}</a><a href="{% url 'standings:f15' %}?view=constructors">{% translate 'Таблица F1.5' %}</a></div>
+{% if news %}
+<section class="wrap news" aria-labelledby="tag-news-title">
+  <div class="sec-head"><h2 id="tag-news-title">{% translate 'В новостях' %}</h2><a href="{% url 'news:list' %}?team={{ team.api_id }}">{% translate 'Все новости' %}</a></div>
+  <div class="news-grid three">{% for a in news %}{% include "news/_clip.html" %}{% endfor %}</div>
+</section>
+{% endif %}
 {% endblock %}

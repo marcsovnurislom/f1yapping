@@ -6,6 +6,8 @@ app_name = "news"
 
 urlpatterns = [
     path("news/", views.article_list, name="list"),
+    path("news/search/", views.search, name="search"),
+    path("authors/<str:username>/", views.author, name="author"),
     path("news/write/", views.write, name="write"),
     path("news/mine/", views.mine, name="mine"),
     path("news/images/", views.upload_image, name="upload_image"),

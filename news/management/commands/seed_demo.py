@@ -17,6 +17,7 @@ from PIL import Image
 from accounts.models import User
 from accounts.roles import ADMIN, AUTHOR, ensure_roles
 from core.concepts import concept_context
+from f1data.models import Team
 from news import services
 from news.models import Article, Comment, Reaction
 
@@ -36,6 +37,15 @@ MIDDLE = (
     "Болельщики на трибунах отреагировали сдержанно: кто-то аплодировал, кто-то пошёл за хот-догом.",
 )
 INSIDE_PHOTOS = ("zandvoort-c", "zandvoort-h", "barcelona-a", "zandvoort-a")
+# the real team whose car is on the cover photo: a demo tag, so the feed filters have something
+PHOTO_TEAMS = {
+    "zandvoort-b": "williams",
+    "zandvoort-g": "red_bull",
+    "zandvoort-d": "mercedes",
+    "zandvoort-e": "mclaren",
+    "zandvoort-f": "haas",
+    "barcelona-b": "audi",
+}
 
 
 class Command(BaseCommand):
@@ -126,6 +136,9 @@ class Command(BaseCommand):
                 ]
             }
             article.save(update_fields=["body"])
+            team = Team.objects.filter(api_id=PHOTO_TEAMS.get(story["photo"], "")).first()
+            if team:
+                article.teams.add(team)
             services.publish(article, now - timedelta(hours=3 * i + 1))
         top = Article.objects.filter(is_demo=True).order_by("-published_at").first()
         Comment.objects.create(

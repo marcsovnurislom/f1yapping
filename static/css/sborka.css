@@ -634,6 +634,65 @@
     .story-body blockquote { font-size: 21px; max-width: none; }
   }
 
+  /* ---------- Stage 6: front page, feed, search ---------- */
+  /* "Breaking": the newest headlines run along a black strip */
+  .breaking { display: flex; align-items: stretch; background: var(--ink); color: #fff; overflow: hidden; border-bottom: 4px solid var(--ink); }
+  .breaking-label { flex: none; position: relative; z-index: 1; display: flex; align-items: center; background: var(--red); font: 900 22px/1 var(--cond); text-transform: uppercase; padding: 10px 26px 8px 24px; clip-path: var(--slant); }
+  .breaking-run { display: flex; width: max-content; animation: run 60s linear infinite; }
+  .breaking:hover .breaking-run, .breaking:focus-within .breaking-run { animation-play-state: paused; }
+  .breaking ul { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+  .breaking li { display: flex; align-items: center; white-space: nowrap; padding: 0 22px; font-weight: 700; font-size: 16px; }
+  .breaking li::before { content: ""; width: 9px; height: 14px; margin-right: 22px; background: var(--yellow); transform: skewX(-14deg); }
+  .breaking a:hover { color: var(--yellow); text-decoration: underline; }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* The big clippings: the photo is the card, the headline sits on its shadow */
+  .clip.wide .ph { position: relative; clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%); }
+  .clip.wide .ph img { aspect-ratio: 16 / 9; }
+  .clip .over { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 70px 16px 18px; color: #fff;
+    background: linear-gradient(transparent, rgb(0 0 0 / .55) 35%, rgb(0 0 0 / .9)); padding-bottom: 34px; font: 800 38px/1 var(--cond); text-transform: uppercase; text-wrap: balance; }
+  .clip.wide:hover .over { color: var(--yellow); }
+  .clip.wide .team { margin-top: 12px; }
+  .clip .team time { font-weight: 600; }
+
+  /* Popular this week: a ranked list, so the numbers mean the place */
+  .briefs .popular { list-style: none; margin: 0; padding: 0; columns: 1; }
+  .popular li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 4px solid var(--ink); }
+  .popular .rank { font: 900 64px/.8 var(--cond); color: var(--red); }
+  .popular li:first-child .rank { color: var(--ink); background: var(--yellow); text-align: center; padding-top: 6px; transform: rotate(-3deg); }
+  .teaser { align-self: start; }
+  .briefs .teaser .teaser-kicker { display: inline-block; margin: 12px 0 0; background: var(--ink); color: var(--yellow); font: 900 18px/1 var(--cond); font-style: normal; text-transform: uppercase; padding: 6px 10px 4px; }
+  .briefs .teaser .teaser-title { font: 900 30px/.95 var(--cond); font-style: normal; text-transform: uppercase; margin: 10px 2px 8px; }
+  .briefs .teaser a { font: 800 18px/1 var(--cond); font-style: normal; text-transform: uppercase; border-bottom: 3px solid var(--red); }
+  .bubble cite a { color: inherit; text-decoration: underline; }
+
+  /* Feed filters and "load more" */
+  .feed-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin-top: 22px; }
+  .feed-filter label { display: grid; gap: 6px; font: 900 16px/1 var(--cond); text-transform: uppercase; }
+  .feed-filter select { min-width: 220px; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 0; padding: 9px 10px; font: 600 16px/1.2 var(--sans); }
+  .feed-filter select:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .feed-filter .reset { font-weight: 800; border-bottom: 3px solid var(--red); padding-bottom: 2px; }
+  .feed-more { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: center; align-items: center; margin-top: 48px; }
+  .feed-more .newer { font: 900 20px/1 var(--cond); text-transform: uppercase; border-bottom: 4px solid var(--red); }
+  .feed-more.htmx-request .btn { opacity: .5; }
+  .search-form { display: flex; gap: 12px; margin-top: 22px; max-width: 760px; }
+  .search-form input { flex: 1; font-size: 20px !important; }
+  .pass-stats.two { grid-template-columns: 1fr 1fr; }
+
+  @media (max-width: 600px) {
+    .clip .over { font-size: 28px; padding-top: 50px; }
+    .breaking-label { font-size: 18px; padding-inline: 14px 20px; }
+    .popular li { grid-template-columns: 48px minmax(0, 1fr); }
+    .popular .rank { font-size: 46px; }
+    .feed-filter select { min-width: 0; width: 100%; }
+    .feed-filter label { flex: 1 1 100%; }
+    .search-form { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .breaking-run { width: auto; overflow-x: auto; }
+    .breaking ul[aria-hidden] { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ person.username }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with u=person.username %}Статьи автора {{ u }} на F(1Y)apping{% endblocktranslate %}{% endblock %}
+{% block content %}
+<section class="wrap auth author-top">
+  <div class="auth-copy">
+    <span class="exclusive">{% translate 'Автор' %}</span>
+    <h1 class="headline">{{ person.username }}</h1>
+    <p class="lede">{% blocktranslate with d=person.date_joined|date:"F Y" %}Пишет для F(1Y)apping с {{ d }}.{% endblocktranslate %}</p>
+  </div>
+  <div class="pass-wrap">
+    <div class="lanyard" aria-hidden="true"></div>
+    <div class="pass">
+      <div class="pass-head"><span>F<b>(1Y)</b></span><span>{% translate 'Пресса' %}</span></div>
+      <div class="pass-body">
+        <p class="pass-name">{{ person.username }}</p>
+        <dl class="pass-stats two">
+          <div><dt>{% translate 'Статей' %}</dt><dd>{{ stats.n }}</dd></div>
+          <div><dt>{% translate 'Комментариев к ним' %}</dt><dd>{{ stats.comments }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap news">
+  {% if page.object_list %}
+    <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
+    {% if page.has_other_pages %}
+      <nav class="pager" aria-label="{% translate 'Страницы' %}">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">{% translate 'Новее' %}</a>{% else %}<span></span>{% endif %}
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}">{% translate 'Старее' %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty"><h2>{% translate 'Пока ни строчки' %}</h2><p>{% translate 'Автор ещё разминает пальцы перед первой статьёй.' %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

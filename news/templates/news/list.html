@@ -4,29 +4,41 @@
 {% block content %}
 <section class="wrap page-top">
   <span class="exclusive">{% translate 'Лента' %}</span>
-  <h1 class="headline">{% translate 'Свежие сплетни' %}</h1>
+  <h1 class="headline">{% if team %}{{ team.display_name }}{% elif driver %}{{ driver.full_name }}{% else %}{% translate 'Свежие сплетни' %}{% endif %}</h1>
   <div class="page-tools">
     <nav class="switch" aria-label="{% translate 'Язык статей' %}">
-      <a href="{% url 'news:list' %}" class="sticker"{% if not lang %} aria-current="page"{% endif %}>{% translate 'Все' %}</a>
-      <a href="?lang=ru" class="sticker"{% if lang == "ru" %} aria-current="page"{% endif %}>{% translate 'На русском' %}</a>
-      <a href="?lang=en" class="sticker"{% if lang == "en" %} aria-current="page"{% endif %}>{% translate 'In English' %}</a>
+      <a href="?{{ lang_all }}" class="sticker"{% if not lang %} aria-current="page"{% endif %}>{% translate 'Все языки' %}</a>
+      <a href="?{{ lang_ru }}" class="sticker"{% if lang == "ru" %} aria-current="page"{% endif %}>{% translate 'На русском' %}</a>
+      <a href="?{{ lang_en }}" class="sticker"{% if lang == "en" %} aria-current="page"{% endif %} lang="en">In English</a>
     </nav>
     {% if roles.author %}<a href="{% url 'news:write' %}" class="btn">{% translate 'Написать статью' %}</a>{% endif %}
   </div>
+  {% if teams or drivers %}
+  <form method="get" class="feed-filter" data-autosubmit>
+    {% if lang %}<input type="hidden" name="lang" value="{{ lang }}">{% endif %}
+    <label><span>{% translate 'Команда' %}</span>
+      <select name="team"><option value="">{% translate 'Все команды' %}</option>{% for t in teams %}<option value="{{ t.api_id }}"{% if t.api_id == flt.team %} selected{% endif %}>{{ t.display_name }}</option>{% endfor %}</select></label>
+    <label><span>{% translate 'Пилот' %}</span>
+      <select name="driver"><option value="">{% translate 'Все пилоты' %}</option>{% for d in drivers %}<option value="{{ d.api_id }}"{% if d.api_id == flt.driver %} selected{% endif %}>{{ d.full_name }}</option>{% endfor %}</select></label>
+    <button type="submit" class="sticker">{% translate 'Показать' %}</button>
+    {% if flt.active %}<a href="{% url 'news:list' %}" class="reset">{% translate 'Сбросить фильтры' %}</a>{% endif %}
+  </form>
+  {% endif %}
 </section>
 <section class="wrap news">
   {% if page.object_list %}
-    <div class="news-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
-    {% if page.has_other_pages %}
-      <nav class="pager" aria-label="{% translate 'Страницы' %}">
-        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}{% if lang %}&lang={{ lang }}{% endif %}">{% translate 'Новее' %}</a>{% else %}<span></span>{% endif %}
-        {% if page.has_next %}<a href="?page={{ page.next_page_number }}{% if lang %}&lang={{ lang }}{% endif %}">{% translate 'Старее' %}</a>{% endif %}
-      </nav>
-    {% endif %}
+    <div class="news-grid feed" id="feed-grid">{% for a in page.object_list %}{% include "news/_clip.html" %}{% endfor %}</div>
+    {% include "news/_feed_more.html" %}
   {% else %}
     <div class="empty">
-      <h2>{% translate 'Новостей пока нет' %}</h2>
-      <p>{% translate 'Редакция ещё в пробке на выезде с паркинга. Загляните позже.' %}</p>
+      {% if flt.active %}
+        <h2>{% translate 'По этому фильтру пусто' %}</h2>
+        <p>{% translate 'Про них пока не написали. Это либо очень хорошие новости, либо очень тихий сезон.' %}</p>
+        <a href="{% url 'news:list' %}" class="btn">{% translate 'Все новости' %}</a>
+      {% else %}
+        <h2>{% translate 'Новостей пока нет' %}</h2>
+        <p>{% translate 'Редакция ещё в пробке на выезде с паркинга. Загляните позже.' %}</p>
+      {% endif %}
     </div>
   {% endif %}
 </section>
