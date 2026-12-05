@@ -1,9 +1,14 @@
 from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.utils.translation import gettext_lazy as _
+
+from f1data.selectors import current_season, lanes
+from f1data.standings import f1_standings, f15_standings
 
 from .concepts import CONCEPTS, NAV_VARIANTS, concept_context
 from .forms import StyleguideDemoForm
+from .navigation import link
 from .styleguide import sample_context
 
 STYLEGUIDE_TOC = [
@@ -21,9 +26,48 @@ STYLEGUIDE_TOC = [
 ]
 
 
+SOON_SECTIONS = {
+    "home": _("Главная"),
+    "news": _("Новости"),
+    "f1": _("Таблица F1"),
+    "f15": _("Таблица F1.5"),
+    "schedule": _("Расписание"),
+    "lab": _("Лаборатория F1.X"),
+    "predict": _("Прогнозы"),
+    "search": _("Поиск"),
+    "login": _("Вход"),
+}
+
+
 def home(request: HttpRequest) -> HttpResponse:
-    # News grid and mini-tables arrive in stage 6.
-    return render(request, "core/home.html")
+    """Front page. The standings are real (f1data); the stories are samples until the news stage."""
+    context = {
+        key: value for key, value in concept_context().items() if key not in {"concepts", "event_upcoming"}
+    }
+    context["links"] = {
+        "news": link("news:list", "news"),
+        "f1": link("standings:f1", "f1"),
+        "f15": link("standings:f15", "f15"),
+    }
+    year = current_season()
+    if year:
+        f1, f15 = f1_standings(year), f15_standings(year)
+        context.update(
+            season=year,
+            drivers_top4=lanes(f1.drivers),
+            teams_top4=lanes(f1.teams, teams=True),
+            drivers_f15=lanes(f15.drivers),
+            teams_f15=lanes(f15.teams, teams=True),
+            f15_without=lanes(f1.teams, len(f15.excluded), teams=True) if f15.excluded else [],
+        )
+    return render(request, "core/home.html", context)
+
+
+def soon(request: HttpRequest, section: str) -> HttpResponse:
+    """A section that a later stage builds. The nav links here until the real page exists."""
+    if section not in SOON_SECTIONS:
+        raise Http404
+    return render(request, "core/soon.html", {"section": SOON_SECTIONS[section]})
 
 
 def styleguide(request: HttpRequest) -> HttpResponse:

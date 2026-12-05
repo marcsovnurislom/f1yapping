@@ -4,26 +4,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0d0f">
+  <meta name="theme-color" content="#e2001a">
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate 'Сатирические новости Формулы 1 и чемпионат F1.5' %}{% endblock %}">
   {# The two faces visible above the fold on every page #}
+  <link rel="preload" href="{% static 'fonts/fsec-cyrillic-900.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/onest-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/unbounded-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/sborka.css' %}">
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'js/site.js' %}" defer></script>
-  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+  <script src="{% static 'js/sborka.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="flex min-h-screen flex-col" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-  <a href="#main" class="sr-only z-50 bg-sc px-4 py-2 font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{% translate 'К содержимому' %}</a>
-
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main" class="skip">{% translate 'К содержимому' %}</a>
   {% include "partials/header.html" %}
-  {% block next_event %}{% include "components/next_event.html" with event=next_event %}{% endblock %}
-  {% block ticker %}{% endblock %}
+  {% block next_event %}{% include "partials/next_event.html" with event=next_event %}{% endblock %}
 
-  <main id="main" class="flex-1">
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
 

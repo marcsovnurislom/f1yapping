@@ -18,10 +18,11 @@ def test_root_redirects_to_language_prefix(client):
 @pytest.mark.parametrize(
     ("lang", "expected"),
     [
-        ("ru", "Не связано с Formula 1, FOM или FIA."),
+        ("ru", "Мы не связаны с Formula 1, FOM и FIA."),
         ("en", "Not affiliated with Formula 1, FOM or the FIA."),
     ],
 )
+@pytest.mark.django_db
 def test_home_renders_in_both_languages(client, lang, expected):
     with translation.override(lang):
         url = reverse("core:home")

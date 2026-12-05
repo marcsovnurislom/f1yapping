@@ -36,7 +36,7 @@ from .models import (
     SyncLog,
     Team,
 )
-from .team_colors import default_color
+from .team_colors import default_color, default_short_name
 
 log = logging.getLogger(__name__)
 
@@ -137,9 +137,15 @@ class Writer:
                     "url": data.get("url", ""),
                 },
             )
+            filled = []
             if team.color == Team._meta.get_field("color").default and (color := default_color(api_id)):
                 team.color = color
-                team.save(update_fields=["color"])
+                filled.append("color")
+            if not team.short_name and (short := default_short_name(api_id)):
+                team.short_name = short
+                filled.append("short_name")
+            if filled:
+                team.save(update_fields=filled)
             self.teams[api_id] = team
         return self.teams[api_id]
 

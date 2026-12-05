@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ section }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="soon wrap">
+  <span class="exclusive">{% translate 'В боксах' %}</span>
+  <h1 class="headline">{% blocktranslate with s=section %}{{ s }}: механики ещё крутят гайки{% endblocktranslate %}</h1>
+  <p>{% translate 'Этот раздел появится в одном из следующих этапов. Пока команда клянётся, что он будет быстрее, чем болид прошлого года.' %}</p>
+  <a href="{% url 'core:home' %}" class="btn">{% translate 'На главную' %}</a>
+</article>
+{% endblock %}

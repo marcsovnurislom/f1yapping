@@ -27,3 +27,18 @@ TEAM_COLORS = {
 
 def default_color(api_id: str) -> str | None:
     return TEAM_COLORS.get(api_id)
+
+
+# Short names for tables and chips, also applied once and then left to the admin.
+TEAM_SHORT_NAMES = {
+    "rb": "Racing Bulls",
+    "alpine": "Alpine",
+    "haas": "Haas",
+    "cadillac": "Cadillac",
+    "red_bull": "Red Bull",
+    "aston_martin": "Aston Martin",
+}
+
+
+def default_short_name(api_id: str) -> str:
+    return TEAM_SHORT_NAMES.get(api_id, "")

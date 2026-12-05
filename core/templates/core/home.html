@@ -1,16 +1,134 @@
 {% extends "base.html" %}
 {% load i18n ui %}
-
+{% comment %}Front page in the approved «Сборка» look. Standings: real data (f1data). Stories, radio and sponsors: samples until the news stage replaces them.{% endcomment %}
 {% block content %}
-<section class="mx-auto max-w-7xl px-4 py-16 md:py-24">
-  <p class="kicker mb-5 text-flag">{% translate 'Срочно из паддока' %}</p>
-  <h1 class="max-w-[16ch] font-display text-[clamp(2.25rem,6.5vw,5.25rem)] font-black uppercase leading-[0.92] tracking-[-0.035em]">
-    {% translate 'Сайт заехал на пит-стоп' %}
-  </h1>
-  <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{% translate 'Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся здесь в ближайших этапах.' %}</p>
-  {% if debug %}
-    <a href="{% url 'core:styleguide' %}" class="btn btn-primary mt-10">{% translate 'Открыть стайлгайд' %} {% icon "arrow-right" 16 %}</a>
+  <article class="front wrap">
+    <span class="exclusive">{% translate 'Эксклюзив' %}</span>
+    <h1 class="headline"><a href="{{ links.news }}">{{ top.title }}</a></h1>
+    <div class="front-grid">
+      <figure class="lead-photo">
+        <div class="shock" aria-hidden="true">{% translate 'Шок!' %}</div>
+        <div class="frame"><img src="{{ top.image }}" alt="{% translate 'Разбитый болид поднимают краном на эвакуатор' %}" width="1600" height="1067" fetchpriority="high"></div>
+        <span class="chyron"><b>{% translate 'Скорость' %}</b>{% translate '4 км/ч на крюке крана' %}</span>
+        <figcaption>{% blocktranslate with team=top.team %}Самый быстрый момент гонки для команды «{{ team }}».{% endblocktranslate %}</figcaption>
+      </figure>
+      <div>
+        <p class="standfirst">{{ top.lead }}</p>
+        <p class="byline"><b>{% translate 'Редакция' %}</b>, {% blocktranslate with n=top.comments %}сегодня в 14:02. Комментариев: {{ n }}{% endblocktranslate %}</p>
+        <a href="{{ links.news }}" class="btn">{% translate 'Читать полностью' %}</a>
+
+        <section class="radio" aria-labelledby="radio-title">
+          <h2 id="radio-title"><i aria-hidden="true"></i>{% translate 'Перехвачено по радио' %}</h2>
+          <div class="bubbles" id="bubbles" aria-live="polite">
+            {% for who, text in radio|slice:":2" %}
+              <blockquote class="bubble{% if forloop.counter == 2 %} pit{% endif %}"><cite>{{ who }}</cite>{{ text }}</blockquote>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <section class="wrap news" aria-labelledby="news-title">
+    <div class="sec-head"><h2 id="news-title">{% translate 'Свежие сплетни' %}</h2><a href="{{ links.news }}">{% translate 'Все новости' %}</a></div>
+    <div class="news-grid">
+      {% for s in stories|slice:":6" %}
+        <article class="clip{% if forloop.first or forloop.counter == 6 %} wide{% endif %}" style="--team: {{ s.team_color }}">
+          {% if s.stamp == "almost" %}<span class="almost">{% translate 'Почти правда' %}</span>{% endif %}
+          <div class="ph"><img src="{% if forloop.first or forloop.counter == 6 %}{{ s.image }}{% else %}{{ s.image_small }}{% endif %}" alt="" width="800" height="450" loading="lazy"></div>
+          <span class="team">{{ s.team }}</span>
+          <h3><a href="{{ links.news }}">{{ s.title }}</a></h3>
+          <p>{{ s.lead }}</p>
+          <p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if season %}
+  <section class="tables" aria-labelledby="tables-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="tables-title">{% blocktranslate with y=season %}Гонка за очки {{ y }}{% endblocktranslate %}</h2></div>
+      <div class="champs">
+        <div class="champ" data-champ>
+          <header>
+            <h3>{% translate 'Таблица F1' %}</h3>
+            <div class="tabs" role="tablist" aria-label="{% translate 'Зачёт F1' %}">
+              <button type="button" role="tab" aria-selected="true" aria-controls="f1-d" id="f1-d-tab">{% translate 'Пилоты' %}</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="f1-t" id="f1-t-tab" tabindex="-1">{% translate 'Команды' %}</button>
+            </div>
+          </header>
+          <p class="note">{% translate 'Официальные очки. Те же лица, что и в прошлом году.' %}</p>
+          <div class="lanes" id="f1-d" role="tabpanel" aria-labelledby="f1-d-tab">
+            {% for r in drivers_top4 %}
+              <div class="lane" style="--team: {{ r.team_color }}"><span class="p">{{ r.pos }}</span>
+                <span class="who"><span><b>{{ r.name }}</b> <small>{{ r.team }}</small></span><span><span class="pts">{{ r.points }}</span>{% if not forloop.first %}<span class="gap">{{ r.points|gap:leader_points }}</span>{% endif %}</span></span>
+                <div class="track"><div class="bar" style="--w: {% widthratio r.points leader_points 100 %}%; --d: {% widthratio forloop.counter0 1 90 %}ms"></div></div></div>
+            {% endfor %}
+          </div>
+          <div class="lanes" id="f1-t" role="tabpanel" aria-labelledby="f1-t-tab" hidden>
+            {% for r in teams_top4 %}
+              <div class="lane" style="--team: {{ r.team_color }}"><span class="p">{{ r.pos }}</span>
+                <span class="who"><span><b>{{ r.name }}</b></span><span class="pts">{{ r.points }}</span></span>
+                <div class="track"><div class="bar" style="--w: {% widthratio r.points teams_top4.0.points 100 %}%; --d: {% widthratio forloop.counter0 1 90 %}ms"></div></div></div>
+            {% endfor %}
+          </div>
+          <a href="{{ links.f1 }}" class="more">{% translate 'Вся таблица F1' %}</a>
+        </div>
+
+        <div class="champ f15" data-champ>
+          <header>
+            <h3>{% translate 'Таблица F1.5' %}</h3>
+            <div class="tabs" role="tablist" aria-label="{% translate 'Зачёт F1.5' %}">
+              <button type="button" role="tab" aria-selected="true" aria-controls="f15-d" id="f15-d-tab">{% translate 'Пилоты' %}</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="f15-t" id="f15-t-tab" tabindex="-1">{% translate 'Команды' %}</button>
+            </div>
+          </header>
+          <p class="note">{% translate 'Без' %} {% for t in f15_without %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. {% translate 'Здесь ещё случаются сюрпризы.' %}</p>
+          <div class="lanes" id="f15-d" role="tabpanel" aria-labelledby="f15-d-tab">
+            {% for r in drivers_f15 %}
+              <div class="lane" style="--team: {{ r.team_color }}"><span class="p">{{ r.pos }}</span>
+                <span class="who"><span><b>{{ r.name }}</b> <small>{{ r.team }}</small></span><span><span class="pts">{{ r.points }}</span>{% if not forloop.first %}<span class="gap">{{ r.points|gap:drivers_f15.0.points }}</span>{% endif %}</span></span>
+                <div class="track"><div class="bar" style="--w: {% widthratio r.points drivers_f15.0.points 100 %}%; --d: {% widthratio forloop.counter0 1 90 %}ms"></div></div></div>
+            {% endfor %}
+          </div>
+          <div class="lanes" id="f15-t" role="tabpanel" aria-labelledby="f15-t-tab" hidden>
+            {% for r in teams_f15 %}
+              <div class="lane" style="--team: {{ r.team_color }}"><span class="p">{{ r.pos }}</span>
+                <span class="who"><span><b>{{ r.name }}</b></span><span class="pts">{{ r.points }}</span></span>
+                <div class="track"><div class="bar" style="--w: {% widthratio r.points teams_f15.0.points 100 %}%; --d: {% widthratio forloop.counter0 1 90 %}ms"></div></div></div>
+            {% endfor %}
+          </div>
+          <a href="{{ links.f15 }}" class="more">{% translate 'Вся таблица F1.5' %}</a>
+        </div>
+      </div>
+    </div>
+  </section>
   {% endif %}
-</section>
-<div class="mx-auto max-w-7xl px-4"><hr class="kerb kerb-thin"></div>
+
+  <section class="decals" aria-labelledby="decals-title">
+    <div class="wrap">
+      <h2 id="decals-title">{% translate 'Спонсоры, которых у нас нет' %}</h2>
+      {% for s in sponsors %}<span class="decal {% cycle 'r' '' 'b' 'k' '' 'r' %}" style="--r: {% cycle '-3deg' '2deg' '-1deg' '3deg' '-2deg' '1.5deg' %}">{{ s }}</span>{% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap briefs" aria-labelledby="briefs-title">
+    <figure class="cut">
+      <img src="{{ halftone_medical }}" alt="{% translate 'Медицинская машина на мокрой трассе, растровая печать' %}" width="800" height="676" loading="lazy">
+      <p>{% translate 'Машина, которая обгоняет чаще пилотов.' %}</p>
+    </figure>
+    <div>
+      <h2 id="briefs-title">{% translate 'Коротко' %}</h2>
+      <ol>
+        {% for s in stories|slice:"6:" %}
+          <li><h3><a href="{{ links.news }}">{{ s.title }}</a></h3><p>{{ s.lead }}</p><p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p></li>
+        {% endfor %}
+        {% for s in briefs %}
+          <li><h3><a href="{{ links.news }}">{{ s.title }}</a></h3><p>{{ s.lead }}</p><p class="c">{% blocktranslate with n=s.comments %}Комментариев: {{ n }}{% endblocktranslate %}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+{{ radio|json_script:"radio-data" }}
 {% endblock %}

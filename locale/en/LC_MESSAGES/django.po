@@ -3,18 +3,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:04+0500\n"
+"POT-Creation-Date: 2026-12-05 15:44+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\config\settings\base.py:89
+#: .\config\settings\base.py:90
 msgid "Русский"
 msgstr "Russian"
 
-#: .\config\settings\base.py:89
+#: .\config\settings\base.py:90
 msgid "English"
 msgstr "English"
 
@@ -46,63 +46,525 @@ msgstr "Show on the home page"
 msgid "Недоступное поле"
 msgstr "Unavailable field"
 
-#: .\core\navigation.py:20
+#: .\core\navigation.py:21 .\core\views.py:30
 msgid "Главная"
 msgstr "Home"
 
-#: .\core\navigation.py:21
+#: .\core\navigation.py:22 .\core\views.py:31
 msgid "Новости"
 msgstr "News"
 
-#: .\core\navigation.py:22
+#: .\core\navigation.py:23 .\core\templates\core\home.html:56
+#: .\core\views.py:32
 msgid "Таблица F1"
 msgstr "F1 standings"
 
-#: .\core\navigation.py:23
+#: .\core\navigation.py:24 .\core\templates\core\home.html:82
+#: .\core\views.py:33
 msgid "Таблица F1.5"
 msgstr "F1.5 standings"
 
-#: .\core\navigation.py:24 .\templates\components\next_event.html:32
+#: .\core\navigation.py:25 .\core\views.py:34
+#: .\templates\components\next_event.html:32
 msgid "Расписание"
 msgstr "Schedule"
 
-#: .\core\navigation.py:25
+#: .\core\navigation.py:26 .\core\views.py:35
 msgid "Лаборатория F1.X"
 msgstr "F1.X Lab"
 
-#: .\core\navigation.py:26
+#: .\core\navigation.py:27 .\core\views.py:36
 msgid "Прогнозы"
 msgstr "Predictions"
 
 #: .\core\templates\core\_language_switch.html:2
+#: .\templates\partials\lang.html:2
 msgid "Язык сайта"
 msgstr "Site language"
 
-#: .\core\templates\core\home.html:6
-msgid "Срочно из паддока"
-msgstr "Breaking from the paddock"
+#: .\core\templates\core\home.html:7
+msgid "Эксклюзив"
+msgstr "Exclusive"
 
-#: .\core\templates\core\home.html:8
-msgid "Сайт заехал на пит-стоп"
-msgstr "The site has pitted"
-
-#: .\core\templates\core\home.html:10
-msgid ""
-"Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся "
-"здесь в ближайших этапах."
-msgstr ""
-"Mechanics are changing tyres and repainting the cars. News, F1 and F1.5 "
-"standings arrive here in the next stages."
+#: .\core\templates\core\home.html:11
+msgid "Шок!"
+msgstr "Shock!"
 
 #: .\core\templates\core\home.html:12
-msgid "Открыть стайлгайд"
-msgstr "Open the styleguide"
+msgid "Разбитый болид поднимают краном на эвакуатор"
+msgstr "A wrecked car is lifted onto a recovery truck by crane"
 
-#: .\templates\base.html:9
+#: .\core\templates\core\home.html:13
+msgid "Скорость"
+msgstr "Speed"
+
+#: .\core\templates\core\home.html:13
+msgid "4 км/ч на крюке крана"
+msgstr "4 km/h on a crane hook"
+
+#: .\core\templates\core\home.html:14
+#, python-format
+msgid "Самый быстрый момент гонки для команды «%(team)s»."
+msgstr "The fastest moment of the race for “%(team)s”."
+
+#: .\core\templates\core\home.html:18
+msgid "Редакция"
+msgstr "Editorial desk"
+
+#: .\core\templates\core\home.html:18
+#, python-format
+msgid "сегодня в 14:02. Комментариев: %(n)s"
+msgstr "today at 14:02. Comments: %(n)s"
+
+#: .\core\templates\core\home.html:19
+msgid "Читать полностью"
+msgstr "Read the full story"
+
+#: .\core\templates\core\home.html:22
+msgid "Перехвачено по радио"
+msgstr "Caught on team radio"
+
+#: .\core\templates\core\home.html:34
+msgid "Свежие сплетни"
+msgstr "Fresh gossip"
+
+#: .\core\templates\core\home.html:34
+msgid "Все новости"
+msgstr "All news"
+
+#: .\core\templates\core\home.html:38 .\templates\components\stamp.html:2
+msgid "Почти правда"
+msgstr "Almost true"
+
+#: .\core\templates\core\home.html:43 .\core\templates\core\home.html:126
+#: .\core\templates\core\home.html:129
+#, python-format
+msgid "Комментариев: %(n)s"
+msgstr "Comments: %(n)s"
+
+#: .\core\templates\core\home.html:52
+#, python-format
+msgid "Гонка за очки %(y)s"
+msgstr "The points race %(y)s"
+
+#: .\core\templates\core\home.html:57
+msgid "Зачёт F1"
+msgstr "F1 standings"
+
+#: .\core\templates\core\home.html:58 .\core\templates\core\home.html:84
+msgid "Пилоты"
+msgstr "Drivers"
+
+#: .\core\templates\core\home.html:59 .\core\templates\core\home.html:85
+msgid "Команды"
+msgstr "Teams"
+
+#: .\core\templates\core\home.html:62
+msgid "Официальные очки. Те же лица, что и в прошлом году."
+msgstr "Official points. Same faces as last year."
+
+#: .\core\templates\core\home.html:77
+msgid "Вся таблица F1"
+msgstr "Full F1 standings"
+
+#: .\core\templates\core\home.html:83
+msgid "Зачёт F1.5"
+msgstr "F1.5 standings"
+
+#: .\core\templates\core\home.html:88
+msgid "Без"
+msgstr "Without"
+
+#: .\core\templates\core\home.html:88
+msgid "Здесь ещё случаются сюрпризы."
+msgstr "Surprises still happen here."
+
+#: .\core\templates\core\home.html:103
+msgid "Вся таблица F1.5"
+msgstr "Full F1.5 standings"
+
+#: .\core\templates\core\home.html:112
+msgid "Спонсоры, которых у нас нет"
+msgstr "Sponsors we don’t have"
+
+#: .\core\templates\core\home.html:119
+msgid "Медицинская машина на мокрой трассе, растровая печать"
+msgstr "Medical car on a wet track, halftone print"
+
+#: .\core\templates\core\home.html:120
+msgid "Машина, которая обгоняет чаще пилотов."
+msgstr "The car that overtakes more often than the drivers."
+
+#: .\core\templates\core\home.html:123
+msgid "Коротко"
+msgstr "In brief"
+
+#: .\core\templates\core\soon.html:6
+msgid "В боксах"
+msgstr "In the garage"
+
+#: .\core\templates\core\soon.html:7
+#, python-format
+msgid "%(s)s: механики ещё крутят гайки"
+msgstr "%(s)s: the mechanics are still tightening the wheel nuts"
+
+#: .\core\templates\core\soon.html:8
+msgid ""
+"Этот раздел появится в одном из следующих этапов. Пока команда клянётся, что"
+" он будет быстрее, чем болид прошлого года."
+msgstr ""
+"This section arrives in one of the next stages. The team swears it will be "
+"faster than last year’s car."
+
+#: .\core\templates\core\soon.html:9
+msgid "На главную"
+msgstr "Back to the front page"
+
+#: .\core\views.py:37 .\templates\partials\header.html:15
+msgid "Поиск"
+msgstr "Search"
+
+#: .\core\views.py:38
+msgid "Вход"
+msgstr "Log in"
+
+#: .\f1data\admin.py:33 .\f1data\models.py:62
+msgid "цвет"
+msgstr "colour"
+
+#: .\f1data\apps.py:8
+msgid "Данные F1"
+msgstr "F1 data"
+
+#: .\f1data\models.py:12
+msgid "Цвет в формате #RRGGBB"
+msgstr "Colour as #RRGGBB"
+
+#: .\f1data\models.py:18 .\f1data\models.py:58 .\f1data\models.py:104
+#: .\f1data\models.py:127
+msgid "название"
+msgstr "name"
+
+#: .\f1data\models.py:19
+msgid "действует с сезона"
+msgstr "valid from season"
+
+#: .\f1data\models.py:20
+msgid "очки за гонку"
+msgstr "race points"
+
+#: .\f1data\models.py:20
+msgid "Список очков за 1-е, 2-е, … место"
+msgstr "Points for 1st, 2nd, … place"
+
+#: .\f1data\models.py:21
+msgid "очки за спринт"
+msgstr "sprint points"
+
+#: .\f1data\models.py:25 .\f1data\models.py:43
+msgid "система очков"
+msgstr "points system"
+
+#: .\f1data\models.py:26
+msgid "системы очков"
+msgstr "points systems"
+
+#: .\f1data\models.py:41 .\f1data\models.py:49 .\f1data\models.py:124
+#: .\f1data\models.py:287
+msgid "сезон"
+msgstr "season"
+
+#: .\f1data\models.py:45
+msgid "этапов в календаре"
+msgstr "rounds in the calendar"
+
+#: .\f1data\models.py:50
+msgid "сезоны"
+msgstr "seasons"
+
+#: .\f1data\models.py:60
+msgid "короткое название"
+msgstr "short name"
+
+#: .\f1data\models.py:60
+msgid "Для таблиц и чипов"
+msgstr "For tables and chips"
+
+#: .\f1data\models.py:63 .\f1data\models.py:106
+msgid "страна"
+msgstr "country"
+
+#: .\f1data\models.py:68 .\f1data\models.py:188 .\f1data\models.py:221
+#: .\f1data\models.py:262
+msgid "команда"
+msgstr "team"
+
+#: .\f1data\models.py:69
+msgid "команды"
+msgstr "teams"
+
+#: .\f1data\models.py:81
+msgid "код"
+msgstr "code"
+
+#: .\f1data\models.py:82
+msgid "номер"
+msgstr "number"
+
+#: .\f1data\models.py:83
+msgid "имя"
+msgstr "first name"
+
+#: .\f1data\models.py:84
+msgid "фамилия"
+msgstr "last name"
+
+#: .\f1data\models.py:85
+msgid "дата рождения"
+msgstr "date of birth"
+
+#: .\f1data\models.py:86
+msgid "национальность"
+msgstr "nationality"
+
+#: .\f1data\models.py:91 .\f1data\models.py:185 .\f1data\models.py:220
+#: .\f1data\models.py:241
+msgid "пилот"
+msgstr "driver"
+
+#: .\f1data\models.py:92
+msgid "пилоты"
+msgstr "drivers"
+
+#: .\f1data\models.py:105
+msgid "город"
+msgstr "city"
+
+#: .\f1data\models.py:113 .\f1data\models.py:129
+msgid "трасса"
+msgstr "circuit"
+
+#: .\f1data\models.py:114
+msgid "трассы"
+msgstr "circuits"
+
+#: .\f1data\models.py:126 .\f1data\models.py:138 .\f1data\models.py:155
+#: .\f1data\models.py:182 .\f1data\models.py:218
+msgid "этап"
+msgstr "round"
+
+#: .\f1data\models.py:131
+msgid "старт гонки (UTC)"
+msgstr "race start (UTC)"
+
+#: .\f1data\models.py:132 .\f1data\models.py:158
+msgid "время известно"
+msgstr "time known"
+
+#: .\f1data\models.py:139
+msgid "этапы"
+msgstr "rounds"
+
+#: .\f1data\models.py:147
+msgid "Практика 1"
+msgstr "Practice 1"
+
+#: .\f1data\models.py:148
+msgid "Практика 2"
+msgstr "Practice 2"
+
+#: .\f1data\models.py:149
+msgid "Практика 3"
+msgstr "Practice 3"
+
+#: .\f1data\models.py:150
+msgid "Квалификация спринта"
+msgstr "Sprint qualifying"
+
+#: .\f1data\models.py:151 .\f1data\models.py:180
+msgid "Спринт"
+msgstr "Sprint"
+
+#: .\f1data\models.py:152
+msgid "Квалификация"
+msgstr "Qualifying"
+
+#: .\f1data\models.py:153 .\f1data\models.py:179
+msgid "Гонка"
+msgstr "Race"
+
+#: .\f1data\models.py:156 .\f1data\models.py:163
+msgid "сессия"
+msgstr "session"
+
+#: .\f1data\models.py:157
+msgid "начало (UTC)"
+msgstr "start (UTC)"
+
+#: .\f1data\models.py:164
+msgid "сессии"
+msgstr "sessions"
+
+#: .\f1data\models.py:183
+msgid "тип"
+msgstr "type"
+
+#: .\f1data\models.py:190
+msgid "номер машины"
+msgstr "car number"
+
+#: .\f1data\models.py:191
+msgid "старт"
+msgstr "grid"
+
+#: .\f1data\models.py:192 .\f1data\models.py:222 .\f1data\models.py:245
+#: .\f1data\models.py:263
+msgid "место"
+msgstr "position"
+
+#: .\f1data\models.py:193 .\f1data\models.py:246 .\f1data\models.py:264
+msgid "место (текст)"
+msgstr "position (text)"
+
+#: .\f1data\models.py:194 .\f1data\models.py:290
+msgid "статус"
+msgstr "status"
+
+#: .\f1data\models.py:195 .\f1data\models.py:247 .\f1data\models.py:265
+msgid "очки"
+msgstr "points"
+
+#: .\f1data\models.py:196
+msgid "круги"
+msgstr "laps"
+
+#: .\f1data\models.py:197
+msgid "время"
+msgstr "time"
+
+#: .\f1data\models.py:205
+msgid "результат"
+msgstr "result"
+
+#: .\f1data\models.py:206
+msgid "результаты"
+msgstr "results"
+
+#: .\f1data\models.py:230
+msgid "результат квалификации"
+msgstr "qualifying result"
+
+#: .\f1data\models.py:231
+msgid "результаты квалификации"
+msgstr "qualifying results"
+
+#: .\f1data\models.py:243
+msgid "команда (последняя)"
+msgstr "team (latest)"
+
+#: .\f1data\models.py:248 .\f1data\models.py:266
+msgid "победы"
+msgstr "wins"
+
+#: .\f1data\models.py:253
+msgid "официальная таблица пилотов"
+msgstr "official drivers’ standings"
+
+#: .\f1data\models.py:254
+msgid "официальные таблицы пилотов"
+msgstr "official drivers’ standings"
+
+#: .\f1data\models.py:271 .\f1data\models.py:272
+msgid "официальный кубок конструкторов"
+msgstr "official constructors’ standings"
+
+#: .\f1data\models.py:280
+msgid "идёт"
+msgstr "running"
+
+#: .\f1data\models.py:281
+msgid "успех"
+msgstr "success"
+
+#: .\f1data\models.py:282
+msgid "с ошибками"
+msgstr "with errors"
+
+#: .\f1data\models.py:283
+msgid "провал"
+msgstr "failed"
+
+#: .\f1data\models.py:285
+msgid "начало"
+msgstr "started"
+
+#: .\f1data\models.py:286
+msgid "конец"
+msgstr "finished"
+
+#: .\f1data\models.py:288
+msgid "источник"
+msgstr "source"
+
+#: .\f1data\models.py:289 .\f1data\models.py:313
+msgid "режим"
+msgstr "mode"
+
+#: .\f1data\models.py:291
+msgid "запросов к API"
+msgstr "API requests"
+
+#: .\f1data\models.py:292
+msgid "обновлённые этапы"
+msgstr "rounds updated"
+
+#: .\f1data\models.py:293
+msgid "создано / обновлено"
+msgstr "created / updated"
+
+#: .\f1data\models.py:294
+msgid "ошибки"
+msgstr "errors"
+
+#: .\f1data\models.py:299
+msgid "запуск синхронизации"
+msgstr "sync run"
+
+#: .\f1data\models.py:300
+msgid "журнал синхронизации"
+msgstr "sync log"
+
+#: .\f1data\models.py:310
+msgid "Авто: топ-4 Кубка конструкторов"
+msgstr "Auto: top 4 of the Constructors’ standings"
+
+#: .\f1data\models.py:311
+msgid "Вручную"
+msgstr "Manual"
+
+#: .\f1data\models.py:318
+msgid "исключённые команды"
+msgstr "excluded teams"
+
+#: .\f1data\models.py:319
+msgid ""
+"Используется только в ручном режиме. Нужен при равенстве очков на границе "
+"4/5."
+msgstr "Manual mode only. Needed when 4th and 5th are tied on points."
+
+#: .\f1data\models.py:323 .\f1data\models.py:324
+msgid "настройки F1.5"
+msgstr "F1.5 settings"
+
+#: .\f1data\models.py:327
+msgid "Настройки F1.5"
+msgstr "F1.5 settings"
+
+#: .\templates\base.html:9 .\templates\base_legacy.html:9
 msgid "Сатирические новости Формулы 1 и чемпионат F1.5"
 msgstr "Satirical Formula 1 news and the F1.5 championship"
 
-#: .\templates\base.html:20
+#: .\templates\base.html:21 .\templates\base_legacy.html:20
 msgid "К содержимому"
 msgstr "Skip to content"
 
@@ -134,6 +596,7 @@ msgid "Комментарии:"
 msgstr "Comments:"
 
 #: .\templates\components\next_event.html:10
+#: .\templates\partials\next_event.html:6
 msgid "Межсезонье"
 msgstr "Off-season"
 
@@ -144,6 +607,7 @@ msgstr ""
 "Next season's calendar isn't out yet. The drivers are resting. We are not."
 
 #: .\templates\components\next_event.html:18
+#: .\templates\partials\next_event.html:12
 msgid "Идёт"
 msgstr "Live"
 
@@ -156,10 +620,12 @@ msgid "дн"
 msgstr "d"
 
 #: .\templates\components\next_event.html:24
+#: .\templates\partials\next_event.html:18
 msgid "ч"
 msgstr "h"
 
 #: .\templates\components\next_event.html:26
+#: .\templates\partials\next_event.html:18
 msgid "мин"
 msgstr "min"
 
@@ -172,10 +638,7 @@ msgid "Смотреть всё"
 msgstr "View all"
 
 #: .\templates\components\stamp.html:2
-msgid "Почти правда"
-msgstr "Almost true"
-
-#: .\templates\components\stamp.html:2 .\templates\partials\footer.html:24
+#: .\templates\partials\legacy_footer.html:24
 msgid "Сатира"
 msgstr "Satire"
 
@@ -187,7 +650,44 @@ msgstr "Breaking"
 msgid "Последние заголовки"
 msgstr "Latest headlines"
 
-#: .\templates\partials\footer.html:7
+#: .\templates\partials\footer.html:5
+msgid "Это сатира. Мы не связаны с Formula 1, FOM и FIA."
+msgstr "This is satire. Not affiliated with Formula 1, FOM or the FIA."
+
+#: .\templates\partials\header.html:4 .\templates\partials\logo.html:1
+msgid "на главную"
+msgstr "home"
+
+#: .\templates\partials\header.html:5
+msgid "Цена"
+msgstr "Price"
+
+#: .\templates\partials\header.html:5
+msgid "1 пит-стоп"
+msgstr "1 pit stop"
+
+#: .\templates\partials\header.html:9 .\templates\partials\header.html:23
+#: .\templates\partials\legacy_footer.html:9
+#: .\templates\partials\legacy_footer.html:10
+msgid "Разделы"
+msgstr "Sections"
+
+#: .\templates\partials\header.html:16 .\templates\partials\header.html:24
+#: .\templates\partials\legacy_header.html:31
+#: .\templates\partials\legacy_header.html:72
+msgid "Войти"
+msgstr "Log in"
+
+#: .\templates\partials\header.html:18 .\templates\partials\header.html:21
+#: .\templates\partials\legacy_header.html:45
+msgid "Меню"
+msgstr "Menu"
+
+#: .\templates\partials\header.html:22
+msgid "Закрыть"
+msgstr "Close"
+
+#: .\templates\partials\legacy_footer.html:7
 msgid ""
 "Новости Формулы 1, которые могли бы быть правдой. И чемпионат F1.5 — для "
 "тех, кто не на подиуме."
@@ -195,58 +695,87 @@ msgstr ""
 "Formula 1 news that could be true. And the F1.5 championship, for everyone "
 "off the podium."
 
-#: .\templates\partials\footer.html:9 .\templates\partials\footer.html:10
-msgid "Разделы"
-msgstr "Sections"
-
-#: .\templates\partials\footer.html:18
+#: .\templates\partials\legacy_footer.html:18
 msgid "Данные"
 msgstr "Data"
 
-#: .\templates\partials\footer.html:19
+#: .\templates\partials\legacy_footer.html:19
 msgid "Результаты и календарь — открытый API"
 msgstr "Results and calendar: the open"
 
-#: .\templates\partials\footer.html:19
+#: .\templates\partials\legacy_footer.html:19
 msgid "Таблица F1.5 пересчитывается нами после каждой гонки."
 msgstr "We recalculate the F1.5 table after every race."
 
-#: .\templates\partials\footer.html:24
+#: .\templates\partials\legacy_footer.html:24
 msgid "Не связано с Formula 1, FOM или FIA."
 msgstr "Not affiliated with Formula 1, FOM or the FIA."
 
-#: .\templates\partials\header.html:7 .\templates\partials\header.html:50
+#: .\templates\partials\legacy_header.html:7
+#: .\templates\partials\legacy_header.html:50
 msgid "Основная навигация"
 msgstr "Main navigation"
 
-#: .\templates\partials\header.html:18
+#: .\templates\partials\legacy_header.html:18
 msgid "Скоро"
 msgstr "Coming soon"
 
-#: .\templates\partials\header.html:31 .\templates\partials\header.html:72
-msgid "Войти"
-msgstr "Log in"
-
-#: .\templates\partials\header.html:32 .\templates\partials\header.html:73
+#: .\templates\partials\legacy_header.html:32
+#: .\templates\partials\legacy_header.html:73
 msgid "Регистрация"
 msgstr "Sign up"
 
-#: .\templates\partials\header.html:37
+#: .\templates\partials\legacy_header.html:37
 msgid "Открыть меню"
 msgstr "Open menu"
 
-#: .\templates\partials\header.html:45
-msgid "Меню"
-msgstr "Menu"
-
-#: .\templates\partials\header.html:48
+#: .\templates\partials\legacy_header.html:48
 msgid "Закрыть меню"
 msgstr "Close menu"
 
-#: .\templates\partials\header.html:62
+#: .\templates\partials\legacy_header.html:62
 msgid "скоро"
 msgstr "soon"
 
-#: .\templates\partials\logo.html:1
-msgid "на главную"
-msgstr "home"
+#: .\templates\partials\next_event.html:7
+msgid "Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, мы нет."
+msgstr ""
+"Next season’s calendar is not out yet. The drivers are resting, we are not."
+
+#: .\templates\partials\next_event.html:9
+#, python-format
+msgid "Этап %(n)s"
+msgstr "Round %(n)s"
+
+#: .\templates\partials\next_event.html:14
+msgid "Гонка финишировала. Результаты появятся после проверки стюардов."
+msgstr "The race has finished. Results appear once the stewards are done."
+
+#: .\templates\partials\next_event.html:16
+#, python-format
+msgid "%(s)s через"
+msgstr "%(s)s in"
+
+#: .\templates\partials\next_event.html:18
+msgid "д"
+msgstr "d"
+
+#: .\templates\partials\next_event.html:18
+msgid "с"
+msgstr "s"
+
+#~ msgid "Срочно из паддока"
+#~ msgstr "Breaking from the paddock"
+
+#~ msgid "Сайт заехал на пит-стоп"
+#~ msgstr "The site has pitted"
+
+#~ msgid ""
+#~ "Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся "
+#~ "здесь в ближайших этапах."
+#~ msgstr ""
+#~ "Mechanics are changing tyres and repainting the cars. News, F1 and F1.5 "
+#~ "standings arrive here in the next stages."
+
+#~ msgid "Открыть стайлгайд"
+#~ msgstr "Open the styleguide"

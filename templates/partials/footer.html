@@ -1,28 +1,8 @@
 {% load i18n %}
-<footer class="mt-20 bg-asphalt">
-  <div class="checker" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-    <div>
-      {% include "partials/logo.html" %}
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">{% translate 'Новости Формулы 1, которые могли бы быть правдой. И чемпионат F1.5 — для тех, кто не на подиуме.' %}</p>
-    </div>
-    <nav aria-label="{% translate 'Разделы' %}">
-      <p class="kicker mb-4 text-muted">{% translate 'Разделы' %}</p>
-      <ul class="space-y-2 text-sm">
-        {% for item in main_nav %}
-          <li>{% if item.url %}<a href="{{ item.url }}" class="hover:text-flag">{{ item.label }}</a>{% else %}<span class="text-[#55555f]">{{ item.label }}</span>{% endif %}</li>
-        {% endfor %}
-      </ul>
-    </nav>
-    <div>
-      <p class="kicker mb-4 text-muted">{% translate 'Данные' %}</p>
-      <p class="text-sm leading-relaxed text-muted">{% translate 'Результаты и календарь — открытый API' %} <a class="text-chalk underline underline-offset-2 hover:text-flag" href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica F1</a>. {% translate 'Таблица F1.5 пересчитывается нами после каждой гонки.' %}</p>
-    </div>
-  </div>
-  <div class="border-t border-line">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-muted">
-      <p><span class="stamp mr-3 align-middle [transform:none]">{% translate 'Сатира' %}</span>{% translate 'Не связано с Formula 1, FOM или FIA.' %}</p>
-      <p class="num">© {% now "Y" %} F(1Y)apping</p>
-    </div>
+<footer class="foot">
+  <div class="wrap">
+    <strong>F(1Y)apping</strong>
+    <span>{% translate 'Это сатира. Мы не связаны с Formula 1, FOM и FIA.' %}</span>
+    {% block credits %}{% if photo_credits %}<span>{{ photo_credits }}</span>{% endif %}{% endblock %}
   </div>
 </footer>

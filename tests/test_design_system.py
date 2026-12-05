@@ -84,20 +84,32 @@ def test_concepts_do_not_exist_in_production(client):
 # ---------- layout ----------
 
 
-def test_header_marks_home_active_and_future_sections_disabled(client):
+@pytest.mark.django_db
+def test_header_marks_home_active_and_future_sections_lead_to_soon_pages(client):
     html = client.get(reverse("core:home")).content.decode()
-    assert 'aria-current="page"' in html
-    # News, tables, schedule, lab, predictions do not exist yet → rendered as disabled items
-    assert html.count('aria-disabled="true"') >= 6
-    assert "mobile-menu" in html
+    assert html.count('aria-current="page"') == 2  # the sticker and the phone-menu link
+    assert html.count("/ru/soon/") >= 12  # 6 future sections, twice (strip + phone menu)
+    assert 'aria-disabled="true"' not in html  # no greyed-out stickers
+    assert 'id="menu"' in html and "nav-c" in html
 
 
-def test_nav_lights_up_only_existing_urls():
+def test_nav_links_future_sections_to_soon_pages():
+    translation.activate("ru")
     items = build_nav("core:home")
     by_label = {str(i["label"]): i for i in items}
-    assert by_label["Главная"]["url"] and by_label["Главная"]["active"]
-    assert by_label["Новости"]["url"] is None
+    assert by_label["Главная"]["url"] == "/ru/" and by_label["Главная"]["active"]
+    assert by_label["Новости"]["url"] == "/ru/soon/news/" and by_label["Новости"]["soon"]
     assert by_label["Таблица F1.5"]["f15"] is True
+    soon_nav = {str(i["label"]): i["active"] for i in build_nav("core:soon", "f15")}
+    assert soon_nav["Таблица F1.5"] and not soon_nav["Главная"]
+
+
+@pytest.mark.django_db
+def test_soon_pages(client):
+    response = client.get("/ru/soon/lab/")
+    assert response.status_code == 200
+    assert "Лаборатория F1.X: механики ещё крутят гайки" in response.content.decode()
+    assert client.get("/ru/soon/nothing/").status_code == 404
 
 
 def test_nav_is_translated():
@@ -106,12 +118,13 @@ def test_nav_is_translated():
     assert labels[:2] == ["Home", "News"]
 
 
+@pytest.mark.django_db
 def test_fonts_are_self_hosted_and_preloaded(client):
     html = client.get(reverse("core:home")).content.decode()
-    assert 'rel="preload"' in html and "onest-cyrillic.woff2" in html
+    assert 'rel="preload"' in html and "onest-cyrillic.woff2" in html and "fsec-cyrillic-900.woff2" in html
     assert "fonts.googleapis" not in html
-    for font in ("unbounded", "onest", "source-serif-4", "jetbrains-mono"):
-        assert (ROOT / "static" / "fonts" / f"{font}-cyrillic.woff2").exists(), font
+    for font in ("fsec-cyrillic-900", "unbounded-cyrillic", "onest-cyrillic", "source-serif-4-cyrillic"):
+        assert (ROOT / "static" / "fonts" / f"{font}.woff2").exists(), font
 
 
 # ---------- components ----------

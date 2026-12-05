@@ -1,0 +1,24 @@
+{% load i18n %}{# The yellow strip under the nav: next session of the current race weekend, from f1data. #}
+{% if event %}
+<div class="bug">
+  <div class="wrap">
+    {% if event.state == "offseason" %}
+      <span class="round">{% translate 'Межсезонье' %}</span>
+      <span class="offseason">{% translate 'Календарь следующего сезона ещё не объявлен. Пилоты отдыхают, мы нет.' %}</span>
+    {% else %}
+      <span class="round">{% blocktranslate with n=event.round %}Этап {{ n }}{% endblocktranslate %}</span>
+      <span class="gp">{{ event.name }}</span>
+      {% if event.state == "live" %}
+        <span class="live"><i aria-hidden="true"></i>{% translate 'Идёт' %}: {{ event.session }}</span>
+      {% elif event.state == "finished" %}
+        <span class="what">{% translate 'Гонка финишировала. Результаты появятся после проверки стюардов.' %}</span>
+      {% else %}
+        <span class="what">{% blocktranslate with s=event.session %}{{ s }} через{% endblocktranslate %}</span>
+        <span class="clock" data-countdown="{{ event.session_start|date:'c' }}" role="timer">
+          <span><b data-cd="d">--</b><i>{% translate 'д' %}</i></span><span><b data-cd="h">--</b><i>{% translate 'ч' %}</i></span><span><b data-cd="m">--</b><i>{% translate 'мин' %}</i></span><span><b data-cd="s">--</b><i>{% translate 'с' %}</i></span>
+        </span>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endif %}
