@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:52+0500\n"
+"POT-Creation-Date: 2026-12-05 18:12+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -253,12 +253,15 @@ msgstr "F1.5 standings"
 #: .\schedule\templates\schedule\_switch.html:1
 #: .\schedule\templates\schedule\index.html:3
 #: .\schedule\templates\schedule\index.html:8
-#: .\standings\templates\standings\_board.html:48
+#: .\standings\templates\standings\_board.html:52
+#: .\standings\templates\standings\lab.html:25
 #: .\templates\components\next_event.html:32
 msgid "Расписание"
 msgstr "Schedule"
 
 #: .\core\navigation.py:26 .\core\views.py:35
+#: .\standings\templates\standings\lab.html:3
+#: .\standings\templates\standings\lab.html:21 .\standings\views.py:253
 msgid "Лаборатория F1.X"
 msgstr "F1.X Lab"
 
@@ -347,13 +350,13 @@ msgid "Зачёт F1"
 msgstr "F1 standings"
 
 #: .\core\templates\core\home.html:72 .\core\templates\core\home.html:98
-#: .\news\forms.py:61 .\standings\templates\standings\team.html:22
-#: .\standings\views.py:12
+#: .\news\forms.py:61 .\standings\templates\standings\_dynamics.html:12
+#: .\standings\templates\standings\team.html:22 .\standings\views.py:20
 msgid "Пилоты"
 msgstr "Drivers"
 
 #: .\core\templates\core\home.html:73 .\core\templates\core\home.html:99
-#: .\news\forms.py:62
+#: .\news\forms.py:62 .\standings\templates\standings\_dynamics.html:13
 msgid "Команды"
 msgstr "Teams"
 
@@ -451,6 +454,46 @@ msgstr "colour"
 #: .\f1data\apps.py:8
 msgid "Данные F1"
 msgstr "F1 data"
+
+#: .\f1data\lab.py:88
+msgid "Без топ-6"
+msgstr "Without the top 6"
+
+#: .\f1data\lab.py:89
+msgid "Только середина"
+msgstr "Midfield only"
+
+#: .\f1data\lab.py:108
+msgid "В мире без всех команд гонку никто не начал"
+msgstr "In a world without any teams, nobody started the race"
+
+#: .\f1data\lab.py:112
+msgid "В мире, где все на месте,"
+msgstr "In a world where everyone is here"
+
+#: .\f1data\lab.py:114
+#, python-format
+msgid "В мире без %(n)s из %(total)s команд"
+msgstr "In a world without %(n)s of %(total)s teams"
+
+#: .\f1data\lab.py:116
+#, python-format
+msgid "В мире без %(teams)s"
+msgstr "In a world without %(teams)s"
+
+#: .\f1data\lab.py:116
+msgid "и"
+msgstr "and"
+
+#: .\f1data\lab.py:118
+#, python-format
+msgid "%(world)s чемпион — %(name)s"
+msgstr "%(world)s, the champion is %(name)s"
+
+#: .\f1data\lab.py:119
+#, python-format
+msgid "%(world)s чемпионат ведёт %(name)s"
+msgstr "%(world)s, the championship leader is %(name)s"
 
 #: .\f1data\models.py:12
 msgid "Цвет в формате #RRGGBB"
@@ -641,7 +684,7 @@ msgid "старт"
 msgstr "grid"
 
 #: .\f1data\models.py:192 .\f1data\models.py:222 .\f1data\models.py:245
-#: .\f1data\models.py:263
+#: .\f1data\models.py:263 .\standings\templates\standings\_dynamics.html:22
 msgid "место"
 msgstr "position"
 
@@ -1268,7 +1311,7 @@ msgid "На русском"
 msgstr "На русском"
 
 #: .\news\templates\news\list.html:19
-#: .\standings\templates\standings\_board.html:26
+#: .\standings\templates\standings\_board.html:30
 msgid "Команда"
 msgstr "Team"
 
@@ -1279,7 +1322,7 @@ msgstr "All teams"
 #: .\news\templates\news\list.html:21
 #: .\schedule\templates\schedule\_results.html:7
 #: .\schedule\templates\schedule\round.html:34
-#: .\standings\templates\standings\_board.html:26
+#: .\standings\templates\standings\_board.html:30
 #: .\standings\templates\standings\team.html:25
 msgid "Пилот"
 msgstr "Driver"
@@ -1441,7 +1484,7 @@ msgstr "The comment is empty."
 
 #: .\schedule\templates\schedule\_results.html:5
 #: .\schedule\templates\schedule\round.html:34
-#: .\standings\templates\standings\_board.html:25
+#: .\standings\templates\standings\_board.html:29
 #: .\standings\templates\standings\team.html:25
 msgid "Место"
 msgstr "Pos"
@@ -1463,7 +1506,8 @@ msgid "Время или статус"
 msgstr "Time or status"
 
 #: .\schedule\templates\schedule\_results.html:11
-#: .\standings\templates\standings\_board.html:29
+#: .\standings\templates\standings\_board.html:33
+#: .\standings\templates\standings\_dynamics.html:9
 #: .\standings\templates\standings\driver.html:12
 #: .\standings\templates\standings\driver.html:27
 #: .\standings\templates\standings\team.html:11
@@ -1593,41 +1637,176 @@ msgid "Собрать свой чемпионат в Лаборатории"
 msgstr "Build your own championship in the Lab"
 
 #: .\standings\templates\standings\_board.html:22
+msgid "Динамики пока нет"
+msgstr "No dynamics yet"
+
+#: .\standings\templates\standings\_board.html:22
+msgid "Ни одной гонки позади: графику не из чего расти."
+msgstr "Not a single race done: the chart has nothing to grow from."
+
+#: .\standings\templates\standings\_board.html:26
 #: .\standings\templates\standings\team.html:60
 msgid "Кубок конструкторов"
 msgstr "Constructors’ standings"
 
-#: .\standings\templates\standings\_board.html:22
+#: .\standings\templates\standings\_board.html:26
 msgid "Личный зачёт пилотов"
 msgstr "Drivers’ standings"
 
-#: .\standings\templates\standings\_board.html:27
+#: .\standings\templates\standings\_board.html:31
 #: .\standings\templates\standings\driver.html:13
 #: .\standings\templates\standings\team.html:12
 #: .\standings\templates\standings\team.html:25
 msgid "Победы"
 msgstr "Wins"
 
-#: .\standings\templates\standings\_board.html:28
+#: .\standings\templates\standings\_board.html:32
+msgid "В F1"
+msgstr "In F1"
+
+#: .\standings\templates\standings\_board.html:32
 #: .\standings\templates\standings\team.html:25
 msgid "За этап"
 msgstr "Last round"
 
-#: .\standings\templates\standings\_board.html:39
+#: .\standings\templates\standings\_board.html:43
 msgid "лидер"
 msgstr "leader"
 
-#: .\standings\templates\standings\_board.html:46
+#: .\standings\templates\standings\_board.html:50
 msgid "Таблица пока пустая"
 msgstr "The table is empty for now"
 
-#: .\standings\templates\standings\_board.html:47
+#: .\standings\templates\standings\_board.html:51
 msgid ""
 "Сезон ещё не стартовал, а очки не раздают за красивые ливреи. Загляните "
 "после первой гонки."
 msgstr ""
 "The season has not started, and nobody scores for a nice livery. Come back "
 "after the first race."
+
+#: .\standings\templates\standings\_dynamics.html:4
+msgid "Динамика сезона"
+msgstr "Season dynamics"
+
+#: .\standings\templates\standings\_dynamics.html:5
+msgid ""
+"Наведите на линию или имя, чтобы проследить сезон одного участника; нажмите,"
+" чтобы закрепить."
+msgstr "Hover over a line or a name to follow one season; click to pin it."
+
+#: .\standings\templates\standings\_dynamics.html:7
+msgid "Что по вертикали"
+msgstr "What goes up the side"
+
+#: .\standings\templates\standings\_dynamics.html:8
+msgid "Места"
+msgstr "Places"
+
+#: .\standings\templates\standings\_dynamics.html:11
+msgid "Чей зачёт"
+msgstr "Whose standings"
+
+#: .\standings\templates\standings\_dynamics.html:17
+msgid "Итоговые места"
+msgstr "Final places"
+
+#: .\standings\templates\standings\_dynamics.html:18
+msgid "График по этапам, прокручивается вбок"
+msgstr "Chart by round, scrolls sideways"
+
+#: .\standings\templates\standings\_dynamics.html:18
+#: .\standings\templates\standings\_dynamics.html:22
+msgid "Места участников после каждого этапа"
+msgstr "Places after every round"
+
+#: .\standings\templates\standings\_dynamics.html:20
+msgid ""
+"График рисуется в браузере: включите JavaScript. Итоговые места — на "
+"вкладках «Пилоты» и «Конструкторы»."
+msgstr ""
+"The chart is drawn in the browser: turn on JavaScript. Final places are on "
+"the Drivers and Constructors tabs."
+
+#: .\standings\templates\standings\_dynamics.html:22
+msgid "очк."
+msgstr "pts"
+
+#: .\standings\templates\standings\_dynamics.html:22
+msgid "Накопленные очки после каждого этапа"
+msgstr "Points so far after every round"
+
+#: .\standings\templates\standings\_lab.html:5
+#, python-format
+msgid "Лаборатория F1.X: сезон %(y)s, этапов позади: %(n)s"
+msgstr "F1.X Lab: season %(y)s, rounds done: %(n)s"
+
+#: .\standings\templates\standings\_lab.html:9
+#, python-format
+msgid "Очков: %(p)s"
+msgstr "Points: %(p)s"
+
+#: .\standings\templates\standings\_lab.html:10
+#, python-format
+msgid "Побед: %(w)s"
+msgstr "Wins: %(w)s"
+
+#: .\standings\templates\standings\_lab.html:11
+#, python-format
+msgid "В настоящей F1 он %(n)s-й"
+msgstr "In real F1 he is P%(n)s"
+
+#: .\standings\templates\standings\_lab.html:18
+msgid "Кто едет"
+msgstr "Who races"
+
+#: .\standings\templates\standings\_lab.html:19
+msgid ""
+"Нажмите на команду, чтобы убрать её из каждой гонки и спринта. Нажмите ещё "
+"раз, чтобы вернуть."
+msgstr ""
+"Click a team to take it out of every race and sprint. Click again to bring "
+"it back."
+
+#: .\standings\templates\standings\_lab.html:22
+msgid "(убрана, вернуть)"
+msgstr "(out, bring back)"
+
+#: .\standings\templates\standings\_lab.html:22
+msgid "(едет, убрать)"
+msgstr "(racing, take out)"
+
+#: .\standings\templates\standings\_lab.html:26
+msgid "Готовые миры"
+msgstr "Ready-made worlds"
+
+#: .\standings\templates\standings\_lab.html:30
+msgid "Ссылка на этот чемпионат"
+msgstr "Link to this championship"
+
+#: .\standings\templates\standings\_lab.html:32
+msgid "Скопировано"
+msgstr "Copied"
+
+#: .\standings\templates\standings\_lab.html:32
+msgid "Скопировать ссылку"
+msgstr "Copy link"
+
+#: .\standings\templates\standings\_lab.html:41
+msgid "Гонку отменили"
+msgstr "Race cancelled"
+
+#: .\standings\templates\standings\_lab.html:42
+msgid ""
+"Вы убрали все команды. Стартовое поле пустое, маршалы скучают. Верните хотя "
+"бы одну."
+msgstr ""
+"You took out every team. The grid is empty and the marshals are bored. Bring"
+" back at least one."
+
+#: .\standings\templates\standings\_lab.html:43
+msgid "Вернуть всех"
+msgstr "Bring everyone back"
 
 #: .\standings\templates\standings\_move.html:1
 msgid "Новичок таблицы"
@@ -1684,6 +1863,30 @@ msgstr "Quali"
 msgid "В новостях"
 msgstr "In the news"
 
+#: .\standings\templates\standings\lab.html:4
+msgid ""
+"Соберите свой чемпионат Формулы 1: уберите любые команды и посмотрите, кто "
+"стал бы чемпионом."
+msgstr ""
+"Build your own Formula 1 championship: take out any teams and see who would "
+"be champion."
+
+#: .\standings\templates\standings\lab.html:8
+msgid "Лаборатория F1.X: соберите свой чемпионат"
+msgstr "F1.X Lab: build your own championship"
+
+#: .\standings\templates\standings\lab.html:23
+msgid "Пробирки пустые"
+msgstr "The test tubes are empty"
+
+#: .\standings\templates\standings\lab.html:24
+msgid ""
+"Данных сезона ещё нет: ставить опыты не на чем. Загляните после первой "
+"гонки."
+msgstr ""
+"No season data yet: nothing to experiment on. Come back after the first "
+"race."
+
 #: .\standings\templates\standings\table.html:6
 #, python-format
 msgid "Сезон %(y)s, этапов позади: %(n)s"
@@ -1714,9 +1917,19 @@ msgstr "The team’s drivers in the drivers’ standings"
 msgid "Машины в гонке"
 msgstr "Cars in the race"
 
-#: .\standings\views.py:12
+#: .\standings\views.py:20
 msgid "Конструкторы"
 msgstr "Constructors"
+
+#: .\standings\views.py:20
+msgid "Динамика"
+msgstr "Dynamics"
+
+#: .\standings\views.py:252
+#, python-format
+#| msgid "В мире без %(teams)s"
+msgid "Без: %(teams)s"
+msgstr "Without: %(teams)s"
 
 #: .\templates\base.html:9 .\templates\base_legacy.html:9
 msgid "Сатирические новости Формулы 1 и чемпионат F1.5"
@@ -1888,45 +2101,3 @@ msgstr "s"
 #, python-format
 msgid "Меню пользователя %(u)s"
 msgstr "User menu for %(u)s"
-
-#~ msgid "Разбитый болид поднимают краном на эвакуатор"
-#~ msgstr "A wrecked car is lifted onto a recovery truck by crane"
-
-#~ msgid "Скорость"
-#~ msgstr "Speed"
-
-#~ msgid "4 км/ч на крюке крана"
-#~ msgstr "4 km/h on a crane hook"
-
-#, python-format
-#~ msgid "Самый быстрый момент гонки для команды «%(team)s»."
-#~ msgstr "The fastest moment of the race for “%(team)s”."
-
-#, python-format
-#~ msgid "сегодня в 14:02. Комментариев: %(n)s"
-#~ msgstr "today at 14:02. Comments: %(n)s"
-
-#~ msgid "Машина, которая обгоняет чаще пилотов."
-#~ msgstr "The car that overtakes more often than the drivers."
-
-#~ msgid "Все"
-#~ msgstr "All"
-
-#~ msgid "In English"
-#~ msgstr "In English"
-
-#~ msgid "Срочно из паддока"
-#~ msgstr "Breaking from the paddock"
-
-#~ msgid "Сайт заехал на пит-стоп"
-#~ msgstr "The site has pitted"
-
-#~ msgid ""
-#~ "Механики меняют колёса и красят болиды. Новости, таблицы F1 и F1.5 появятся "
-#~ "здесь в ближайших этапах."
-#~ msgstr ""
-#~ "Mechanics are changing tyres and repainting the cars. News, F1 and F1.5 "
-#~ "standings arrive here in the next stages."
-
-#~ msgid "Открыть стайлгайд"
-#~ msgstr "Open the styleguide"

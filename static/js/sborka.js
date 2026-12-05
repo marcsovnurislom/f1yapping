@@ -85,6 +85,21 @@
     if (!isNaN(d)) t.textContent = d.toLocaleString(document.documentElement.lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   });
 
+  // "Copy link" buttons (Лаборатория): delegated, so they work after HTMX swaps too
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const field = document.querySelector(btn.dataset.copy);
+    if (!field) return;
+    const done = () => {
+      const was = btn.textContent;
+      btn.textContent = btn.dataset.done;
+      setTimeout(() => { btn.textContent = was; }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(field.value).then(done, () => field.select());
+    else { field.select(); done(); }
+  });
+
   // Team radio: a new bubble every few seconds, the oldest drops off
   const box = document.getElementById("bubbles");
   const data = document.getElementById("radio-data");

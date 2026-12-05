@@ -14,3 +14,4 @@ Kept in the repo so a fresh clone runs without downloads (no npm, no CDN).
 | cropperjs/cropper.min.{js,css} | cropperjs | 1.6.2 | MIT (cropperjs/LICENSE) |
 
 Source: https://cdn.jsdelivr.net/npm/<package>@<version>/dist/
+| d3/d3.min.js | d3 | 7.9.0 | ISC (d3/LICENSE) — loaded on demand by js/dynamics.js |

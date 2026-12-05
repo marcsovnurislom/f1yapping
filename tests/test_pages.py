@@ -179,4 +179,4 @@ def test_nav_points_to_the_real_pages_now():
     assert urls["f1"] == "/ru/standings/f1/"
     assert urls["f15"] == "/ru/standings/f15/"
     assert urls["schedule"] == "/ru/schedule/"
-    assert urls["lab"] == "/ru/soon/lab/"
+    assert urls["lab"] == "/ru/lab/"

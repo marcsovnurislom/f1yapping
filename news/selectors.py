@@ -17,12 +17,15 @@ SEEN_LIMIT = 300  # article ids remembered per session
 
 
 def cards(qs: QuerySet | None = None) -> QuerySet:
-    """Public articles shaped for cards: author joined, visible comments counted."""
+    """Public articles shaped for cards: author joined, visible comments counted, newest first.
+
+    The order is spelled out: with an aggregate (GROUP BY) Django drops Meta.ordering."""
     qs = Article.objects.public() if qs is None else qs
     return (
         qs.select_related("author")
         .prefetch_related("teams")
         .annotate(n_comments=Count("comments", filter=Q(comments__is_hidden=False), distinct=True))
+        .order_by("-published_at", "-created_at")
     )
 
 

@@ -693,6 +693,75 @@
     .breaking ul[aria-hidden] { display: none; }
   }
 
+  /* ---------- Лаборатория F1.X: the headline is the result, the chips are the experiment ---------- */
+  .lab-top .headline { font-size: clamp(40px, 6vw, 90px); max-width: 17ch; text-wrap: balance; }
+  .lab-desk { background: var(--yellow); padding-block: 26px 30px; border-top: 4px solid var(--ink); }
+  .lab-desk h2 { margin: 0; font: 900 34px/1 var(--cond); text-transform: uppercase; }
+  .lab-desk .hint { margin: 6px 0 18px; font: 17px/1.4 var(--serif); max-width: 60ch; }
+  .tchips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 12px; }
+  .tchips li:nth-child(3n+1) { --r: -1.5deg; } .tchips li:nth-child(3n+2) { --r: 1deg; } .tchips li:nth-child(3n) { --r: -.5deg; }
+  .tchip { display: inline-block; font: 900 21px/1 var(--cond); text-transform: uppercase; padding: 10px 14px 8px;
+    background: var(--team); color: var(--on); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(var(--r, 0deg)); transition: transform .18s cubic-bezier(.3, 1.4, .5, 1), box-shadow .18s, background .18s; }
+  .tchip:hover { transform: rotate(0) translate(-1px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  /* a team taken out: peeled off the board, struck through in red */
+  .tchip.out { background: #fff; color: #6b6b6b; box-shadow: none; transform: rotate(var(--r, 0deg)) translate(3px, 3px);
+    text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--red); border-style: dashed; }
+  .tchip.out:hover { color: var(--ink); }
+  .lab-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 26px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 10px; }
+  .presets .sticker:nth-child(2n) { --r: 1deg; }
+  .presets .sticker[aria-current] { background: var(--ink); color: var(--yellow); }
+  .share { display: flex; gap: 10px; align-items: center; flex: 0 1 520px; }
+  .share input { flex: 1; min-width: 0; border: 3px solid var(--ink); background: #fff; padding: 9px 10px; font: 500 14px/1.2 "JetBrains Mono", ui-monospace, monospace; }
+  .share .sticker { background: var(--blue); color: #fff; white-space: nowrap; }
+  #lab.htmx-request .tower, #lab.htmx-request .dyn { opacity: .5; transition: opacity .2s; }
+  .tower .was { font: 800 18px/1 var(--cond); color: #8a8a8a; }
+
+  /* ---------- Season dynamics: a bump chart on the black board ---------- */
+  .dyn-tools { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 20px; }
+  .dyn .switch .sticker { cursor: pointer; font-size: 17px; }
+  .dyn .switch .sticker[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+  .dyn-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: start; }
+  .dyn-legend { list-style: none; margin: 0; padding: 34px 0 0; }
+  .dyn-legend button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; height: 28px;
+    padding: 0 10px 0 0; background: none; border: 0; color: #cfcfcf; font: 700 15px/1 var(--sans); text-align: left; cursor: pointer;
+    box-shadow: inset 5px 0 0 var(--team); }
+  .dyn-legend .pos { text-align: right; font: 800 16px/1 var(--cond); color: #8a8a8a; }
+  .dyn-legend .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dyn-legend .cd { display: none; font: 700 13px/1 "JetBrains Mono", ui-monospace, monospace; }
+  .dyn-legend .pt { font: 700 13px/1 "JetBrains Mono", ui-monospace, monospace; color: #8a8a8a; }
+  .dyn-legend button:hover, .dyn-legend button.on { background: #1d1d1d; color: #fff; }
+  .dyn-legend button[aria-pressed="true"] .nm { color: var(--yellow); }
+  .dyn-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  .dyn-scroll:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .dyn svg { display: block; }
+  .dyn .stripe { fill: #121212; }
+  .dyn .round line { stroke: #222; }
+  .dyn .round text { fill: #8a8a8a; font: 700 12px/1 "JetBrains Mono", ui-monospace, monospace; }
+  .dyn .guide line { stroke: #2b2b2b; }
+  .dyn .guide text { fill: #6b6b6b; font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; }
+  .dyn .series { cursor: pointer; }
+  .dyn .series .line { fill: none; stroke-width: 2.5; stroke-linecap: round; transition: opacity .2s, stroke-width .2s; }
+  .dyn .series .hit { fill: none; stroke: transparent; stroke-width: 14; }
+  .dyn .series circle { stroke: var(--ink); stroke-width: 1.5; transition: opacity .2s; }
+  .dyn .series .end { fill: #cfcfcf; font: 700 12px/1 "JetBrains Mono", ui-monospace, monospace; }
+  .dyn svg.focus .series:not(.on) .line { stroke: #3a3a3a; opacity: .7; }
+  .dyn svg.focus .series:not(.on) circle, .dyn svg.focus .series:not(.on) .end { opacity: .15; }
+  .dyn svg.focus .series.on .line { stroke-width: 5; }
+  .dyn svg.focus .series.on .end { fill: #fff; font-size: 14px; }
+  .dyn.points .dyn-legend .pos { visibility: hidden; }
+
+  @media (max-width: 700px) {
+    .dyn-body { grid-template-columns: 96px minmax(0, 1fr); }
+    .dyn-legend button { grid-template-columns: 24px auto; }
+    .dyn-legend .nm, .dyn-legend .pt { display: none; }
+    .dyn-legend .cd { display: block; }
+    .share { flex-basis: 100%; flex-wrap: wrap; }
+    .share input { flex-basis: 100%; }
+    .tchip { font-size: 18px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }

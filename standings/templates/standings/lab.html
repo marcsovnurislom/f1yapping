@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate 'Лаборатория F1.X' %}{% if season %} {{ season }}{% endif %} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% if headline %}{{ headline }}{% else %}{% translate 'Соберите свой чемпионат Формулы 1: уберите любые команды и посмотрите, кто стал бы чемпионом.' %}{% endif %}{% endblock %}
+{% block head %}{% if og_image %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ headline }}">
+  <meta property="og:description" content="{% translate 'Лаборатория F1.X: соберите свой чемпионат' %}">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_image }}">
+{% endif %}{% endblock %}
+{% block content %}
+{% if season %}
+  {% include "standings/_lab.html" %}
+{% else %}
+  <section class="page-top wrap">
+    <h1 class="headline">{% translate 'Лаборатория F1.X' %}</h1>
+    <div class="empty" style="margin-top: 26px">
+      <h2>{% translate 'Пробирки пустые' %}</h2>
+      <p>{% translate 'Данных сезона ещё нет: ставить опыты не на чем. Загляните после первой гонки.' %}</p>
+      <a href="{% url 'schedule:index' %}" class="btn">{% translate 'Расписание' %}</a>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dynamics.js' %}" defer></script>{% endblock %}

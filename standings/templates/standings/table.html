@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% if kind == "f15" %}{% translate 'Таблица F1.5' %}{% else %}{% translate 'Таблица F1' %}{% endif %} {{ season|default:"" }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <section class="page-top wrap">
@@ -9,3 +9,4 @@
 </section>
 {% include "standings/_board.html" %}
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/dynamics.js' %}" defer></script>{% endblock %}

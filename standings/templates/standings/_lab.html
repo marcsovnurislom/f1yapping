@@ -1,0 +1,48 @@
+{% load i18n %}{% comment %}The whole experiment: swapped by HTMX when a team chip or a preset is clicked.{% endcomment %}
+<div id="lab">
+  <section class="page-top wrap lab-top">
+    <span class="exclusive">{% blocktranslate with y=season n=rounds_done %}Лаборатория F1.X: сезон {{ y }}, этапов позади: {{ n }}{% endblocktranslate %}</span>
+    <h1 class="headline" aria-live="polite">{{ headline }}</h1>
+    {% if leader %}
+      <div class="facts">
+        <span class="sticker">{% blocktranslate with p=leader.points %}Очков: {{ p }}{% endblocktranslate %}</span>
+        <span class="sticker dark">{% blocktranslate with w=leader.wins %}Побед: {{ w }}{% endblocktranslate %}</span>
+        {% if leader_f1_pos and leader_f1_pos != 1 %}<span class="sticker f15">{% blocktranslate with n=leader_f1_pos %}В настоящей F1 он {{ n }}-й{% endblocktranslate %}</span>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="lab-desk" aria-labelledby="desk-title">
+    <div class="wrap">
+      <h2 id="desk-title">{% translate 'Кто едет' %}</h2>
+      <p class="hint">{% translate 'Нажмите на команду, чтобы убрать её из каждой гонки и спринта. Нажмите ещё раз, чтобы вернуть.' %}</p>
+      <ul class="tchips">
+        {% for c in chips %}
+          <li><a href="{{ c.url }}" class="tchip{% if c.out %} out{% endif %}" style="--team: {{ c.color }}; --on: {{ c.ink }}" hx-get="{{ c.url }}" hx-target="#lab" hx-swap="outerHTML" hx-push-url="true">{{ c.name }}<span class="sr">{% if c.out %} {% translate '(убрана, вернуть)' %}{% else %} {% translate '(едет, убрать)' %}{% endif %}</span></a></li>
+        {% endfor %}
+      </ul>
+      <div class="lab-row">
+        <nav class="presets" aria-label="{% translate 'Готовые миры' %}">
+          {% for p in presets %}<a href="{{ p.url }}" class="sticker" hx-get="{{ p.url }}" hx-target="#lab" hx-swap="outerHTML" hx-push-url="true"{% if p.on %} aria-current="true"{% endif %}>{{ p.label }}</a>{% endfor %}
+        </nav>
+        <div class="share">
+          <label for="share-url" class="sr">{% translate 'Ссылка на этот чемпионат' %}</label>
+          <input id="share-url" type="text" readonly value="{{ share_url }}">
+          <button type="button" class="sticker" data-copy="#share-url" data-done="{% translate 'Скопировано' %}">{% translate 'Скопировать ссылку' %}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if all_out %}
+    <section class="board"><div class="wrap">
+      <div class="empty">
+        <h2>{% translate 'Гонку отменили' %}</h2>
+        <p>{% translate 'Вы убрали все команды. Стартовое поле пустое, маршалы скучают. Верните хотя бы одну.' %}</p>
+        <a href="?" class="btn">{% translate 'Вернуть всех' %}</a>
+      </div>
+    </div></section>
+  {% else %}
+    {% include "standings/_board.html" %}
+  {% endif %}
+</div>

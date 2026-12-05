@@ -1,0 +1,22 @@
+{% load i18n static %}{% comment %}Bump chart of the season (drawn by static/js/dynamics.js with D3, loaded on demand).{% endcomment %}
+<div class="dyn" data-dynamics data-d3="{% static 'vendor/d3/d3.min.js' %}">
+  <h2>{% translate 'Динамика сезона' %}</h2>
+  <p class="note">{% translate 'Наведите на линию или имя, чтобы проследить сезон одного участника; нажмите, чтобы закрепить.' %}</p>
+  <div class="dyn-tools">
+    <div class="switch" role="group" aria-label="{% translate 'Что по вертикали' %}">
+      <button type="button" class="sticker" data-mode="places" aria-pressed="true">{% translate 'Места' %}</button>
+      <button type="button" class="sticker" data-mode="points" aria-pressed="false">{% translate 'Очки' %}</button>
+    </div>
+    <div class="switch" role="group" aria-label="{% translate 'Чей зачёт' %}">
+      <button type="button" class="sticker" data-set="drivers" aria-pressed="true">{% translate 'Пилоты' %}</button>
+      <button type="button" class="sticker" data-set="teams" aria-pressed="false">{% translate 'Команды' %}</button>
+    </div>
+  </div>
+  <div class="dyn-body">
+    <ol class="dyn-legend" aria-label="{% translate 'Итоговые места' %}"></ol>
+    <div class="dyn-scroll" tabindex="0" role="region" aria-label="{% translate 'График по этапам, прокручивается вбок' %}"><svg role="img" aria-label="{% translate 'Места участников после каждого этапа' %}"></svg></div>
+  </div>
+  <noscript><p class="note">{% translate 'График рисуется в браузере: включите JavaScript. Итоговые места — на вкладках «Пилоты» и «Конструкторы».' %}</p></noscript>
+  {{ chart|json_script:"dynamics-data" }}
+  <script type="application/json" class="dyn-text">{"pts": "{% translate 'очк.' %}", "place": "{% translate 'место' %}", "places": "{% translate 'Места участников после каждого этапа' %}", "points": "{% translate 'Накопленные очки после каждого этапа' %}"}</script>
+</div>

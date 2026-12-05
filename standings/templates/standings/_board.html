@@ -2,7 +2,7 @@
 <div id="standings">
   <div class="wrap page-tools">
     <nav class="switch" aria-label="{% translate 'Зачёт' %}">
-      {% for key, label in switch %}<a href="?view={{ key }}" class="sticker" hx-get="?view={{ key }}" hx-target="#standings" hx-swap="outerHTML" hx-push-url="true"{% if key == view %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      {% for key, label in switch %}<a href="?{{ keep }}view={{ key }}" class="sticker" hx-get="?{{ keep }}view={{ key }}" hx-target="{% if kind == 'lab' %}#lab{% else %}#standings{% endif %}" hx-swap="outerHTML" hx-push-url="true"{% if key == view %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
     </nav>
   </div>
   {% if kind == "f15" and excluded %}
@@ -16,7 +16,11 @@
   {% endif %}
   <section class="board{% if kind == 'f15' %} f15{% endif %}" style="margin-top: {% if kind == 'f15' and excluded %}0{% else %}26px{% endif %}">
     <div class="wrap">
-      {% if rows %}
+      {% if view == "dynamics" %}
+        {% if chart %}{% include "standings/_dynamics.html" %}{% else %}
+          <div class="empty"><h2>{% translate 'Динамики пока нет' %}</h2><p>{% translate 'Ни одной гонки позади: графику не из чего расти.' %}</p></div>
+        {% endif %}
+      {% elif rows %}
         <table class="tower">
           <caption class="sr">{% if view == "constructors" %}{% translate 'Кубок конструкторов' %}{% else %}{% translate 'Личный зачёт пилотов' %}{% endif %}</caption>
           <thead>
@@ -24,7 +28,7 @@
               <th scope="col"><span class="sr">{% translate 'Место' %}</span></th>
               <th scope="col">{% if view == "constructors" %}{% translate 'Команда' %}{% else %}{% translate 'Пилот' %}{% endif %}</th>
               <th scope="col" class="num wins-col">{% translate 'Победы' %}</th>
-              <th scope="col" class="num">{% translate 'За этап' %}</th>
+              <th scope="col" class="num">{% if compare %}{% translate 'В F1' %}{% else %}{% translate 'За этап' %}{% endif %}</th>
               <th scope="col" class="num">{% translate 'Очки' %}</th>
             </tr>
           </thead>
@@ -34,7 +38,7 @@
                 <td class="p"><span class="plate{% if r.pos == 1 %} p1{% endif %}">{{ r.pos }}</span></td>
                 <td class="who"><a href="{{ r.url }}">{{ r.name }}</a><small>{% if view == "constructors" %}{{ r.full_name }}{% else %}<a href="{{ r.team_url }}">{{ r.team }}</a>{% endif %}</small></td>
                 <td class="num wins-col"><span class="wins">{{ r.wins }}</span></td>
-                <td class="num">{% include "standings/_move.html" with change=r.change %}</td>
+                <td class="num">{% if compare %}<span class="was">{% if r.f1_pos %}P{{ r.f1_pos }}{% else %}—{% endif %}</span>{% if r.change %} {% include "standings/_move.html" with change=r.change %}{% endif %}{% else %}{% include "standings/_move.html" with change=r.change %}{% endif %}</td>
                 <td class="num"><span class="pts">{{ r.points }}</span><span class="gap">{% if forloop.first %}{% translate 'лидер' %}{% else %}−{{ r.gap }}{% endif %}</span></td>
               </tr>
             {% endfor %}
