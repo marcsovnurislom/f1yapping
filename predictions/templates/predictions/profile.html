@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktranslate with u=person.username %}Прогнозист {{ u }}{% endblocktranslate %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="wrap auth author-top">
+  <div class="auth-copy">
+    <span class="exclusive">{% translate 'Прогнозист' %}</span>
+    <h1 class="headline">{{ person.username }}</h1>
+    {% if place %}<p class="lede">{% blocktranslate with r=place.rank n=players y=season %}{{ r }}-е место из {{ n }} в сезоне {{ y }}.{% endblocktranslate %}</p>{% endif %}
+  </div>
+  <div class="pass-wrap">
+    <div class="lanyard" aria-hidden="true"></div>
+    <div class="pass">
+      <div class="pass-head"><span>F<b>(1Y)</b></span><span>{% translate 'Тотализатор' %}</span></div>
+      <div class="pass-body">
+        <p class="pass-name">{{ person.username }}</p>
+        <dl class="pass-stats">
+          <div><dt>{% translate 'Очки' %}</dt><dd>{{ total }}</dd></div>
+          <div><dt>{% translate 'Точных мест' %}</dt><dd>{{ exact }}</dd></div>
+          <div><dt>F1.5</dt><dd>{{ f15_hits }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="board">
+  <div class="wrap">
+    <h2>{% translate 'Все прогнозы' %}</h2>
+    {% if history %}
+      <table class="tower ptable">
+        <caption class="sr">{% translate 'Прогнозы по этапам' %}</caption>
+        <thead><tr><th scope="col">{% translate 'Этап' %}</th><th scope="col">{% translate 'Прогноз' %}</th><th scope="col" class="num">{% translate 'Очки' %}</th></tr></thead>
+        <tbody>
+          {% for p in history %}
+            <tr>
+              <td class="who"><a href="{% url 'predictions:round' p.race.season_id p.race.round %}">{{ p.race.name }}</a><small>{% blocktranslate with y=p.race.season_id n=p.race.round %}{{ y }}, этап {{ n }}{% endblocktranslate %}</small></td>
+              <td>{% if p.hidden %}<span class="hidden-pick">{% translate 'Откроется со стартом квалификации' %}</span>{% else %}{% include "predictions/_picks.html" %}{% endif %}</td>
+              <td class="num"><span class="pts">{% if p.points is None %}—{% else %}{{ p.points }}{% endif %}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty"><h2>{% translate 'Ни одного купона' %}</h2><p>{% translate 'Вы ещё не делали прогнозов. Ближайший этап ждёт.' %}</p><a href="{% url 'predictions:index' %}" class="btn">{% translate 'Сделать прогноз' %}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

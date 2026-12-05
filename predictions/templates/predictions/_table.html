@@ -1,0 +1,26 @@
+{% load i18n %}{# Predictors' standings as a timing tower. `compact` = the sidebar version. #}
+{% if rows %}
+  <table class="tower ptable{% if compact %} compact{% endif %}">
+    <caption class="sr">{% translate 'Таблица прогнозистов' %}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="sr">{% translate 'Место' %}</span></th>
+        <th scope="col">{% translate 'Прогнозист' %}</th>
+        {% if not compact %}<th scope="col" class="num">{% translate 'Этапов' %}</th><th scope="col" class="num">{% translate 'Точных мест' %}</th><th scope="col" class="num">F1.5</th>{% endif %}
+        <th scope="col" class="num">{% translate 'Очки' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr{% if user.is_authenticated and r.user_id == user.pk %} class="me"{% endif %}>
+          <td class="p"><span class="plate{% if r.rank == 1 %} p1{% endif %}">{{ r.rank }}</span></td>
+          <td class="who"><a href="{% url 'predictions:profile' r.username %}">{{ r.username }}</a></td>
+          {% if not compact %}<td class="num"><span class="wins">{{ r.rounds }}</span></td><td class="num"><span class="wins">{{ r.exact }}</span></td><td class="num"><span class="wins">{{ r.f15 }}</span></td>{% endif %}
+          <td class="num"><span class="pts">{{ r.points }}</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="side-empty">{% translate 'Таблица пустая: ещё ни один прогноз не посчитан. Первые очки появятся после ближайшей гонки.' %}</p>
+{% endif %}

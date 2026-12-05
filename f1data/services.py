@@ -359,6 +359,15 @@ def sync_season(year: int, fetcher, *, full: bool = False, now: datetime | None 
     entry.stats = stats.as_dict()
     entry.errors = "\n".join(errors)
     entry.save()
+    if touched:
+        from .signals import season_synced
+
+        # listeners (predictions scoring) must never break a sync
+        for _receiver, response in season_synced.send_robust(
+            sender=SyncLog, year=year, rounds=sorted(touched)
+        ):
+            if isinstance(response, Exception):
+                log.error("after-sync listener failed: %s", response)
     return entry
 
 

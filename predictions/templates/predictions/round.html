@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktranslate with gp=race.name %}Прогнозы: {{ gp }}{% endblocktranslate %} {{ season }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  <span class="exclusive">{% blocktranslate with y=season n=race.round %}Прогнозы, сезон {{ y }}, этап {{ n }}{% endblocktranslate %}</span>
+  <h1 class="headline">{{ race.name }}</h1>
+  {% if result %}
+    <div class="real-podium" aria-label="{% translate 'Настоящий подиум' %}">
+      {% for d in podium %}<span class="sticker{% if forloop.first %} dark{% endif %}"><b>P{{ forloop.counter }}</b> {{ d.full_name }}</span>{% endfor %}
+      {% if f15_winner %}<span class="sticker f15"><b>F1.5</b> {{ f15_winner.full_name }}</span>{% endif %}
+    </div>
+  {% elif closed %}
+    <p class="lede">{% translate 'Приём закрыт. Ждём гонку и результаты: очки начислятся сами.' %}</p>
+  {% else %}
+    <p class="lede">{% blocktranslate with t=deadline|date:"j E, H:i" %}Приём открыт до старта квалификации ({{ t }} UTC).{% endblocktranslate %} <a href="{% url 'predictions:index' %}#coupon">{% translate 'Заполнить купон' %}</a></p>
+  {% endif %}
+</section>
+
+<section class="board">
+  <div class="wrap">
+    {% if closed %}
+      {% if predictions %}
+        <h2>{% blocktranslate with n=taken %}Прогнозов: {{ n }}{% endblocktranslate %}</h2>
+        {% if result %}<p class="note">{% blocktranslate with m=max_points %}Максимум за этап: {{ m }}. Фиолетовая плашка: точное место, зелёная: подиум не на своём месте, жёлтая: победитель F1.5.{% endblocktranslate %}</p>{% endif %}
+        <table class="tower ptable">
+          <caption class="sr">{% translate 'Прогнозы этапа' %}</caption>
+          <thead><tr><th scope="col"><span class="sr">{% translate 'Место' %}</span></th><th scope="col">{% translate 'Прогнозист' %}</th><th scope="col">{% translate 'Прогноз' %}</th><th scope="col" class="num">{% translate 'Очки' %}</th></tr></thead>
+          <tbody>
+            {% for p in predictions %}
+              <tr{% if user.is_authenticated and p.user_id == user.pk %} class="me"{% endif %}>
+                <td class="p"><span class="plate{% if p.rank == 1 and p.points %} p1{% endif %}">{% if p.rank %}{{ p.rank }}{% else %}·{% endif %}</span></td>
+                <td class="who"><a href="{% url 'predictions:profile' p.user.username %}">{{ p.user.username }}</a></td>
+                <td>{% include "predictions/_picks.html" %}</td>
+                <td class="num"><span class="pts">{% if p.points is None %}—{% else %}{{ p.points }}{% endif %}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty"><h2>{% translate 'Никто не рискнул' %}</h2><p>{% translate 'На этот этап прогнозов не было. Видимо, все были уверены, что всё и так понятно.' %}</p></div>
+      {% endif %}
+    {% else %}
+      <h2>{% blocktranslate with n=taken %}Прогнозов: {{ n }}{% endblocktranslate %}</h2>
+      <p class="note">{% translate 'Чужие прогнозы откроются со стартом квалификации, чтобы никто не списывал.' %}</p>
+      {% if mine %}<div class="coupon-mine dark"><span>{% translate 'Ваш прогноз' %}</span>{% include "predictions/_picks.html" with p=mine %}</div>{% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="{% translate 'Другие этапы' %}">
+  {% if prev %}<a href="{% url 'predictions:round' season prev %}">{% blocktranslate with n=prev %}Этап {{ n }}{% endblocktranslate %}</a>{% else %}<span></span>{% endif %}
+  <a href="{% url 'predictions:table_season' season %}">{% translate 'Таблица прогнозистов' %}</a>
+  {% if next %}<a href="{% url 'predictions:round' season next %}">{% blocktranslate with n=next %}Этап {{ n }}{% endblocktranslate %}</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

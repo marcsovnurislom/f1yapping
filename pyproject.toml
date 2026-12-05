@@ -17,7 +17,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["config", "core", "accounts", "f1data", "standings", "schedule", "news"]
+known-first-party = ["config", "core", "accounts", "f1data", "standings", "schedule", "news", "predictions"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"

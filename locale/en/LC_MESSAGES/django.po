@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: f1yapping\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 18:12+0500\n"
+"POT-Creation-Date: 2026-12-05 19:00+0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -103,7 +103,7 @@ msgstr "Pass"
 #: .\templates\partials\header.html:24
 #: .\templates\partials\legacy_header.html:31
 #: .\templates\partials\legacy_header.html:72
-#: .\templates\partials\user_menu.html:11
+#: .\templates\partials\user_menu.html:12
 msgid "Войти"
 msgstr "Log in"
 
@@ -120,23 +120,23 @@ msgstr "In the paddock since %(d)s."
 #: .\accounts\templates\accounts\profile.html:11
 #: .\core\templates\core\home.html:49 .\news\templates\news\list.html:14
 #: .\news\templates\news\mine.html:9 .\news\templates\news\mine.html:38
-#: .\templates\partials\user_menu.html:6
+#: .\templates\partials\user_menu.html:7
 msgid "Написать статью"
 msgstr "Write an article"
 
 #: .\accounts\templates\accounts\profile.html:12
 #: .\news\templates\news\mine.html:3 .\news\templates\news\mine.html:7
-#: .\templates\partials\user_menu.html:6
+#: .\templates\partials\user_menu.html:7
 msgid "Мои статьи"
 msgstr "My articles"
 
 #: .\accounts\templates\accounts\profile.html:13
-#: .\templates\partials\user_menu.html:7
+#: .\templates\partials\user_menu.html:8
 msgid "Админка"
 msgstr "Admin"
 
 #: .\accounts\templates\accounts\profile.html:14
-#: .\templates\partials\user_menu.html:8
+#: .\templates\partials\user_menu.html:9
 msgid "Выйти"
 msgstr "Log out"
 
@@ -191,11 +191,11 @@ msgstr "New pass"
 msgid "Получить пропуск"
 msgstr "Get the pass"
 
-#: .\config\settings\base.py:108
+#: .\config\settings\base.py:109
 msgid "Русский"
 msgstr "Russian"
 
-#: .\config\settings\base.py:108
+#: .\config\settings\base.py:109
 msgid "English"
 msgstr "English"
 
@@ -250,6 +250,7 @@ msgid "Таблица F1.5"
 msgstr "F1.5 standings"
 
 #: .\core\navigation.py:25 .\core\views.py:34
+#: .\predictions\templates\predictions\index.html:22
 #: .\schedule\templates\schedule\_switch.html:1
 #: .\schedule\templates\schedule\index.html:3
 #: .\schedule\templates\schedule\index.html:8
@@ -261,11 +262,13 @@ msgstr "Schedule"
 
 #: .\core\navigation.py:26 .\core\views.py:35
 #: .\standings\templates\standings\lab.html:3
-#: .\standings\templates\standings\lab.html:21 .\standings\views.py:253
+#: .\standings\templates\standings\lab.html:21 .\standings\views.py:252
 msgid "Лаборатория F1.X"
 msgstr "F1.X Lab"
 
-#: .\core\navigation.py:27 .\core\views.py:36
+#: .\core\navigation.py:27 .\core\views.py:36 .\predictions\apps.py:8
+#: .\predictions\templates\predictions\index.html:3
+#: .\predictions\templates\predictions\index.html:8
 msgid "Прогнозы"
 msgstr "Predictions"
 
@@ -351,7 +354,7 @@ msgstr "F1 standings"
 
 #: .\core\templates\core\home.html:72 .\core\templates\core\home.html:98
 #: .\news\forms.py:61 .\standings\templates\standings\_dynamics.html:12
-#: .\standings\templates\standings\team.html:22 .\standings\views.py:20
+#: .\standings\templates\standings\team.html:22 .\standings\views.py:19
 msgid "Пилоты"
 msgstr "Drivers"
 
@@ -396,6 +399,8 @@ msgid "Медицинская машина на мокрой трассе, ра�
 msgstr "Medical car on a wet track, halftone print"
 
 #: .\core\templates\core\home.html:135
+#: .\predictions\templates\predictions\profile.html:32
+#: .\predictions\templates\predictions\round.html:28
 msgid "Прогноз"
 msgstr "Prediction"
 
@@ -409,6 +414,9 @@ msgid "Кто будет на подиуме следующей гонки?"
 msgstr "Who makes the podium at the next race?"
 
 #: .\core\templates\core\home.html:140
+#: .\predictions\templates\predictions\profile.html:44
+#: .\predictions\templates\predictions\table.html:8
+#: .\predictions\templates\predictions\table.html:13
 msgid "Сделать прогноз"
 msgstr "Make a prediction"
 
@@ -608,7 +616,7 @@ msgid "трассы"
 msgstr "circuits"
 
 #: .\f1data\models.py:126 .\f1data\models.py:138 .\f1data\models.py:155
-#: .\f1data\models.py:182 .\f1data\models.py:218
+#: .\f1data\models.py:182 .\f1data\models.py:218 .\predictions\models.py:15
 msgid "этап"
 msgstr "round"
 
@@ -697,6 +705,7 @@ msgid "статус"
 msgstr "status"
 
 #: .\f1data\models.py:195 .\f1data\models.py:247 .\f1data\models.py:265
+#: .\predictions\models.py:26
 msgid "очки"
 msgstr "points"
 
@@ -1037,7 +1046,7 @@ msgstr "demo"
 msgid "автор"
 msgstr "author"
 
-#: .\news\templates\news\_comment.html:2
+#: .\news\templates\news\_comment.html:2 .\predictions\models.py:24
 msgid "изменён"
 msgstr "edited"
 
@@ -1275,6 +1284,7 @@ msgid "Снять с расписания"
 msgstr "Unschedule"
 
 #: .\news\templates\news\editor.html:85
+#: .\predictions\templates\predictions\index.html:51
 msgid "Сохранить изменения"
 msgstr "Save changes"
 
@@ -1482,12 +1492,429 @@ msgstr "No file arrived."
 msgid "Комментарий пустой."
 msgstr "The comment is empty."
 
+#: .\predictions\forms.py:15
+msgid "Победитель F1.5"
+msgstr "F1.5 winner"
+
+#: .\predictions\forms.py:29
+msgid "Выберите пилота"
+msgstr "Pick a driver"
+
+#: .\predictions\forms.py:39
+msgid "Один пилот не может занять два места на подиуме."
+msgstr "One driver cannot take two places on the podium."
+
+#: .\predictions\models.py:12
+msgid "кто"
+msgstr "who"
+
+#: .\predictions\models.py:21
+msgid "победитель F1.5"
+msgstr "F1.5 winner"
+
+#: .\predictions\models.py:23
+msgid "создан"
+msgstr "created"
+
+#: .\predictions\models.py:27
+msgid "точных мест"
+msgstr "exact places"
+
+#: .\predictions\models.py:28
+#: .\predictions\templates\predictions\index.html:12
+msgid "угадан победитель F1.5"
+msgstr "F1.5 winner guessed"
+
+#: .\predictions\models.py:29
+msgid "разбор"
+msgstr "breakdown"
+
+#: .\predictions\models.py:30
+msgid "посчитан"
+msgstr "scored"
+
+#: .\predictions\models.py:36
+msgid "прогноз"
+msgstr "prediction"
+
+#: .\predictions\models.py:37
+msgid "прогнозы"
+msgstr "predictions"
+
+#: .\predictions\templates\predictions\_table.html:4
+#: .\predictions\templates\predictions\round.html:53
+#: .\predictions\templates\predictions\table.html:3
+#: .\predictions\templates\predictions\table.html:7
+msgid "Таблица прогнозистов"
+msgstr "Predictors' table"
+
+#: .\predictions\templates\predictions\_table.html:7
+#: .\predictions\templates\predictions\round.html:28
 #: .\schedule\templates\schedule\_results.html:5
 #: .\schedule\templates\schedule\round.html:34
 #: .\standings\templates\standings\_board.html:29
 #: .\standings\templates\standings\team.html:25
 msgid "Место"
 msgstr "Pos"
+
+#: .\predictions\templates\predictions\_table.html:8
+#: .\predictions\templates\predictions\profile.html:7
+#: .\predictions\templates\predictions\round.html:28
+msgid "Прогнозист"
+msgstr "Predictor"
+
+#: .\predictions\templates\predictions\_table.html:9
+msgid "Этапов"
+msgstr "Rounds"
+
+#: .\predictions\templates\predictions\_table.html:9
+#: .\predictions\templates\predictions\profile.html:19
+msgid "Точных мест"
+msgstr "Exact places"
+
+#: .\predictions\templates\predictions\_table.html:10
+#: .\predictions\templates\predictions\profile.html:18
+#: .\predictions\templates\predictions\profile.html:32
+#: .\predictions\templates\predictions\round.html:28
+#: .\schedule\templates\schedule\_results.html:11
+#: .\standings\templates\standings\_board.html:33
+#: .\standings\templates\standings\_dynamics.html:9
+#: .\standings\templates\standings\driver.html:12
+#: .\standings\templates\standings\driver.html:27
+#: .\standings\templates\standings\team.html:11
+#: .\standings\templates\standings\team.html:25
+#: .\standings\templates\standings\team.html:47
+msgid "Очки"
+msgstr "Points"
+
+#: .\predictions\templates\predictions\_table.html:25
+#: .\predictions\templates\predictions\table.html:13
+msgid ""
+"Таблица пустая: ещё ни один прогноз не посчитан. Первые очки появятся после "
+"ближайшей гонки."
+msgstr ""
+"The table is empty: no prediction has been scored yet. The first points "
+"arrive after the next race."
+
+#: .\predictions\templates\predictions\index.html:4
+msgid ""
+"Угадайте подиум гонки и победителя F1.5 и соревнуйтесь в таблице "
+"прогнозистов."
+msgstr ""
+"Guess the race podium and the F1.5 winner, and climb the predictors' table."
+
+#: .\predictions\templates\predictions\index.html:7
+msgid "Конкурс читателей"
+msgstr "Readers' contest"
+
+#: .\predictions\templates\predictions\index.html:8
+#, python-format
+msgid "%(gp)s: кто на подиуме?"
+msgstr "%(gp)s: who makes the podium?"
+
+#: .\predictions\templates\predictions\index.html:9
+msgid "Как считаются очки"
+msgstr "How points are scored"
+
+#: .\predictions\templates\predictions\index.html:10
+msgid "пилот на своём месте"
+msgstr "driver in the right place"
+
+#: .\predictions\templates\predictions\index.html:11
+msgid "пилот на подиуме, но на другом месте"
+msgstr "driver on the podium, but in another place"
+
+#: .\predictions\templates\predictions\index.html:20
+msgid "Купоны не принимаются"
+msgstr "No coupons accepted"
+
+#: .\predictions\templates\predictions\index.html:21
+msgid ""
+"Межсезонье: гонок впереди нет, гадать не на что. Календарь следующего сезона"
+" появится здесь сам."
+msgstr ""
+"Off-season: no races ahead, nothing to guess. Next season's calendar will "
+"show up here by itself."
+
+#: .\predictions\templates\predictions\index.html:27
+#: .\predictions\templates\predictions\round.html:52
+#: .\predictions\templates\predictions\round.html:54
+#: .\schedule\templates\schedule\index.html:19
+#: .\schedule\templates\schedule\past.html:18
+#: .\schedule\templates\schedule\round.html:60
+#: .\schedule\templates\schedule\round.html:61
+#: .\templates\partials\next_event.html:9
+#, python-format
+msgid "Этап %(n)s"
+msgstr "Round %(n)s"
+
+#: .\predictions\templates\predictions\index.html:28
+msgid "Купон"
+msgstr "Coupon"
+
+#: .\predictions\templates\predictions\index.html:30
+msgid "Приём до старта квалификации"
+msgstr "Open until qualifying starts"
+
+#: .\predictions\templates\predictions\index.html:34
+msgid "До закрытия приёма"
+msgstr "Until entries close"
+
+#: .\predictions\templates\predictions\index.html:35
+#: .\templates\partials\next_event.html:18
+msgid "д"
+msgstr "d"
+
+#: .\predictions\templates\predictions\index.html:35
+#: .\templates\components\next_event.html:24
+#: .\templates\partials\next_event.html:18
+msgid "ч"
+msgstr "h"
+
+#: .\predictions\templates\predictions\index.html:35
+#: .\templates\components\next_event.html:26
+#: .\templates\partials\next_event.html:18
+msgid "мин"
+msgstr "min"
+
+#: .\predictions\templates\predictions\index.html:35
+#: .\templates\partials\next_event.html:18
+msgid "с"
+msgstr "s"
+
+#: .\predictions\templates\predictions\index.html:38
+msgid ""
+"Состав пилотов станет известен после первой гонки сезона. Пока что угадывать"
+" некого."
+msgstr ""
+"The driver line-up becomes known after the first race of the season. Nobody "
+"to guess yet."
+
+#: .\predictions\templates\predictions\index.html:45
+msgid "победитель"
+msgstr "winner"
+
+#: .\predictions\templates\predictions\index.html:50
+msgid "В F1.5 не участвуют:"
+msgstr "Not in F1.5:"
+
+#: .\predictions\templates\predictions\index.html:50
+msgid "все на месте"
+msgstr "everyone is in"
+
+#: .\predictions\templates\predictions\index.html:51
+msgid "Отправить прогноз"
+msgstr "Send prediction"
+
+#: .\predictions\templates\predictions\index.html:54
+msgid ""
+"Прогнозы принимаются только от зарегистрированных читателей: так таблица "
+"честнее."
+msgstr "Only registered readers can predict: it keeps the table honest."
+
+#: .\predictions\templates\predictions\index.html:55
+msgid "Войти и сделать прогноз"
+msgstr "Log in and predict"
+
+#: .\predictions\templates\predictions\index.html:56
+msgid "Нет аккаунта? Регистрация за минуту"
+msgstr "No account? Sign up in a minute"
+
+#: .\predictions\templates\predictions\index.html:59
+msgid "Приём закрыт"
+msgstr "Entries closed"
+
+#: .\predictions\templates\predictions\index.html:60
+msgid ""
+"Квалификация началась, купоны больше не принимаются. Очки начислятся сами, "
+"когда придут результаты гонки."
+msgstr ""
+"Qualifying has started, no more coupons. Points are added automatically when"
+" the race results arrive."
+
+#: .\predictions\templates\predictions\index.html:61
+#: .\predictions\templates\predictions\round.html:46
+msgid "Ваш прогноз"
+msgstr "Your prediction"
+
+#: .\predictions\templates\predictions\index.html:62
+msgid "Все прогнозы этапа"
+msgstr "All predictions for this round"
+
+#: .\predictions\templates\predictions\index.html:64
+#, python-format
+msgid "Прогнозов на этот этап: %(n)s"
+msgstr "Predictions for this round: %(n)s"
+
+#: .\predictions\templates\predictions\index.html:70
+msgid "Ваши прогнозы"
+msgstr "Your predictions"
+
+#: .\predictions\templates\predictions\index.html:76
+msgid "ждём"
+msgstr "pending"
+
+#: .\predictions\templates\predictions\index.html:80
+msgid "Все мои прогнозы"
+msgstr "All my predictions"
+
+#: .\predictions\templates\predictions\index.html:86
+#, python-format
+msgid "Таблица прогнозистов %(y)s"
+msgstr "Predictors' table %(y)s"
+
+#: .\predictions\templates\predictions\index.html:88
+#, python-format
+msgid "Вы на %(r)s-м месте, очков: %(p)s."
+msgstr "You are P%(r)s with %(p)s points."
+
+#: .\predictions\templates\predictions\index.html:89
+#: .\templates\components\mini_table.html:13
+msgid "Вся таблица"
+msgstr "Full standings"
+
+#: .\predictions\templates\predictions\profile.html:3
+#, python-format
+msgid "Прогнозист %(u)s"
+msgstr "Predictor %(u)s"
+
+#: .\predictions\templates\predictions\profile.html:9
+#, python-format
+msgid "%(r)s-е место из %(n)s в сезоне %(y)s."
+msgstr "P%(r)s of %(n)s in season %(y)s."
+
+#: .\predictions\templates\predictions\profile.html:14
+msgid "Тотализатор"
+msgstr "Tipster"
+
+#: .\predictions\templates\predictions\profile.html:28
+msgid "Все прогнозы"
+msgstr "All predictions"
+
+#: .\predictions\templates\predictions\profile.html:31
+msgid "Прогнозы по этапам"
+msgstr "Predictions by round"
+
+#: .\predictions\templates\predictions\profile.html:32
+#: .\standings\templates\standings\driver.html:27
+#: .\standings\templates\standings\team.html:47
+msgid "Этап"
+msgstr "Round"
+
+#: .\predictions\templates\predictions\profile.html:36
+#, python-format
+msgid "%(y)s, этап %(n)s"
+msgstr "%(y)s, round %(n)s"
+
+#: .\predictions\templates\predictions\profile.html:37
+msgid "Откроется со стартом квалификации"
+msgstr "Revealed when qualifying starts"
+
+#: .\predictions\templates\predictions\profile.html:44
+msgid "Ни одного купона"
+msgstr "Not a single coupon"
+
+#: .\predictions\templates\predictions\profile.html:44
+msgid "Вы ещё не делали прогнозов. Ближайший этап ждёт."
+msgstr "You have not predicted anything yet. The next round is waiting."
+
+#: .\predictions\templates\predictions\round.html:3
+#, python-format
+msgid "Прогнозы: %(gp)s"
+msgstr "Predictions: %(gp)s"
+
+#: .\predictions\templates\predictions\round.html:6
+#, python-format
+msgid "Прогнозы, сезон %(y)s, этап %(n)s"
+msgstr "Predictions, season %(y)s, round %(n)s"
+
+#: .\predictions\templates\predictions\round.html:9
+msgid "Настоящий подиум"
+msgstr "The real podium"
+
+#: .\predictions\templates\predictions\round.html:14
+msgid "Приём закрыт. Ждём гонку и результаты: очки начислятся сами."
+msgstr ""
+"Entries closed. Waiting for the race and the results: points are added "
+"automatically."
+
+#: .\predictions\templates\predictions\round.html:16
+#, python-format
+msgid "Приём открыт до старта квалификации (%(t)s UTC)."
+msgstr "Entries open until qualifying starts (%(t)s UTC)."
+
+#: .\predictions\templates\predictions\round.html:16
+msgid "Заполнить купон"
+msgstr "Fill in the coupon"
+
+#: .\predictions\templates\predictions\round.html:24
+#: .\predictions\templates\predictions\round.html:44
+#, python-format
+msgid "Прогнозов: %(n)s"
+msgstr "Predictions: %(n)s"
+
+#: .\predictions\templates\predictions\round.html:25
+#, python-format
+msgid ""
+"Максимум за этап: %(m)s. Фиолетовая плашка: точное место, зелёная: подиум не"
+" на своём месте, жёлтая: победитель F1.5."
+msgstr ""
+"Maximum per round: %(m)s. Purple plate: exact place, green: on the podium in"
+" another place, yellow: F1.5 winner."
+
+#: .\predictions\templates\predictions\round.html:27
+msgid "Прогнозы этапа"
+msgstr "Predictions for the round"
+
+#: .\predictions\templates\predictions\round.html:41
+msgid "Никто не рискнул"
+msgstr "Nobody dared"
+
+#: .\predictions\templates\predictions\round.html:41
+msgid ""
+"На этот этап прогнозов не было. Видимо, все были уверены, что всё и так "
+"понятно."
+msgstr ""
+"No predictions for this round. Apparently everyone thought it was obvious."
+
+#: .\predictions\templates\predictions\round.html:45
+msgid ""
+"Чужие прогнозы откроются со стартом квалификации, чтобы никто не списывал."
+msgstr ""
+"Other people's picks are revealed when qualifying starts, so nobody copies."
+
+#: .\predictions\templates\predictions\round.html:51
+msgid "Другие этапы"
+msgstr "Other rounds"
+
+#: .\predictions\templates\predictions\table.html:6
+#, python-format
+msgid "Сезон %(y)s, посчитано этапов: %(n)s"
+msgstr "Season %(y)s, rounds scored: %(n)s"
+
+#: .\predictions\templates\predictions\table.html:8
+msgid ""
+"При равенстве очков выше тот, у кого больше точных мест, потом больше "
+"угаданных победителей F1.5."
+msgstr ""
+"On equal points, more exact places ranks higher, then more F1.5 winners "
+"guessed."
+
+#: .\predictions\templates\predictions\table.html:13
+msgid "Пока пусто"
+msgstr "Empty so far"
+
+#: .\predictions\views.py:82 .\predictions\views.py:93
+msgid "Приём прогнозов на этот этап закрыт: квалификация уже началась."
+msgstr "Predictions for this round are closed: qualifying has started."
+
+#: .\predictions\views.py:96
+msgid "Прогноз изменён. Править можно до старта квалификации."
+msgstr "Prediction updated. You can change it until qualifying starts."
+
+#: .\predictions\views.py:98
+msgid "Прогноз принят. Править можно до старта квалификации."
+msgstr "Prediction received. You can change it until qualifying starts."
 
 #: .\schedule\templates\schedule\_results.html:6
 msgid "Место в зачёте F1.5"
@@ -1504,17 +1931,6 @@ msgstr "Laps"
 #: .\schedule\templates\schedule\_results.html:10
 msgid "Время или статус"
 msgstr "Time or status"
-
-#: .\schedule\templates\schedule\_results.html:11
-#: .\standings\templates\standings\_board.html:33
-#: .\standings\templates\standings\_dynamics.html:9
-#: .\standings\templates\standings\driver.html:12
-#: .\standings\templates\standings\driver.html:27
-#: .\standings\templates\standings\team.html:11
-#: .\standings\templates\standings\team.html:25
-#: .\standings\templates\standings\team.html:47
-msgid "Очки"
-msgstr "Points"
 
 #: .\schedule\templates\schedule\_switch.html:2
 msgid "Прошедшие"
@@ -1539,15 +1955,6 @@ msgstr "Session times are in your time zone."
 #: .\schedule\templates\schedule\index.html:17
 msgid "Эта неделя"
 msgstr "This week"
-
-#: .\schedule\templates\schedule\index.html:19
-#: .\schedule\templates\schedule\past.html:18
-#: .\schedule\templates\schedule\round.html:60
-#: .\schedule\templates\schedule\round.html:61
-#: .\templates\partials\next_event.html:9
-#, python-format
-msgid "Этап %(n)s"
-msgstr "Round %(n)s"
 
 #: .\schedule\templates\schedule\index.html:34
 #: .\templates\components\next_event.html:10
@@ -1850,11 +2257,6 @@ msgid "родился %(d)s"
 msgstr "born %(d)s"
 
 #: .\standings\templates\standings\driver.html:27
-#: .\standings\templates\standings\team.html:47
-msgid "Этап"
-msgstr "Round"
-
-#: .\standings\templates\standings\driver.html:27
 msgid "Квал."
 msgstr "Quali"
 
@@ -1917,17 +2319,16 @@ msgstr "The team’s drivers in the drivers’ standings"
 msgid "Машины в гонке"
 msgstr "Cars in the race"
 
-#: .\standings\views.py:20
+#: .\standings\views.py:19
 msgid "Конструкторы"
 msgstr "Constructors"
 
-#: .\standings\views.py:20
+#: .\standings\views.py:19
 msgid "Динамика"
 msgstr "Dynamics"
 
-#: .\standings\views.py:252
+#: .\standings\views.py:251
 #, python-format
-#| msgid "В мире без %(teams)s"
 msgid "Без: %(teams)s"
 msgstr "Without: %(teams)s"
 
@@ -1954,10 +2355,6 @@ msgstr "up"
 msgid "вниз"
 msgstr "down"
 
-#: .\templates\components\mini_table.html:13
-msgid "Вся таблица"
-msgstr "Full standings"
-
 #: .\templates\components\news_meta.html:6
 msgid "Комментарии:"
 msgstr "Comments:"
@@ -1980,16 +2377,6 @@ msgstr "in"
 #: .\templates\components\next_event.html:22
 msgid "дн"
 msgstr "d"
-
-#: .\templates\components\next_event.html:24
-#: .\templates\partials\next_event.html:18
-msgid "ч"
-msgstr "h"
-
-#: .\templates\components\next_event.html:26
-#: .\templates\partials\next_event.html:18
-msgid "мин"
-msgstr "min"
 
 #: .\templates\components\next_event.html:28
 msgid "сек"
@@ -2089,15 +2476,11 @@ msgstr "The race has finished. Results appear once the stewards are done."
 msgid "%(s)s через"
 msgstr "%(s)s in"
 
-#: .\templates\partials\next_event.html:18
-msgid "д"
-msgstr "d"
-
-#: .\templates\partials\next_event.html:18
-msgid "с"
-msgstr "s"
-
 #: .\templates\partials\user_menu.html:3
 #, python-format
 msgid "Меню пользователя %(u)s"
 msgstr "User menu for %(u)s"
+
+#: .\templates\partials\user_menu.html:6
+msgid "Мои прогнозы"
+msgstr "My predictions"

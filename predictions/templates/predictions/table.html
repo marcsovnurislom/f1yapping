@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Таблица прогнозистов' %} {{ season }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  <span class="exclusive">{% blocktranslate with y=season n=scored_rounds %}Сезон {{ y }}, посчитано этапов: {{ n }}{% endblocktranslate %}</span>
+  <h1 class="headline">{% translate 'Таблица прогнозистов' %}</h1>
+  <p class="lede">{% translate 'При равенстве очков выше тот, у кого больше точных мест, потом больше угаданных победителей F1.5.' %} <a href="{% url 'predictions:index' %}">{% translate 'Сделать прогноз' %}</a></p>
+</section>
+<section class="board" style="margin-top: 26px">
+  <div class="wrap">
+    {% if rows %}{% include "predictions/_table.html" %}{% else %}
+      <div class="empty"><h2>{% translate 'Пока пусто' %}</h2><p>{% translate 'Таблица пустая: ещё ни один прогноз не посчитан. Первые очки появятся после ближайшей гонки.' %}</p><a href="{% url 'predictions:index' %}" class="btn">{% translate 'Сделать прогноз' %}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

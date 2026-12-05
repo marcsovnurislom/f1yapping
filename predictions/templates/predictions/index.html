@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Прогнозы' %} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{% translate 'Угадайте подиум гонки и победителя F1.5 и соревнуйтесь в таблице прогнозистов.' %}{% endblock %}
+{% block content %}
+<section class="page-top wrap">
+  <span class="exclusive">{% translate 'Конкурс читателей' %}</span>
+  <h1 class="headline">{% if race %}{% blocktranslate with gp=race.name %}{{ gp }}: кто на подиуме?{% endblocktranslate %}{% else %}{% translate 'Прогнозы' %}{% endif %}</h1>
+  <ul class="rules" aria-label="{% translate 'Как считаются очки' %}">
+    <li><b>+{{ rules.0 }}</b> {% translate 'пилот на своём месте' %}</li>
+    <li><b>+{{ rules.1 }}</b> {% translate 'пилот на подиуме, но на другом месте' %}</li>
+    <li class="f15"><b>+{{ rules.2 }}</b> {% translate 'угадан победитель F1.5' %}</li>
+  </ul>
+</section>
+
+<div class="wrap predict">
+  <section class="coupon-col" id="coupon" aria-labelledby="coupon-title">
+    {% if not race %}
+      <div class="empty">
+        <h2>{% translate 'Купоны не принимаются' %}</h2>
+        <p>{% translate 'Межсезонье: гонок впереди нет, гадать не на что. Календарь следующего сезона появится здесь сам.' %}</p>
+        <a href="{% url 'schedule:index' %}" class="btn">{% translate 'Расписание' %}</a>
+      </div>
+    {% else %}
+      <div class="coupon{% if not is_open %} closed{% endif %}">
+        <div class="coupon-head">
+          <span class="coupon-no">{% blocktranslate with n=race.round %}Этап {{ n }}{% endblocktranslate %}</span>
+          <h2 id="coupon-title">{% translate 'Купон' %}</h2>
+          {% if is_open %}
+            <p class="coupon-when">{% translate 'Приём до старта квалификации' %}<br><time datetime="{{ deadline|date:'c' }}" data-local>{{ deadline|date:"j E, H:i" }} UTC</time></p>
+          {% endif %}
+        </div>
+        {% if is_open %}
+          <div class="clock coupon-clock" data-countdown="{{ deadline|date:'c' }}" role="timer" aria-label="{% translate 'До закрытия приёма' %}">
+            <span><b data-cd="d">--</b><i>{% translate 'д' %}</i></span><span><b data-cd="h">--</b><i>{% translate 'ч' %}</i></span><span><b data-cd="m">--</b><i>{% translate 'мин' %}</i></span><span><b data-cd="s">--</b><i>{% translate 'с' %}</i></span>
+          </div>
+          {% if not has_grid %}
+            <p class="coupon-note">{% translate 'Состав пилотов станет известен после первой гонки сезона. Пока что угадывать некого.' %}</p>
+          {% elif user.is_authenticated %}
+            <form method="post" action="{% url 'predictions:submit' %}" class="coupon-form" novalidate>
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="form-errors" role="alert"><p>{{ form.non_field_errors.0 }}</p></div>{% endif %}
+              {% for field in form %}
+                <div class="slot slot-{{ field.name }}{% if field.errors %} bad{% endif %}">
+                  <label for="{{ field.id_for_label }}" class="slot-plate">{% if field.name == "f15" %}F1.5<span class="sr"> {% translate 'победитель' %}</span>{% else %}{{ field.label }}{% endif %}</label>
+                  {{ field }}
+                  {% if field.errors %}<p class="form-error">{{ field.errors.0 }}</p>{% endif %}
+                </div>
+              {% endfor %}
+              <p class="coupon-note">{% translate 'В F1.5 не участвуют:' %} {% for t in f15_out %}{{ t.display_name }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate 'все на месте' %}{% endfor %}.</p>
+              <button type="submit" class="btn">{% if mine %}{% translate 'Сохранить изменения' %}{% else %}{% translate 'Отправить прогноз' %}{% endif %}</button>
+            </form>
+          {% else %}
+            <p class="coupon-note">{% translate 'Прогнозы принимаются только от зарегистрированных читателей: так таблица честнее.' %}</p>
+            <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn">{% translate 'Войти и сделать прогноз' %}</a>
+            <p class="coupon-note"><a href="{% url 'accounts:signup' %}">{% translate 'Нет аккаунта? Регистрация за минуту' %}</a></p>
+          {% endif %}
+        {% else %}
+          <span class="coupon-stamp" aria-hidden="true">{% translate 'Приём закрыт' %}</span>
+          <p class="coupon-note">{% translate 'Квалификация началась, купоны больше не принимаются. Очки начислятся сами, когда придут результаты гонки.' %}</p>
+          {% if mine %}<div class="coupon-mine"><span>{% translate 'Ваш прогноз' %}</span>{% include "predictions/_picks.html" with p=mine %}</div>{% endif %}
+          <a href="{% url 'predictions:round' race.season_id race.round %}" class="btn">{% translate 'Все прогнозы этапа' %}</a>
+        {% endif %}
+        <p class="coupon-count">{% blocktranslate with n=taken %}Прогнозов на этот этап: {{ n }}{% endblocktranslate %}</p>
+      </div>
+    {% endif %}
+
+    {% if history %}
+      <section class="mine-hist" aria-labelledby="hist-title">
+        <h2 id="hist-title">{% translate 'Ваши прогнозы' %}</h2>
+        <ul>
+          {% for p in history %}
+            <li>
+              <a href="{% url 'predictions:round' p.race.season_id p.race.round %}" class="gp"><span class="rd">{{ p.race.round }}</span>{{ p.race.name }}</a>
+              {% include "predictions/_picks.html" %}
+              <span class="got">{% if p.points is None %}{% translate 'ждём' %}{% else %}+{{ p.points }}{% endif %}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'predictions:profile' user.username %}" class="more">{% translate 'Все мои прогнозы' %}</a>
+      </section>
+    {% endif %}
+  </section>
+
+  <aside class="predict-side" aria-labelledby="side-title">
+    <h2 id="side-title">{% blocktranslate with y=season|default:"" %}Таблица прогнозистов {{ y }}{% endblocktranslate %}</h2>
+    {% include "predictions/_table.html" with rows=table compact=True %}
+    {% if my_place %}<p class="my-place">{% blocktranslate with r=my_place.rank p=my_place.points %}Вы на {{ r }}-м месте, очков: {{ p }}.{% endblocktranslate %}</p>{% endif %}
+    {% if table %}<a href="{% url 'predictions:table' %}" class="more">{% translate 'Вся таблица' %}</a>{% endif %}
+  </aside>
+</div>
+{% endblock %}

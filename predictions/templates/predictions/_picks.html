@@ -1,0 +1,2 @@
+{# One prediction as four plates; after scoring each plate wears what it earned (+5 / +2 / +3 / 0). #}
+<span class="picks">{% for m in p.plates %}<span class="pick{% if m.f15 %} f15{% endif %}{% if m.got is not None %} x{{ m.got }}{% endif %}" title="{{ m.label }}: {{ m.driver.full_name }}{% if m.got %} (+{{ m.got }}){% endif %}"><i>{{ m.label }}</i>{{ m.driver.code|default:m.driver.family_name }}</span>{% endfor %}</span>
