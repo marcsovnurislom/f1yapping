@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
 
 from .models import Article, ArticleImage, Comment, Reaction, TelegramPost
@@ -19,11 +20,15 @@ class ArticleAdmin(admin.ModelAdmin):
     list_filter = ("status", "lang", "stamp", "is_demo")
     search_fields = ("title", "lead")
     date_hierarchy = "created_at"
-    raw_id_fields = ("author",)
+    autocomplete_fields = ("author",)  # search by login instead of typing a user id
     filter_horizontal = ("drivers", "teams")
     readonly_fields = ("slug", "created_at", "updated_at", "body")
     inlines = [CommentInline]
     actions = ["archive_selected"]
+
+    def add_view(self, request, form_url="", extra_context=None):
+        """Articles are written in the site's editor (text, pictures, cover crop), not here."""
+        return redirect("news:write")
 
     @admin.action(description=_("Убрать в архив"))
     def archive_selected(self, request, queryset):

@@ -608,3 +608,12 @@ def test_publish_scheduled_command(author):
     out = io.StringIO()
     call_command("publish_scheduled", stdout=out)
     assert "published: 1" in out.getvalue()
+
+
+def test_admin_add_article_leads_to_the_editor(client, admin_user):
+    client.force_login(admin_user)
+    response = client.get(reverse("admin:news_article_add"))
+    assert response.status_code == 302 and response.url == reverse("news:write")
+    article = published(admin_user)
+    page = client.get(reverse("admin:news_article_change", args=[article.pk])).content.decode()
+    assert "admin-autocomplete" in page  # the author is picked by login, not typed as an id

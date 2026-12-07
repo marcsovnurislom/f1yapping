@@ -47,7 +47,11 @@ class Article(models.Model):
     lang = models.CharField(_("язык"), max_length=2, choices=Lang.choices, default=Lang.RU)
     stamp = models.CharField(_("метка"), max_length=10, choices=Stamp.choices, default=Stamp.SATIRE)
     author = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="articles"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="articles",
+        verbose_name=_("автор"),
     )
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT, db_index=True)
     published_at = models.DateTimeField(_("время публикации"), null=True, blank=True, db_index=True)
